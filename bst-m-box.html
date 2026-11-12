@@ -624,6 +624,50 @@
             
             text-shadow: 0 0 3px rgba(76, 207, 193, 0.4), 0 0 6px rgba(76, 207, 193, 0.25);
         }
+
+        .card {
+            position: relative !important;
+            overflow: visible !important;
+            /* QUAN TRỌNG: Cho phép phụ kiện hiển thị ra ngoài rìa card */
+        }
+        /* Định hình nhãn phụ kiện hình vuông có 3 góc (nhô ra ngoài) */
+        
+        .card-accessory-tag {
+            position: absolute;
+            /* Dùng số âm để đẩy tag nhô lên trên và tràn sang phải */
+            
+            top: -12px;
+            right: -12px;
+            z-index: 99;
+            /* Đảm bảo luôn nằm trên cùng, không bị ảnh che */
+            /* Thiết kế hình vuông đồng bộ với lưới background của bạn */
+            
+            width: 36px;
+            /* Kích thước ô vuông cố định */
+            
+            height: 36px;
+            background-color: #1e3f3f;
+            /* Màu xanh Ink mặc định (hoặc đổi màu tùy ý) */
+            
+            color: #fff;
+            border-radius: 4px;
+            /* Bo góc nhẹ để mềm mại hơn */
+            /* Căn chữ vào chính giữa ô vuông phụ kiện */
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            /* Chữ nhỏ gọn vừa vặn trong ô vuông */
+            
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            /* Hiệu ứng đổ bóng nhẹ để tạo cảm giác phụ kiện tách rời, dán đè lên */
+            
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+        }
     </style>
 </head>
 
@@ -757,6 +801,90 @@
                                     </button>
                                 </div>
                                 <small class="text-body-dark">#002</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm">
+
+                        <div class="card-accessory-tag">NEW</div>
+
+                        <img src="./img/decal3.png" alt="1973 Volkswagen T2b" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">1973 Volkswagen T2b</h5>
+                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1973 Volkswagen T2b', '1:64', '99%', 'Thailand','','0','69.000','0','JKH37')">
+                                        Xem thêm
+                                    </button>
+                                </div>
+                                <small class="text-body-dark">#003</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm">
+
+                        <div class="card-accessory-tag">NEW</div>
+
+                        <img src="./img/decal3.png" alt="2021 Ford Bronco" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">2021 Ford Bronco</h5>
+                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2021 Ford Bronco', '1:64', '99%', 'Thailand','Có custom','0','69.000','0','GVX25')">
+                                        Xem thêm
+                                    </button>
+                                </div>
+                                <small class="text-body-dark">#004</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm">
+
+                        <div class="card-accessory-tag">NEW</div>
+
+                        <img src="./img/decal3.png" alt="2023 Ford Maverick" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">2023 Ford Maverick</h5>
+                            <p class="card-text text-muted">BASIC [SR: MATCHBOX MOVING PARTS]</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2023 Ford Maverick', '1:64', '99%', 'Thailand','Có custom','0','69.000','0','JKH37')">
+                                        Xem thêm
+                                    </button>
+                                </div>
+                                <small class="text-body-dark">#005</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm">
+
+                        <div class="card-accessory-tag">NEW</div>
+
+                        <img src="./img/decal3.png" alt="2024 GMC Sierra 3500 Wrecker" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">2024 GMC Sierra 3500 Wrecker</h5>
+                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2024 GMC Sierra 3500 Wrecker', '1:64', '99%', 'Thailand','','0','69.000','0','JHM00')">
+                                        Xem thêm
+                                    </button>
+                                </div>
+                                <small class="text-body-dark">#003</small>
                             </div>
                         </div>
                     </div>
