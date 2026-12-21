@@ -5,8 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
-    <title>SGR Collectibles_Burago</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico">
+    <title>SGR Collectibles_Contact</title>
+    <link rel="icon" href="./img/N-sgr.ico" />
+    <link rel="icon" type="image/png" href="./img/N-sgr.ico" />
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +17,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+CU+Guides&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Bootstrap JS Bundle (includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <style>
         :root {
             --ink: #1e3f3f;
@@ -40,6 +44,7 @@
             flex-direction: column;
         }
 
+        /* ===== FULL BROWSER HERO ===== */
         .hero {
             min-height: 100vh;
             width: 100%;
@@ -50,6 +55,8 @@
 
         /* ===== NAVBAR ===== */
         .nav {
+            position: relative;
+            z-index: 200;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -90,16 +97,9 @@
             padding: 12px 0;
             min-width: 160px;
             display: none;
-            z-index: 10;
+            opacity: 1;
+            z-index: 210;
         }
-        .nav {
-    position: relative;
-    z-index: 200;
-}
-
-.dropdown-content {
-    z-index: 210;
-}
 
         .dropdown:hover .dropdown-content,
         .dropdown-content:hover {
@@ -111,6 +111,7 @@
             padding: 8px 20px;
             text-decoration: none;
             color: inherit;
+            opacity: 1;
             white-space: nowrap;
         }
 
@@ -129,7 +130,7 @@
             padding: 32px;
             transform: translateX(-100%);
             transition: transform .3s ease;
-            z-index: 100;
+            z-index: 300;
         }
 
         .sidebar.active {
@@ -187,212 +188,13 @@
             opacity: 0;
             pointer-events: none;
             transition: .3s;
-            z-index: 90;
+            z-index: 250;
         }
 
         .overlay.active {
             opacity: 1;
             pointer-events: auto;
             display: block;
-        }
-
-        .nav-search {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-search input {
-            border: none;
-            border-bottom: 1px solid rgba(0, 0, 0, .25);
-            background: transparent;
-            padding: 6px 4px;
-            font-size: 13px;
-            font-family: inherit;
-            color: var(--ink);
-            width: 140px;
-            outline: none;
-        }
-
-        .nav-search input::placeholder {
-            color: rgba(0, 0, 0, .4);
-        }
-
-        .nav-search input:focus {
-            border-bottom-color: var(--ink);
-        }
-
-        .search-icon {
-            font-size: 30px;
-            opacity: .5;
-            margin-right: 6px;
-        }
-
-        /* ===== BBURAGO TOOLBAR & CARDS ===== */
-        .brg-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background: #f1f8f7;
-            border: 2px solid var(--ink);
-            border-radius: 6px;
-            padding: 12px 14px;
-            margin-bottom: 28px;
-        }
-
-        .brg-filter-group,
-        .brg-controls-right {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .brg-filter-btn {
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 12px;
-            border: 1.5px solid var(--ink);
-            background: #fff;
-            color: var(--ink);
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .brg-filter-btn:hover {
-            background: rgba(30, 63, 63, 0.08);
-        }
-
-        .brg-filter-btn.active {
-            background: var(--ink);
-            color: #fff;
-        }
-
-        .brg-sort-select,
-        .brg-search-input {
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            padding: 7px 12px;
-            border: 1.5px solid var(--ink);
-            border-radius: 4px;
-            background: #fff;
-            color: var(--ink);
-            outline: none;
-        }
-
-        .brg-search-input {
-            min-width: 220px;
-        }
-
-        .card {
-            position: relative !important;
-            overflow: visible !important;
-            border: 2px solid var(--ink) !important;
-            border-radius: 6px !important;
-            background: #fff;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translate(-2px, -3px);
-            box-shadow: 5px 5px 0 var(--ink) !important;
-        }
-
-        .card-img-box {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: #f1f8f7;
-            border-bottom: 2px solid var(--ink);
-            border-radius: 4px 4px 0 0;
-            overflow: hidden;
-        }
-
-        .card-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.28s ease;
-        }
-
-        .card:hover .card-img-box img {
-            transform: scale(1.04);
-        }
-
-        .card-scale-tag {
-            position: absolute;
-            left: 8px;
-            bottom: 8px;
-            background: rgba(19, 41, 41, 0.85);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 3px;
-        }
-
-        .card-body {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .card-footer-row {
-            margin-top: auto;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(30, 63, 63, 0.25);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-accessory-tag {
-            position: absolute;
-            top: -12px;
-            right: -12px;
-            z-index: 99;
-            min-width: 44px;
-            height: 30px;
-            padding: 0 8px;
-            background-color: #1e3f3f;
-            color: #fff;
-            border: 2px solid #fff;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Space Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1;
-            text-transform: uppercase;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
-        }
-
-        .card-accessory-tag.sold {
-            background-color: #b02a37;
-        }
-
-        /* Modal contrast fix */
-        #carInfoModal .modal-content {
-            background-color: #ffffff;
-            color: #1e3f3f;
-            border: 2px solid #1e3f3f;
-        }
-
-        .modal-spec-box {
-            background-color: #f1f8f7;
-            color: #1e3f3f;
-            border: 1px solid rgba(30, 63, 63, 0.22);
-            border-radius: 4px;
-            padding: 8px 10px;
-            height: 100%;
         }
 
         /* ===== FOOTER ===== */
@@ -457,23 +259,6 @@
         .st-3 { top: 52%; left: 52%; transform: rotate(-5deg); }
         .st-4 { top: 58%; left: 77%; transform: rotate(10deg); }
 
-        .footer-content .row > div {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-        }
-
-        .sgr-footer .nav {
-            padding-left: 0;
-            margin-left: 0;
-            align-items: flex-start;
-        }
-
-        .sgr-footer .nav-link {
-            padding-left: 0;
-        }
-
         @media(min-width:768px) {
             .menu-toggle, .sidebar, .overlay {
                 display: none
@@ -489,21 +274,294 @@
             }
         }
 
-        @media (max-width: 768px) {
-            body { overflow-x: hidden; }
-            .hero { padding: 24px 20px; }
-            .brg-controls-right,
-            .brg-search-input,
-            .brg-sort-select { width: 100%; min-width: 0; }
+        .nav-search {
+            display: flex;
+            align-items: center;
         }
+
+        .nav-search input {
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, .25);
+            background: transparent;
+            padding: 6px 4px;
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--ink);
+            width: 140px;
+            outline: none;
+        }
+
+        .nav-search input::placeholder {
+            color: rgba(0, 0, 0, .4);
+        }
+
+        .nav-search input:focus {
+            border-bottom-color: var(--ink);
+        }
+
+        .search-icon {
+            font-size: 30px;
+            opacity: .5;
+            margin-right: 6px;
+        }
+
+        @media (max-width:768px) {
+            body {
+                overflow-x: hidden;
+            }
+            .hero {
+                padding: 24px 20px;
+            }
+            iframe {
+                max-width: 100%;
+            }
+        }
+
+        .sr-contact {
+            max-width: 1100px;
+            width: 100%;
+            border: 4px solid #1e3f3f;
+            font-family: 'Space Mono', monospace;
+            background: #e7e5df;
+            color: #1e3f3f;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            grid-template-areas:
+                "head note"
+                "name note"
+                "email note"
+                "comment note";
+        }
+
+        .sr-head { grid-area: head; }
+        .sr-note-box { grid-area: note; }
+        .sr-row:nth-of-type(2) { grid-area: name; }
+        .sr-row:nth-of-type(3) { grid-area: email; }
+        .sr-row:nth-of-type(4) { grid-area: comment; }
+
+        .sr-row {
+            border-bottom: 4px solid #1e3f3f;
+            border-right: 4px solid #1e3f3f;
+            padding: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .sr-contact {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "head"
+                    "name"
+                    "email"
+                    "comment"
+                    "note";
+            }
+            .sr-row,
+            .sr-head {
+                border-right: none;
+            }
+            .sr-contact-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .sr-submit {
+                width: 100%;
+                text-align: center;
+            }
+            .sr-icons {
+                justify-content: flex-end;
+            }
+        }
+
+        .sr-head {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .sr-logo {
+            border-right: 4px solid #1e3f3f;
+            padding: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .sr-title {
+            padding: 14px;
+            text-align: center;
+            font-size: 32px;
+            letter-spacing: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sr-contact input,
+        .sr-contact textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 16px;
+            color: inherit;
+        }
+
+        .sr-contact textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        .sr-note-box {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sr-note {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .sr-contact-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .sr-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sr-icons span {
+            padding: 4px 6px;
+            font-size: 20px;
+        }
+
+        .sr-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .sr-submit:hover img {
+            content: url("./img/submit_en_d.png");
+        }
+
+        .sr-page {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px 80px;
+        }
+
+        @media (max-width: 768px) {
+            .sr-page {
+                padding-bottom: 120px;
+            }
+        }
+
+        .link1 {
+            color: #1e3f3f;
+        }
+
+        /* --- LỚP PHỦ MỜ NỀN --- */
+        #overlay-troll {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            z-index: 9998;
+        }
+
+        /* --- KHUNG CAPTCHA HIỆN RA --- */
+        #captchaWrapper { display: none; }
+        .captcha-active {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            z-index: 9999 !important;
+            display: flex !important;
+        }
+
+        .captcha-container {
+            background-color: #f9f9f9;
+            border: 1px solid #d3d3d3;
+            border-radius: 3px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            width: 300px;
+            height: 74px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .fake-checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #c1c1c1;
+            background-color: #fff;
+            border-radius: 2px;
+            margin-right: 15px;
+            position: relative;
+        }
+
+        .fake-checkbox::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 8px;
+            border-left: 3px solid #28a745;
+            border-bottom: 3px solid #28a745;
+            top: 6px;
+            left: 5px;
+            transform: rotate(-45deg);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        #realCaptcha:checked + .fake-checkbox::after { opacity: 1; }
+
+        .captcha-text {
+            color: #000;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            user-select: none;
+        }
+
+        .captcha-logo {
+            position: absolute;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .captcha-logo img { width: 44px; }
     </style>
 </head>
 
 <body>
+    <div id="overlay-troll"></div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
     <!-- SIDEBAR -->
     <div class="sidebar" id="sidebar">
-        <a href="#">Trang chủ</a>
+        <a href="index.html">Trang chủ</a>
         <div class="sidebar-dropdown">
             <button class="sidebar-toggle" onclick="toggleSidebarDropdown(this)">
                 Bộ sưu tâp <i class="bi bi-caret-down-fill"></i><span>▾</span>
@@ -582,236 +640,80 @@
                 </form>
             </div>
 
-            <div class="overlay" onclick="toggleMenu()"></div>
             <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
 
-        <div class="py-5">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-                <div>
-                    <h1 style="font-family: Space Mono;" title="xuất xứ: Ý; Nhà sản xuất: May Cheong Group (Bburago)">Bburago</h1>
-                    <small class="text-muted">Đang hiển thị <strong id="brgCount">2</strong> / <span id="brgTotal">2</span> mẫu</small>
+        <!-- CONTACT FORM -->
+        <form class="sr-page" id="supportForm">
+            <div class="sr-contact">
+                <div class="sr-row sr-head">
+                    <div class="sr-logo"><img src="./img/tem vn.png" alt="logo" width="88"></div>
+                    <div class="sr-title"><b>CONTACT</b></div>
                 </div>
-            </div>
 
-            <div class="brg-toolbar">
-                <div class="brg-filter-group" id="brgFilterGroup"></div>
-                <div class="brg-controls-right">
-                    <select class="brg-sort-select" id="brgSortSelect" aria-label="Sắp xếp xe">
-                        <option value="az" selected>Tên: A → Z (STT 1–2)</option>
-                        <option value="za">Tên: Z → A (STT 1–2)</option>
-                        <option value="num">Mã gốc: #001 → #002</option>
-                    </select>
-                    <input type="text" class="brg-search-input" id="brgSearchInput" placeholder="Tìm tên xe, tỉ lệ, mã..." />
+                <div class="sr-row">
+                    <input type="text" name="name" placeholder="Họ và tên" required>
                 </div>
-            </div>
 
-            <div class="row g-4" id="brgCardsRow"></div>
-        </div>
-    </section>
-
-    <button id="btnScrollTop" style="position: fixed; bottom: 40px; right: 40px;
-               z-index: 1000; opacity: 0; pointer-events: none;
-               transition: opacity 0.3s ease;
-               border: none; background: none; padding: 0;">
-        <img src="./img/up_kb.png" alt="Scroll to top" width="50">
-    </button>
-
-    <script>
-        /* ===== SCROLL TOP ===== */
-        const btnScrollTop = document.getElementById('btnScrollTop');
-
-        function adjustButtonPosition() {
-            btnScrollTop.style.bottom = window.innerWidth <= 768 ? '80px' : '40px';
-        }
-
-        window.addEventListener('resize', adjustButtonPosition);
-        adjustButtonPosition();
-
-        window.addEventListener('scroll', () => {
-            const visible = window.scrollY > 300;
-            btnScrollTop.style.opacity = visible ? '1' : '0';
-            btnScrollTop.style.pointerEvents = visible ? 'auto' : 'none';
-        });
-
-        btnScrollTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        /* ===== SIDEBAR TOGGLE ===== */
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.querySelector('.overlay');
-
-        function toggleMenu() {
-            sidebar.classList.toggle('active');
-            if (overlay) overlay.classList.toggle('active');
-        }
-
-        function toggleSidebarDropdown(btn) {
-            const dropdown = btn.closest('.sidebar-dropdown');
-            dropdown.classList.toggle('active');
-        }
-
-        /* ===== BBURAGO FILTERS ===== */
-        const BRG_FILTERS = [
-            { key: 'all', label: 'Tất cả' },
-            { key: 'f1', label: 'Formula Racing' },
-            { key: 'signature', label: 'Signature' },
-            { key: 'raceplay', label: 'Race & Play' },
-            { key: 'scale43', label: '1:43' },
-            { key: 'scale64', label: '1:64' },
-            { key: 'tag', label: 'SOLD / TAG' }
-        ];
-
-        /* ===== BBURAGO DATA (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
-        // [origId, name, line, img, scale, cond, origin, note, origPrice, salePrice, code, tag]
-        const brgData = [
-            ["#001", "Oracle Red Bull racing RB21", "Formula Racing", "./img/redbull_f1.gif.gif", "1:43", "90%", "China", "", "339.000", "0", "001", ""],
-            ["#002", "Oracle Red Bull racing RB21", "Formula Racing", "./img/redbull_f1_sm.jpg", "1:64", "90%", "China", "", "229.000", "0", "002", ""]
-        ];
-
-        const brgCardsRow = document.getElementById('brgCardsRow');
-        const brgCountEl = document.getElementById('brgCount');
-        const brgTotalEl = document.getElementById('brgTotal');
-        const brgFilterGroup = document.getElementById('brgFilterGroup');
-        const brgSortSelect = document.getElementById('brgSortSelect');
-        const brgSearchInput = document.getElementById('brgSearchInput');
-        let brgCurrentFilter = 'all';
-
-        brgTotalEl.textContent = brgData.length;
-
-        brgFilterGroup.innerHTML = BRG_FILTERS.map((f, i) =>
-            `<button type="button" class="brg-filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
-        ).join('');
-
-        function normalizeNameForSort(name) {
-            return name
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/^['"“‘`]+/, '')
-                .trim();
-        }
-
-        function brgMatchFilter(car, filter) {
-            const name = String(car[1] || '').toUpperCase();
-            const line = String(car[2] || '').toUpperCase();
-            const scale = String(car[4] || '').toUpperCase();
-            const cond = String(car[5] || '').toUpperCase();
-            const tag = String(car[11] || '').trim().toUpperCase();
-
-            if (filter === 'all') return true;
-            if (filter === 'f1') return line.includes('FORMULA') || line.includes('F1') || name.includes('RB21');
-            if (filter === 'signature') return line.includes('SIGNATURE');
-            if (filter === 'raceplay') return line.includes('RACE') || line.includes('PLAY');
-            if (filter === 'scale43') return scale.includes('1:43');
-            if (filter === 'scale64') return scale.includes('1:64');
-            if (filter === 'tag') return Boolean(tag) || cond.includes('ĐÃ BÁN');
-            return true;
-        }
-
-        function openBrgModal(car, displayNo) {
-            const [origId, name, line, img, scale, cond, origin, note, origPrice, salePrice, code, tag] = car;
-            const noteDisplay = note && note !== '0' ? note : '—';
-            const content = document.getElementById('carModalContent');
-
-            content.innerHTML = `
-                <img src="${img}" alt="${name}" class="img-fluid rounded border mb-3 w-100" style="max-height:250px;object-fit:cover;border-color:#1e3f3f!important;" onerror="this.src='./img/decal3.png'">
-                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${tag ? `<span class="badge bg-danger">${tag}</span>` : ''}</h5>
-                <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${line}</p>
-                <div class="row g-2 small">
-                    <div class="col-6"><div class="modal-spec-box"><b>Tỉ lệ:</b> ${scale || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Mã:</b> ${code || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Xuất xứ:</b> ${origin || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Tình trạng:</b> ${cond || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Giá gốc:</b> ${origPrice && origPrice !== '0' ? origPrice + 'đ' : '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Giá bán:</b> ${salePrice && salePrice !== '0' ? salePrice + 'đ' : '—'}</div></div>
+                <div class="sr-row">
+                    <input type="email" name="email" placeholder="Email..." required>
                 </div>
-                <div class="mt-3 small modal-spec-box"><b>Ghi chú:</b> ${noteDisplay}</div>
-            `;
-            const modalEl = document.getElementById('carInfoModal');
-            bootstrap.Modal.getOrCreateInstance(modalEl).show();
-        }
 
-        function renderBrgCards() {
-            const kw = brgSearchInput.value.trim().toLowerCase();
-            const sortMode = brgSortSelect.value;
+                <div class="sr-row sr-textarea">
+                    <textarea name="comment" placeholder="Comment..." required></textarea>
+                </div>
 
-            const filtered = brgData
-                .map((car, rawIdx) => ({ car, rawIdx }))
-                .filter(({ car }) => {
-                    const okFilter = brgMatchFilter(car, brgCurrentFilter);
-                    const okKw = !kw ||
-                        car[0].toLowerCase().includes(kw) ||
-                        car[1].toLowerCase().includes(kw) ||
-                        car[2].toLowerCase().includes(kw) ||
-                        car[4].toLowerCase().includes(kw) ||
-                        car[10].toLowerCase().includes(kw);
-                    return okFilter && okKw;
-                })
-                .sort((a, b) => {
-                    if (sortMode === 'num') return a.car[0].localeCompare(b.car[0]) || (a.rawIdx - b.rawIdx);
-                    const cmp = normalizeNameForSort(a.car[1]).localeCompare(normalizeNameForSort(b.car[1]), 'vi');
-                    return sortMode === 'za' ? -cmp : cmp;
-                });
+                <div class="sr-note-box">
+                    <div class="sr-note">
+                        <strong><b style="font-family: 'Playwrite CU Guides', cursive; font-size: medium;">Lưu ý:</b></strong><br>
+                        <br><br>
+                        Không cung cấp hay điền thông tin cá nhân mang tính nhạy cảm (ngoại trừ thông tin phải cung cấp),
+                        hay sử dụng từ ngữ mang tính lăng mạ, xúc phạm cá nhân, tập thể
+                        dưới mọi hình thức (ở comment).
+                        <br><br>
+                        Mọi phản hồi của bạn tôi sẽ tiếp nhận và cố gắng phản hồi sớm nhất cho bạn.
+                        <br><br>
+                        Nếu phải "xác thực" hãy bình tĩnh vì đó là tính năng <b>[THẬN TRỌNG!]</b> để không bị sốc!
+                    </div>
+                    <br>
+                    <div class="sr-contact-actions">
+                        <div class="sr-icons">
+                            <span><a class="link1" href="https://www.facebook.com/saigonrace"><i class="bi bi-facebook"></i></a></span>
+                            <span><a class="link1" href="https://www.instagram.com/vinh_an_huynh_pham/"><i class="bi bi-instagram"></i></a></span>
+                            <span><a class="link1" href="https://zalo.me/0944835045"><i class="bi bi-telephone-fill"></i></a></span>
+                        </div>
+                        <br>
+                        <div id="action-wrapper">
+                            <button type="submit" class="sr-submit" id="mainSubmitBtn" style="border:none; background:transparent; cursor:pointer;">
+                                <img src="./img/submit_en.png" alt="Submit" width="100">
+                            </button>
 
-            brgCountEl.textContent = filtered.length;
-
-            if (!filtered.length) {
-                brgCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
-                return;
-            }
-
-            brgCardsRow.innerHTML = filtered.map(({ car, rawIdx }, idx) => {
-                const [origId, name, line, img, scale, , , , , , , tag] = car;
-                const displayNo = `#${String(idx + 1).padStart(3, '0')}`;
-                const tagClass = tag === 'SOLD' ? 'sold' : '';
-                const tagHtml = tag ? `<div class="card-accessory-tag ${tagClass}">${tag}</div>` : '';
-
-                return `
-                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                        <div class="card shadow-sm">
-                            ${tagHtml}
-                            <div class="card-img-box">
-                                <img src="${img}" alt="${name}" loading="lazy" onerror="this.src='./img/decal3.png'">
-                                <span class="card-scale-tag">${scale}</span>
-                            </div>
-                            <div class="card-body">
-                                <h5 class="card-title mb-1">${name}</h5>
-                                <p class="card-text text-muted small">${line}</p>
-                                <div class="card-footer-row">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" data-idx="${rawIdx}" data-display="${displayNo}">Xem thêm</button>
-                                    <small class="text-body-dark fw-bold" title="Mã gốc ${origId}">${displayNo}</small>
-                                </div>
+                            <div id="captchaWrapper">
+                                <label class="captcha-container">
+                                    <input type="checkbox" id="realCaptcha" style="display:none;">
+                                    <div class="fake-checkbox"></div>
+                                    <span class="captcha-text">I'm not g*y!</span>
+                                    <div class="captcha-logo">
+                                        <img src="./img/rcc.png" alt="reCAPTCHA">
+                                        <span style="font-size: 8px;">Privacy - Terms</span>
+                                    </div>
+                                </label>
                             </div>
                         </div>
                     </div>
-                `;
-            }).join('');
+                </div>
+            </div>
+        </form>
+    </section>
 
-            brgCardsRow.querySelectorAll('button[data-idx]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const entry = brgData[Number(btn.dataset.idx)];
-                    if (entry) openBrgModal(entry, btn.dataset.display);
-                });
-            });
-        }
+    <audio id="warningSound" preload="auto">
+        <source src="./img/audio/anime-ahh.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gaySound" preload="auto">
+        <source src="./img/audio/gey-echo.mp3" type="audio/mpeg">
+    </audio>
 
-        brgFilterGroup.addEventListener('click', e => {
-            const btn = e.target.closest('.brg-filter-btn');
-            if (!btn) return;
-            brgFilterGroup.querySelectorAll('.brg-filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            brgCurrentFilter = btn.dataset.filter;
-            renderBrgCards();
-        });
-
-        brgSortSelect.addEventListener('change', renderBrgCards);
-        brgSearchInput.addEventListener('input', renderBrgCards);
-        renderBrgCards();
-    </script>
-
-    <!-- FOOTER (GIỮ NGUYÊN BẢN GỐC) -->
+    <!-- FOOTER -->
     <footer class="sgr-footer">
         <div class="container footer-content">
             <div class="row">
@@ -846,7 +748,7 @@
                                 <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a href="contact.bst.html" class="nav-link ps-0">Contact</a></li>
+                        <li class="nav-item"><a href="contact-bst.html" class="nav-link ps-0">Contact</a></li>
                         <li class="nav-item"><a href="about-bst.html" class="nav-link ps-0">About</a></li>
                     </ul>
                 </div>
@@ -872,26 +774,123 @@
                 </div>
             </div>
         </div>
-
-        <!-- Modal hiển thị thông tin -->
-        <div class="modal fade" id="carInfoModal" tabindex="-1" aria-labelledby="carInfoModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;">
-                            <img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> Thông tin xe
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-                    </div>
-                    <div class="modal-body" id="carModalContent"></div>
-                </div>
-            </div>
-        </div>
     </footer>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function toggleSidebarDropdown(btn) {
+            const dropdown = btn.closest('.sidebar-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const sgrForm = document.getElementById("supportForm");
+            const sgrBtn = document.getElementById("mainSubmitBtn");
+            const sgrOverlay = document.getElementById("overlay-troll");
+            const sgrCaptcha = document.getElementById("captchaWrapper");
+            const sgrCheck = document.getElementById("realCaptcha");
+
+            let isTrollDone = false;
+
+            if (sgrForm) {
+                sgrForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+
+                    if (!isTrollDone) {
+                        if (sgrOverlay) sgrOverlay.style.display = "block";
+                        if (sgrBtn) sgrBtn.style.display = "none";
+                        if (sgrCaptcha) {
+                            sgrCaptcha.style.display = "flex";
+                            sgrCaptcha.classList.add("captcha-active");
+                        }
+                    } else {
+                        performSGRSubmit(this);
+                    }
+                });
+            }
+
+            if (sgrCheck) {
+                sgrCheck.onchange = function() {
+                    const txt = document.querySelector('.captcha-text');
+                    const a1 = document.getElementById("warningSound");
+                    const a2 = document.getElementById("gaySound");
+
+                    this.disabled = true;
+                    if (txt) txt.innerText = "Đang Xác nhận...";
+                    if (a1) a1.play().catch(() => {});
+
+                    setTimeout(() => {
+                        if (a1) { a1.pause(); a1.currentTime = 0; }
+                        if (a2) a2.play().catch(() => {});
+
+                        if (txt) {
+                            txt.innerText = "Đã xác nhận: bạn bị G*Y!";
+                            txt.style.color = "#ff4444";
+                            txt.style.fontWeight = "bold";
+                        }
+
+                        setTimeout(() => {
+                            alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
+                            isTrollDone = true;
+
+                            if (sgrOverlay) {
+                                sgrOverlay.style.display = 'none';
+                                sgrOverlay.style.setProperty("display", "none", "important");
+                            }
+                            if (sgrCaptcha) {
+                                sgrCaptcha.style.display = 'none';
+                                sgrCaptcha.style.setProperty("display", "none", "important");
+                                sgrCaptcha.classList.remove('captcha-active');
+                            }
+
+                            if (sgrBtn) {
+                                sgrBtn.style.display = 'flex';
+                                sgrBtn.style.visibility = 'visible';
+                                sgrBtn.style.opacity = '1';
+                                sgrBtn.style.pointerEvents = 'auto';
+                            }
+                        }, 1500);
+                    }, 3000);
+                };
+            }
+
+            function performSGRSubmit(formElement) {
+                const formData = new FormData(formElement);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+
+                if (sgrBtn) sgrBtn.style.opacity = "0.5";
+
+                const scriptURL = "https://script.google.com/macros/s/AKfycbzTb-k45hzmfcPK2dKxyKQZCBR-iIA6JyrQTDx30P8_kS0l4Upi77PElq3Hz-G5Q_IL/exec";
+
+                fetch(scriptURL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ data: dataObj })
+                })
+                .then(() => {
+                    window.location.href = "pass-bst.html";
+                })
+                .catch(err => {
+                    console.error("Lỗi SGR:", err);
+                    alert("Lỗi kết nối Server!");
+                });
+            }
+        });
+    </script>
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
-    <script src="info.js"></script>
+    <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "926c8debfdb2429ea4dc0ca26f7975b6"}'></script><!-- Cloudflare Pages Analytics -->
 </body>
 
 </html>
