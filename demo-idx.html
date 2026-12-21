@@ -5,23 +5,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
-    <title>SGR Collectibles_404</title>
+    <title>SGR Collectibles_About</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico" />
 
     <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Bootstrap JS Bundle (includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <style>
         :root {
             --ink: #1e3f3f;
@@ -41,11 +40,71 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: clip;
+        }
+
+        .card {
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .card-title {
+            color: var(--ink);
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .card-text.text-muted {
+            font-size: 12px;
+            letter-spacing: -0.2px;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .btn-outline-dark {
+            border-color: var(--ink);
+            color: var(--ink);
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            border-radius: 0;
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--ink);
+            color: #fff;
+        }
+
+        .text-body-dark {
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0.5;
         }
 
         /* ===== FULL BROWSER HERO ===== */
         .hero {
-            min-height: 100vh;
+            position: relative;
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -196,21 +255,12 @@
             display: block;
         }
 
-        .cta {
-            display: inline-block;
-            padding: 14px 28px;
-            background: #1e3f3f;
-            color: #fff;
-            font-size: 12px;
-            text-decoration: none;
-        }
-
-        /* ===== SGR SIGNAL ICON (WALL-MOUNTED CORNER WIDGET) ===== */
+        /* ===== SGR SIGNAL ICON (SCROLLS WITH HERO LAYER) ===== */
         .sgr-signal-dock {
-            position: fixed;
+            position: absolute;
             right: 0;
             top: 132px;
-            z-index: 180;
+            z-index: 120;
             background: transparent;
             pointer-events: none;
         }
@@ -343,6 +393,24 @@
             filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
         }
 
+        /* Chỉ icon mặt đèn đổi giữa màu chính và màu phụ trầm */
+        .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+            animation: sgrIconDual 0.72s ease-in-out infinite alternate;
+        }
+
+        @keyframes sgrIconDual {
+            0%, 30% {
+                opacity: 1;
+                color: #ff4738;
+                filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+            }
+            70%, 100% {
+                opacity: 0.72;
+                color: #a8201a;
+                filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(255, 59, 48, .25));
+            }
+        }
+
         .sgr-signal-icon[data-state="green"] .cell.green .lens {
             background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
         }
@@ -460,22 +528,188 @@
             margin-right: 6px;
         }
 
+        /* ===== ABOUT BODY LAYOUT FIX ===== */
+        .about-page {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 15px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .about-banner {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .about-banner img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .about-story {
+            padding: 0;
+        }
+
+        .about-story h2 {
+            font-size: clamp(20px, 2.4vw, 28px);
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .about-story p {
+            font-size: 14px;
+            line-height: 1.75;
+            opacity: .88;
+            margin: 0;
+        }
+
+        .about-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            align-items: start;
+        }
+
+        .process,
+        .middle-column,
+        .right-column {
+            min-width: 0;
+        }
+
+        .process {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .middle-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .process h3,
+        .about-me h3,
+        .contact h3,
+        .right-column > h3 {
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .process,
+        .about-me,
+        .contact,
+        .fanpage,
+        .image-box {
+            padding: 0;
+        }
+
+        .tenure-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border: 2px solid var(--ink);
+            background: rgba(30, 63, 63, 0.04);
+            border-radius: 6px;
+        }
+
+        .tenure-box h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .tenure-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+
+        .feature-card.feature-image {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 100%;
+        }
+
+        .feature-card.feature-image iframe {
+            max-width: 100%;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 992px) {
+            .about-bottom {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .right-column {
+                grid-column: 1 / -1;
+            }
+        }
+
         @media (max-width: 768px) {
             body {
-                overflow-x: hidden;
+                overflow-x: clip;
             }
             .hero {
                 padding: 24px 20px;
             }
             .sgr-signal-dock {
-                position: static;
-                display: flex;
-                justify-content: flex-end;
-                margin: 12px -20px 0 0;
+                right: 0;
+                top: 112px;
+                margin: 0;
             }
-            iframe {
-                max-width: 100%;
+            .about-page {
+                padding: 20px 0 36px;
+                gap: 24px;
             }
+            .about-bottom {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .right-column {
+                grid-column: auto;
+            }
+        }
+
+        .link-dark1 {
+            color: #1e3f3f;
+        }
+
+        .neon-hover {
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+            color: #1e3f3f;
+            cursor: pointer;
+            transition: color 0.25s ease;
+        }
+
+        .neon-hover:hover {
+            color: #4ccfc1;
+            text-shadow: 0 0 3px rgba(76, 207, 193, 0.4), 0 0 6px rgba(76, 207, 193, 0.25);
+        }
+
+        .fanpage,
+        .image-box {
+            padding: 10px 0;
         }
     </style>
 </head>
@@ -500,6 +734,7 @@
                 <a href="bst-brg.html">Burago</a>
             </div>
         </div>
+
         <div class="sidebar-dropdown">
             <button class="sidebar-toggle" onclick="toggleSidebarDropdown(this)">
                 Shop <i class="bi bi-caret-down-fill"></i><span>▾</span>
@@ -513,23 +748,46 @@
         </div>
         <a href="contact-bst.html">Contact</a>
         <a href="about-bst.html">About</a>
-        <br>
-        <form class="nav-search" action="https://www.google.com/search" method="GET" target="_blank">
-            <span class="search-icon">⌕</span>
-            <input type="text" name="q" placeholder="Search Google…" required />
-        </form>
     </div>
 
     <section class="hero">
         <!-- NAVBAR -->
         <div class="nav">
-            <div class="logo" style="font-size: medium;">
-                <a href="index.html" style="color: #1e3f3f;text-decoration: none;">
-                    <img src="./img/N-sgr.png" alt="logo" width="100" class="me-2"> Collectibles
+            <div class="logo" style="font-size: larger;">
+                <a href="index.html" style="color: #1e3f3f;text-decoration: none;"><img src="./img/N-sgr.png" alt="logo" width="100" class="me-2"> Collectibles
                 </a>
             </div>
 
-            <div class="nav-search-wrapper">
+            <div class="menu">
+                <a href="index.html">Trang chủ</a>
+
+                <div class="dropdown">
+                    <a href="#">Bộ sưu tập ▾</a>
+                    <div class="dropdown-content">
+                        <a href="bst-hw.html">Hotwheels</a>
+                        <a href="bst-m-box.html">Macthbox</a>
+                        <a href="bst-tmc.html">Tomica</a>
+                        <a href="bst-mjr.html">Majorette</a>
+                        <a href="bst-p-race.html">Poprace</a>
+                        <a href="bst-mst.html">Maisto</a>
+                        <a href="bst-brg.html">Burago</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Shop ▾</a>
+                    <div class="dropdown-content">
+                        <a href="404-bst.html">Sản phẩm <b style="font-size: small;">[Coming soon...]</b></a>
+                        <a href="tl-bst.html">Thanh lý</a>
+                        <a href="sold-bst.html">Sold/ Sold out</a>
+                        <a href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
+                    </div>
+                </div>
+                <a href="contact-bst.html">Contact</a>
+                <a href="about-bst.html">About</a>
+            </div>
+
+            <div class="menu">
                 <form class="nav-search" action="https://www.google.com/search" method="GET" target="_blank">
                     <span class="search-icon">⌕</span>
                     <input type="text" name="q" placeholder="Search Google…" required />
@@ -539,9 +797,9 @@
             <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
 
-        <!-- SIGNAL DOCK (TRANSPARENT, WALL-MOUNTED RIGHT EDGE) -->
+        <!-- SIGNAL DOCK (TRANSPARENT, WALL-MOUNTED RIGHT EDGE, SCROLLS WITH HERO) -->
         <div class="sgr-signal-dock">
-            <div class="sgr-signal-icon" id="sgrBackSignal" data-mount="right-edge" data-state="red" style="--size: 52px;" aria-label="Đèn báo quay lại">
+            <div class="sgr-signal-icon" id="sgrAboutSignal" data-mount="right-edge" data-state="red" style="--size: 52px;" aria-label="Đèn báo trạng thái nhạc">
                 <div class="body">
                     <div class="cell green" data-slot="green">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
@@ -554,157 +812,202 @@
                 </div>
                 <svg class="mount-svg" viewBox="0 0 116 140">
                     <defs>
-                        <linearGradient id="pipeH404" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="pipeHAbout" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#447df8"/>
                             <stop offset="55%" stop-color="#2452d4"/>
                             <stop offset="100%" stop-color="#122a7a"/>
                         </linearGradient>
-                        <linearGradient id="pipeV404" x1="0" y1="0" x2="1" y2="0">
+                        <linearGradient id="pipeVAbout" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stop-color="#1b43b8"/>
                             <stop offset="50%" stop-color="#447df8"/>
                             <stop offset="100%" stop-color="#122a7a"/>
                         </linearGradient>
                     </defs>
-                    <!-- Ống ngang nối ra rồi bẻ vuông bám sát mép phải màn hình -->
                     <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeH404)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Khớp nối sát cạnh phải đèn -->
-                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeV404)" stroke="#0e1621" stroke-width="4"/>
-                    <!-- Thanh neo sát mép tường phải -->
-                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeH404)" stroke="#0e1621" stroke-width="4"/>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeHAbout)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeVAbout)" stroke="#0e1621" stroke-width="4"/>
+                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeHAbout)" stroke="#0e1621" stroke-width="4"/>
                 </svg>
             </div>
         </div>
 
-        <section class="container py-5" style="text-align: center;">
-            <img style="cursor: pointer;" onclick="window.open('https://www.youtube.com/shorts/tqFZ3fUsGTs', '_blank', 'noopener,noreferrer')" src="./img/404.png" alt="img" width="300" title="Click vô nút F5 để quay về hoặc nút Quay lại để về trang chủ.">
-            <br>
-            <div style="padding: 40px;">
-                <h1 class="text-dark">Oops!</h1>
-                <p class="text-dark"><i class="bi bi-exclamation-triangle-fill"></i> Vui lòng quay lại sau!</p>
-                <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
-                    <button id="btnBackSequence" class="cta btn btn-outline-dark" type="button" onclick="toggleAudio2()">
-                        Quay lại <i class="bi bi-arrow-return-left"></i>
-                    </button>
+        <section class="about-page">
+            <!-- Banner -->
+            <div class="about-banner text-center">
+                <img src="./img/GMN_PR2.png" alt="About Armonia Excursions">
+            </div>
 
-                    <button type="button" class="cta btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#gameModal">
-                        <i class="bi bi-controller"></i> Chơi game Dino
-                    </button>
+            <!-- Câu chuyện -->
+            <div class="about-story">
+                <h2>Bạn bắt đầu chơi xe mô hình từ đâu<b style="font-size: larger; font-family: space mono;">?</b></h2>
+                <p>
+                    Hành trình sưu tầm của tôi bắt đầu từ những chiếc xe ngẫu hứng, cho đến khi 'vận may' mỉm cười với chiếc Hot Wheels STH đầu tiên. Đó chính là cột mốc biến sở thích cá nhân thành niềm đam mê thực thụ. Hiện tại, bộ sưu tập đã không còn gói gọn trong Hot Wheels mà được mở rộng sang nhiều dòng mô hình cao cấp khác, tạo nên một hệ sinh thái xe thu nhỏ đa dạng và đầy màu sắc.
+                </p>
+            </div>
+
+            <!-- 3 cột dưới -->
+            <div class="about-bottom">
+                <div class="process">
+                    <h3>Hành trình <i class="bi bi-rocket-takeoff"></i></h3>
+                    <p><b>2023:</b> bắt đầu sưu tập.<br><b>2024 - 2025:</b> ý tưởng đưa toàn bộ xe mình có lên web dạng bst số.<br><b>2025 - NAY:</b> định hướng mới, mục tiêu phát triển <b>SGR Collectibles</b><br> Coming soon...</p>
+
+                    <div class="tenure-box">
+                        <h4>Thâm niên &amp; Gu <i class="bi bi-car-front-fill"></i></h4>
+                        <ul>
+                            <li><b>Bắt đầu:</b> 02/2023 (~3–4 năm)</li>
+                            <li><b>Trọng tâm:</b> JDM, off-road &amp; 1:64 display</li>
+                            <li><b>Ưu tiên giữ:</b> Porsche, Nissan</li>
+                            <li><b>Lưu trữ:</b> Web catalog SGR</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="middle-column">
+                    <div class="about-me">
+                        <h3>Về tôi <i class="bi bi-person-wheelchair"></i></h3>
+                        <div class="card shadow-sm">
+                            <img src="./img/AN.jpg" alt="64_Dodge_330">
+                            <div class="card-body">
+                                <h5 class="card-title mb-1 neon-hover" title="đừng tò mò 🤣">Huynh Pham Vinh An</h5>
+                                <p class="card-text text-muted">Sinh Viên (graphic design)<br>Cao Đẳng FPT PoLYTECHNIC</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo()">
+                                            Xem thêm
+                                        </button>
+                                    </div>
+                                    <small id="audioPlayLabel" class="text-body-dark" onclick="toggleAudio()" style="cursor: pointer; transition: 0.2s;"
+                                        onmouseover="this.style.opacity='0.6'; this.style.color='#ff4d4d';"
+                                        onmouseout="this.style.opacity='1'; this.style.color='#1e3f3f';">▶ PLAY</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact">
+                        <h3>Tài liệu <i class="bi bi-filetype-exe"></i></h3>
+                        <p><a class="link-dark1" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></p>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <h3>Fanpage <i class="bi bi-facebook"></i></h3>
+                    <div class="fanpage">
+                        <div class="feature-card feature-image">
+                            <iframe
+                                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsaigonrace%2F&tabs&width=340&height=330&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId"
+                                width="340"
+                                height="330"
+                                style="border:none;overflow:hidden;width:100%;max-width:340px;height:332px;min-height:330px;"
+                                scrolling="no"
+                                frameborder="0"
+                                allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                            </iframe>
+
+                            <div class="image-box">
+                                <a href="404-bst.html"><img src="./img/bna1.gif" alt="About Armonia Excursions" width="340"></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-
-        <!-- Modal -->
-        <div class="modal fade" id="gameModal" tabindex="-1" aria-labelledby="gameModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="gameModalLabel" style="color: #1e3f3f; font-family: Space Mono;">
-                            Trò chơi Dino🦖 <i class="bi bi-info-circle-fill" title="© 2016-2025 - Google Chrome Dinosaur Game Online"></i>
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-                    </div>
-                    <div class="modal-body text-center">
-                        <iframe src="https://chromedino.com/" width="100%" height="300" style="border: none;" loading="lazy"></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <audio id="bgMusic" preload="auto">
-            <source src="./img/audio/winxperro.mp3" type="audio/mpeg">
-        </audio>
-        <audio id="warningSound" preload="auto">
-            <source src="./img/audio/windows-startup-crash.mp3" type="audio/mpeg">
-        </audio>
-
-        <script>
-            const BACK_TARGET_PAGE = "index.html";
-            const RED_TO_GREEN_MS = 6850; // 6.85s đèn đỏ -> chuyển xanh
-            const EXIT_MS = 7000;         // ~7s khớp độ dài SFX -> chuyển trang
-
-            let isBackSequenceRunning = false;
-            let titleTimer = null;
-            let greenTimer = null;
-            let exitTimer = null;
-
-            function setBackSignalState(state) {
-                const sig = document.getElementById("sgrBackSignal");
-                if (sig) sig.dataset.state = state;
-            }
-
-            function clearBackSequenceTimers() {
-                clearTimeout(titleTimer);
-                clearTimeout(greenTimer);
-                clearTimeout(exitTimer);
-                titleTimer = null;
-                greenTimer = null;
-                exitTimer = null;
-            }
-
-            function navigateBack() {
-                clearBackSequenceTimers();
-                window.location.href = BACK_TARGET_PAGE;
-            }
-
-            function toggleAudio2() {
-                const audio = document.getElementById("warningSound");
-                const btn = document.getElementById("btnBackSequence");
-
-                if (isBackSequenceRunning) {
-                    clearBackSequenceTimers();
-                    audio.pause();
-                    audio.currentTime = 0;
-                    audio.onended = null;
-                    document.title = "SGR Collectibles_404";
-                    setBackSignalState("red");
-                    if (btn) btn.disabled = false;
-                    isBackSequenceRunning = false;
-                    return;
-                }
-
-                isBackSequenceRunning = true;
-                if (btn) btn.disabled = true;
-                setBackSignalState("red");
-                document.title = "☢️ Tự hủy...";
-
-                titleTimer = setTimeout(() => {
-                    if (isBackSequenceRunning) document.title = "loading...";
-                }, 1500);
-
-                // 6.85s: đèn đỏ chuyển sang xanh
-                greenTimer = setTimeout(() => {
-                    if (isBackSequenceRunning) setBackSignalState("green");
-                }, RED_TO_GREEN_MS);
-
-                const scheduleExit = (durationMs) => {
-                    clearTimeout(exitTimer);
-                    exitTimer = setTimeout(navigateBack, Math.max(durationMs, RED_TO_GREEN_MS));
-                };
-
-                audio.currentTime = 0;
-                audio.onended = navigateBack;
-
-                audio.play().then(() => {
-                    const mediaDurationMs = Number.isFinite(audio.duration) && audio.duration > 0
-                        ? audio.duration * 1000
-                        : EXIT_MS;
-                    scheduleExit(Math.max(mediaDurationMs, EXIT_MS));
-                }).catch(err => {
-                    console.log("Audio play bị chặn:", err);
-                    scheduleExit(EXIT_MS);
-                });
-            }
-        </script>
-        <script>
-            const audio = document.getElementById("bgMusic");
-            audio.loop = false;
-            audio.volume = 0.4;
-            audio.play().catch(err => {
-                console.log("Autoplay bị chặn:", err);
-            });
-        </script>
     </section>
+
+    <audio id="warningSound" preload="auto">
+        <source src="./img/audio/SECRET-TINH HÀ 'SAY HI'.m4a" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const originalTitle = document.title;
+        const PAUSE_BLINK_MS = 3000;     // Nhấp nháy đèn đỏ ~3s khi dừng nhạc -> chuyển xanh chờ
+        const STARTUP_BLINK_MS = 1600;   // Đề-ba nháy nhẹ lúc bật nhạc
+        const STARTUP_GREEN_MS = 2200;   // Chuyển xanh chờ khi nhạc đang chạy
+
+        // 0: đỏ (không nhạc) | 1: đang chạy nhạc (xanh chờ) | 2: đã dừng nhạc (chờ nhấn lần 3 về đỏ)
+        let audioCycleStep = 0;
+        let signalTimer = null;
+        let greenTimer = null;
+
+        function setAboutSignalState(state, blinking = false) {
+            const sig = document.getElementById("sgrAboutSignal");
+            if (!sig) return;
+            sig.dataset.state = state;
+            sig.classList.toggle("blinking", Boolean(blinking));
+        }
+
+        function clearSignalTimers() {
+            clearTimeout(signalTimer);
+            clearTimeout(greenTimer);
+            signalTimer = null;
+            greenTimer = null;
+        }
+
+        function setPlayLabel(text) {
+            const label = document.getElementById("audioPlayLabel");
+            if (label) label.textContent = text;
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById("warningSound");
+            clearSignalTimers();
+
+            if (audioCycleStep === 0) {
+                // Nhấn lần 1: bật nhạc + đề-ba đèn kích hoạt vào trạng thái xanh chờ
+                audio.play().catch(err => {
+                    console.log("Audio play bị chặn:", err);
+                });
+                document.title = "SGR Collectibles_About: 🎵 Đang phát_SECRET - TINH HÀ 'SAY HI' ";
+                setPlayLabel("❚❚ PAUSE");
+                setAboutSignalState("red", true);
+
+                greenTimer = setTimeout(() => {
+                    if (audioCycleStep === 1) {
+                        setAboutSignalState("green", false);
+                    }
+                }, STARTUP_GREEN_MS);
+
+                signalTimer = setTimeout(() => {
+                    if (audioCycleStep === 1) {
+                        setAboutSignalState("green", false);
+                    }
+                }, STARTUP_BLINK_MS);
+
+                audioCycleStep = 1;
+            } else if (audioCycleStep === 1) {
+                // Nhấn lần 2: dừng nhạc, đèn đỏ nháy ~3s rồi chuyển xanh chờ lần nhấn tiếp
+                audio.pause();
+                document.title = originalTitle;
+                setPlayLabel("▶ PLAY (CHỜ)");
+                setAboutSignalState("red", true);
+
+                signalTimer = setTimeout(() => {
+                    if (audioCycleStep === 2) {
+                        setAboutSignalState("green", false);
+                    }
+                }, PAUSE_BLINK_MS);
+
+                audioCycleStep = 2;
+            } else {
+                // Nhấn lần 3: chuyển thẳng về đèn đỏ (không nhạc)
+                audio.pause();
+                audio.currentTime = 0;
+                document.title = originalTitle;
+                setPlayLabel("▶ PLAY");
+                setAboutSignalState("red", false);
+                audioCycleStep = 0;
+            }
+        }
+
+        document.getElementById("warningSound").addEventListener("ended", () => {
+            clearSignalTimers();
+            document.title = originalTitle;
+            setPlayLabel("▶ PLAY");
+            setAboutSignalState("red", false);
+            audioCycleStep = 0;
+        });
+    </script>
 
     <!-- FOOTER -->
     <footer class="sgr-footer">
@@ -768,6 +1071,19 @@
                 </div>
             </div>
         </div>
+
+        <!-- Modal hiển thị thông tin -->
+        <div class="modal fade" id="carInfoModal" tabindex="-1" aria-labelledby="carInfoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;"><img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> INFO</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body" id="carModalContent"></div>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <script>
@@ -788,6 +1104,7 @@
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
+    <script src="info about.js"></script>
 </body>
 
 </html>
