@@ -13,8 +13,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
@@ -25,25 +23,23 @@
     <style>
         :root {
             --ink: #1e3f3f;
+            --sgr-teal: #1e3f3f;
         }
-        
+
         * {
             box-sizing: border-box
         }
-        
+
         body {
             margin: 0;
             font-family: 'Space Mono', monospace;
             color: var(--ink);
             background: #fff url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Cline x1="0" y1="0" x2="0" y2="40" stroke="%23ccc" stroke-width="1" /%3E%3Cline x1="0" y1="0" x2="40" y2="0" stroke="%23ccc" stroke-width="1" /%3E%3C/svg%3E') repeat;
-            /* để footer dính đáy khi trang ngắn */
-            
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        /* ===== FULL BROWSER HERO ===== */
-        
+
         .hero {
             min-height: 100vh;
             width: 100%;
@@ -51,41 +47,40 @@
             flex-direction: column;
             padding: 32px 56px;
         }
+
         /* ===== NAVBAR ===== */
-        
         .nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 13px;
         }
-        
+
         .logo {
             font-weight: 700
         }
-        
+
         .menu {
             display: flex;
             gap: 32px;
         }
-        
+
         .menu a {
             text-decoration: none;
             color: inherit;
             opacity: .65;
             position: relative;
         }
-        
+
         .dropdown {
             position: relative;
         }
-        
+
         .dropdown > a {
             display: inline-block;
             padding-bottom: 8px;
-            /* tạo vùng hover đệm */
         }
-        
+
         .dropdown-content {
             position: absolute;
             top: 100%;
@@ -97,13 +92,12 @@
             display: none;
             z-index: 10;
         }
-        /* MỞ DROPDOWN KHI HOVER CẢ KHỐI */
-        
+
         .dropdown:hover .dropdown-content,
         .dropdown-content:hover {
             display: block;
         }
-        
+
         .dropdown-content a {
             display: block;
             padding: 8px 20px;
@@ -111,26 +105,12 @@
             color: inherit;
             white-space: nowrap;
         }
-        
+
         .dropdown-content a:hover {
             background: rgba(0, 0, 0, .04);
         }
-        /* ===== MAIN ===== */
-        
-        .main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 460px 1fr;
-            align-items: center;
-        }
-        
-        .title {
-            font-size: 88px;
-            font-weight: 700;
-            line-height: 1;
-        }
+
         /* ===== SIDEBAR (MOBILE ONLY) ===== */
-        
         .sidebar {
             position: fixed;
             top: 0;
@@ -143,11 +123,11 @@
             transition: transform .3s ease;
             z-index: 100;
         }
-        
+
         .sidebar.active {
             transform: translateX(0);
         }
-        
+
         .sidebar a {
             display: block;
             margin-bottom: 20px;
@@ -155,11 +135,11 @@
             color: var(--ink);
             font-size: 14px;
         }
-        
+
         .sidebar-dropdown {
             margin-bottom: 20px;
         }
-        
+
         .sidebar-toggle {
             all: unset;
             cursor: pointer;
@@ -170,339 +150,49 @@
             padding: 8px 0;
             color: var(--ink);
         }
-        
+
         .sidebar-toggle span {
             opacity: .5;
         }
-        
+
         .sidebar-sub {
             display: none;
             padding-left: 12px;
             margin-top: 8px;
         }
-        
+
         .sidebar-sub a {
             display: block;
             font-size: 13px;
             opacity: .7;
             margin-bottom: 12px;
         }
-        /* mở dropdown */
-        
+
         .sidebar-dropdown.active .sidebar-sub {
             display: block;
         }
-        /* Overlay */
-        
+
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(30, 63, 63);
+            background: rgba(30, 63, 63, 0.7);
             opacity: 0;
             pointer-events: none;
             transition: .3s;
             z-index: 90;
         }
-        
+
         .overlay.active {
             opacity: 1;
             pointer-events: auto;
-        }
-        
-        .overlay.active {
-            display: block
-        }
-        
-        .overlay.active {
-            display: block
-        }
-        /* ===== MAIN LAYOUT ===== */
-        
-        .main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 460px 1fr;
-            align-items: center;
-        }
-        
-        .left {
-            padding-top: 40px
-        }
-        
-        .credit {
-            font-size: 12px;
-            opacity: .5;
-            margin-bottom: 32px;
-        }
-        
-        .title {
-            font-size: 88px;
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 32px;
-        }
-        
-        .desc {
-            font-size: 14px;
-            line-height: 1.7;
-            opacity: .7;
-            max-width: 340px;
-            margin-bottom: 36px;
-        }
-        
-        .desc::after {
-            content: "|";
-            margin-left: 2px;
-            animation: blink 1s infinite;
-            opacity: .6;
-        }
-        
-        @keyframes blink {
-            0%, 50% {
-                opacity: 1
-            }
-            50.01%,
-            100% {
-                opacity: 0
-            }
-        }
-        
-        .stats {
-            display: flex;
-            gap: 32px;
-            margin-bottom: 40px;
-        }
-        
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .stat-number {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: .5px;
-        }
-        
-        .stat-label {
-            font-size: 12px;
-            opacity: .6;
-        }
-        
-        .cta {
-            display: inline-block;
-            padding: 14px 28px;
-            background: #1e3f3f;
-            color: #fff;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        
-        .right {
-            position: relative;
-            height: 100%;
-            padding: 60px 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-        
-        .about-box h4 {
-            font-size: 14px;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-        
-        .about-box p {
-            font-size: 13px;
-            line-height: 1.7;
-            opacity: .7;
-            max-width: 320px;
-        }
-        
-        .timeline {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .timeline li {
-            font-size: 13px;
-            opacity: .65;
-            margin-bottom: 10px;
-        }
-        /* ảnh chung */
-        
-        .hero-img {
-            position: absolute;
-            object-fit: contain;
-        }
-        /* từng ảnh tự do hoàn toàn */
-        
-        .car {
-            width: 420px;
-            right: 40px;
-            bottom: 40px;
-        }
-        
-        .box {
-            width: 220px;
-            right: 380px;
-            bottom: 60px;
-            opacity: .85;
-        }
-        /* ===== FOOTER ===== */
-        /* LAYER 1: Nền Footer */
-        
-        .sgr-footer {
-            position: relative;
-            background-color: var(--sgr-teal);
-            /* Màu nền dự phòng */
-            /* Chèn ảnh SVG của bạn */
-            
-            background-image: url('./img/bg_ft.svg');
-            /* Đảm bảo ảnh nền nằm dưới cùng và dàn ngang hết cỡ */
-            
-            background-repeat: no-repeat;
-            background-position: bottom center;
-            background-size: cover;
-            /* Hoặc 'contain' nếu bạn muốn thấy toàn bộ skyline không bị mất hình */
-            /* Quan trọng: Triệt tiêu khoảng hở để logo chạm đáy */
-            
-            padding: 60px 0 0 0 !important;
-            overflow: hidden;
-            font-family: 'Space Mono', monospace;
-            color: #fff;
-        }
-        /* LAYER 2: Nội dung & Logo */
-        
-        .footer-content {
-            /* Đảm bảo container này bao quát toàn bộ độ rộng bạn muốn logo đạt tới */
-            
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .logo-container {
-            position: relative;
-            width: 100%;
-            line-height: 0;
-            /* Khử khoảng hở dưới chân ảnh */
-            
-            margin-top: 40px;
-        }
-        
-        .main-logo-img {
-            /* Logo sẽ tự giãn bằng chính xác độ rộng của cụm thông tin bên trên */
-            
-            width: 100%;
-            height: auto;
             display: block;
-            /* Ép chạm đáy hoàn toàn */
         }
-        /* Khử màu xanh mặc định của link trình duyệt */
-        
-        .nav-link {
-            color: white !important;
-        }
-        /* LAYER 3: Sticker (Dán đè lên logo) */
-        
-        .sticker-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 20;
-            pointer-events: none;
-        }
-        
-        .social-icons a {
-            color: #fff;
-        }
-        
-        .sticker {
-            position: absolute;
-            width: 5%;
-            /* Sticker sẽ co giãn theo kích thước logo */
-            
-            height: auto;
-            filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.4));
-        }
-        /* Tọa độ các điểm xanh lá của bạn (tính theo %) */
-        
-        .st-1 {
-            top: 12%;
-            left: 18%;
-            transform: rotate(-10deg);
-        }
-        
-        .st-2 {
-            top: 62%;
-            left: 28%;
-            transform: rotate(15deg);
-        }
-        
-        .st-3 {
-            top: 52%;
-            left: 52%;
-            transform: rotate(-5deg);
-        }
-        
-        .st-4 {
-            top: 58%;
-            left: 77%;
-            transform: rotate(10deg);
-        }
-        /* Căn trái cho các cột trong footer content */
-        
-        .footer-content .row > div {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            /* Đây là dòng quan trọng nhất để căn trái */
-            
-            text-align: left;
-            /* Đảm bảo chữ cũng căn trái */
-        }
-        /* Đảm bảo danh sách nav không có padding mặc định làm lệch lề */
-        
-        .sgr-footer .nav {
-            padding-left: 0;
-            margin-left: 0;
-            align-items: flex-start;
-        }
-        
-        .sgr-footer .nav-link {
-            padding-left: 0;
-            /* Xóa khoảng trống thừa bên trái của link */
-        }
-        /* ===== RESPONSIVE ===== */
-        
-        @media(min-width:768px) {
-            .menu-toggle {
-                display: none
-            }
-            .sidebar,
-            .overlay {
-                display: none
-            }
-        }
-        
-        @media(max-width:767px) {
-            .menu, .icons {
-                display: none
-            }
-            .menu-toggle {
-                display: block
-            }
-        }
-        
+
         .nav-search {
             display: flex;
             align-items: center;
         }
-        
+
         .nav-search input {
             border: none;
             border-bottom: 1px solid rgba(0, 0, 0, .25);
@@ -514,202 +204,300 @@
             width: 140px;
             outline: none;
         }
-        
+
         .nav-search input::placeholder {
             color: rgba(0, 0, 0, .4);
         }
-        
+
         .nav-search input:focus {
             border-bottom-color: var(--ink);
         }
-        
+
         .search-icon {
             font-size: 30px;
             opacity: .5;
             margin-right: 6px;
         }
-        /* ===== MOBILE STABILITY FIX ===== */
-        
-        @media (max-width: 768px) {
-            body {
-                overflow-x: hidden;
-            }
-            .hero {
-                padding: 24px 20px;
-            }
-            .main {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            /* khóa size chữ */
-            
-            .title {
-                font-size: 42px;
-                line-height: 1.05;
-            }
-            .desc {
-                max-width: 100%;
-                font-size: 13px;
-            }
-            /* stats không tràn */
-            
-            .stats {
-                flex-wrap: wrap;
-                gap: 20px;
-            }
-            .stat-item {
-                width: 45%;
-            }
-            .stat-number {
-                font-size: 22px;
-            }
-            /* right không phình */
-            
-            .right {
-                padding: 0;
-                gap: 24px;
-            }
-            .about-box p,
-            .timeline li {
-                font-size: 12px;
-            }
-            iframe {
-                max-width: 100%;
-            }
-        }
-        /* Nội dung giới hạn */
-        
-        .about-page {
-            max-width: 1100px;
-            margin: auto;
-            padding: 20px 15px;
+
+        /* ===== UPGRADED HOT WHEELS CARD ZONE ===== */
+        .hw-toolbar {
             display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-        /* Banner full màn hình */
-        
-        .about-banner {
-            grid-column: 2 / 12;
-        }
-        
-        .about-banner img {
-            width: 90%;
-            height: 35vw;
-            /* cao theo màn hình */
-            
-            max-height: 400px;
-            object-fit: cover;
-        }
-        /* Câu chuyện */
-        
-        .about-story {
-            grid-column: 2 / 12;
-        }
-        /* 3 cột dưới */
-        
-        .about-bottom {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 20px;
-            /* giảm từ 30px xuống */
-        }
-        /* Cột giữa & phải xếp dọc */
-        
-        .middle-column,
-        .right-column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        /* Bỏ hết padding lớn */
-        
-        .process,
-        .about-me,
-        .contact,
-        .fanpage,
-        .image-box {
-            padding: 10px 0;
-        }
-        
-        @media (max-width: 768px) {
-            .about-bottom {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .icons {
-            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
-            gap: 18px;
-            /* khoảng cách giữa icon */
-            
-            font-size: 18px;
+            gap: 12px;
+            background: #f1f8f7;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 28px;
         }
-        
-        .link-dark1 {
-            color: #1e3f3f;
+
+        .hw-filter-group,
+        .hw-controls-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
         }
-        
-        .neon-hover {
-            font-weight: 600;
-            font-family: 'Space Mono';
-            color: #1e3f3f;
+
+        .hw-filter-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border: 1.5px solid var(--ink);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 4px;
             cursor: pointer;
-            transition: color 0.25s ease;
+            transition: all 0.2s ease;
         }
-        /* hover bật neon */
-        
-        .neon-hover:hover {
-            color: #4ccfc1;
-            /* neon teal */
-            
-            text-shadow: 0 0 3px rgba(76, 207, 193, 0.4), 0 0 6px rgba(76, 207, 193, 0.25);
+
+        .hw-filter-btn:hover {
+            background: rgba(30, 63, 63, 0.08);
         }
-        /* Đảm bảo thẻ card của Bootstrap không bị cắt mất phần nhô ra ngoài */
-        
+
+        .hw-filter-btn.active {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .hw-sort-select,
+        .hw-search-input {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            padding: 7px 12px;
+            border: 1.5px solid var(--ink);
+            border-radius: 4px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .hw-search-input {
+            min-width: 220px;
+        }
+
         .card {
             position: relative !important;
             overflow: visible !important;
-            /* QUAN TRỌNG: Cho phép phụ kiện hiển thị ra ngoài rìa card */
+            border: 2px solid var(--ink) !important;
+            border-radius: 6px !important;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        /* Định hình nhãn phụ kiện hình vuông có 3 góc (nhô ra ngoài) */
-        
+
+        .card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 5px 5px 0 var(--ink) !important;
+        }
+
+        .card-img-box {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #f1f8f7;
+            border-bottom: 2px solid var(--ink);
+            border-radius: 4px 4px 0 0;
+            overflow: hidden;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .card:hover .card-img-box img {
+            transform: scale(1.04);
+        }
+
+        .card-code-tag {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            background: rgba(19, 41, 41, 0.85);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 3px;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(30, 63, 63, 0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .card-accessory-tag {
             position: absolute;
-            /* Dùng số âm để đẩy tag nhô lên trên và tràn sang phải */
-            
             top: -12px;
             right: -12px;
             z-index: 99;
-            /* Đảm bảo luôn nằm trên cùng, không bị ảnh che */
-            /* Thiết kế hình vuông đồng bộ với lưới background của bạn */
-            
-            width: 36px;
-            /* Kích thước ô vuông cố định */
-            
-            height: 36px;
+            min-width: 40px;
+            height: 32px;
+            padding: 0 7px;
             background-color: #1e3f3f;
-            /* Màu xanh Ink mặc định (hoặc đổi màu tùy ý) */
-            
             color: #fff;
+            border: 2px solid #fff;
             border-radius: 4px;
-            /* Bo góc nhẹ để mềm mại hơn */
-            /* Căn chữ vào chính giữa ô vuông phụ kiện */
-            
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Space Mono', monospace;
             font-size: 10px;
-            /* Chữ nhỏ gọn vừa vặn trong ô vuông */
-            
             font-weight: 700;
             line-height: 1;
             text-transform: uppercase;
-            /* Hiệu ứng đổ bóng nhẹ để tạo cảm giác phụ kiện tách rời, dán đè lên */
-            
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-accessory-tag.sold {
+            background-color: #b02a37;
+        }
+
+        .card-accessory-tag.xl {
+            background-color: #b8860b;
+        }
+
+        .hunt-badge {
+            height: 22px;
+            width: auto;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        /* Modal contrast fix */
+        #carInfoModal .modal-content {
+            background-color: #ffffff;
+            color: #1e3f3f;
+            border: 2px solid #1e3f3f;
+        }
+
+        .modal-spec-box {
+            background-color: #f1f8f7;
+            color: #1e3f3f;
+            border: 1px solid rgba(30, 63, 63, 0.22);
+            border-radius: 4px;
+            padding: 8px 10px;
+            height: 100%;
+        }
+
+        /* ===== FOOTER ===== */
+        .sgr-footer {
+            position: relative;
+            background-color: var(--sgr-teal);
+            background-image: url('./img/bg_ft.svg');
+            background-repeat: no-repeat;
+            background-position: bottom center;
+            background-size: cover;
+            padding: 60px 0 0 0 !important;
+            overflow: hidden;
+            font-family: 'Space Mono', monospace;
+            color: #fff;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+            margin-top: 40px;
+        }
+
+        .main-logo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .nav-link {
+            color: white !important;
+        }
+
+        .sticker-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .social-icons a {
+            color: #fff;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 5%;
+            height: auto;
+            filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.4));
+        }
+
+        .st-1 { top: 12%; left: 18%; transform: rotate(-10deg); }
+        .st-2 { top: 62%; left: 28%; transform: rotate(15deg); }
+        .st-3 { top: 52%; left: 52%; transform: rotate(-5deg); }
+        .st-4 { top: 58%; left: 77%; transform: rotate(10deg); }
+
+        .footer-content .row > div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .sgr-footer .nav {
+            padding-left: 0;
+            margin-left: 0;
+            align-items: flex-start;
+        }
+
+        .sgr-footer .nav-link {
+            padding-left: 0;
+        }
+
+        @media(min-width:768px) {
+            .menu-toggle, .sidebar, .overlay {
+                display: none
+            }
+        }
+
+        @media(max-width:767px) {
+            .menu, .icons {
+                display: none
+            }
+            .menu-toggle {
+                display: block
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { overflow-x: hidden; }
+            .hero { padding: 24px 20px; }
+            .hw-controls-right,
+            .hw-search-input,
+            .hw-sort-select { width: 100%; min-width: 0; }
         }
     </style>
 </head>
@@ -753,8 +541,6 @@
         </form>
     </div>
 
-
-
     <section class="hero">
         <!-- NAVBAR -->
         <div class="nav">
@@ -793,1244 +579,336 @@
             </div>
 
             <div class="menu">
-
                 <form class="nav-search" action="https://www.google.com/search" method="GET" target="_blank">
                     <span class="search-icon">⌕</span>
                     <input type="text" name="q" placeholder="Search Google…" required />
                 </form>
-
             </div>
 
             <div class="overlay" onclick="toggleMenu()"></div>
-            <div class="menu-toggle " style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
+            <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
-
 
         <div class="py-5">
-            <h1 style="font-family: Space Mono;" title="xuất xứ: Mỹ; Nhà sản xuất: Mattel">HOT WHEELS</h1>
-            <br>
-            <div class="row g-4">
-
-                <!-- Card #001 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/hd-tb-th.jpg" alt="Honda City Turbo II">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">'85 Honda City Turbo II <img src="./img/TH.png" alt="text" title="TH [Treasure Hunt]" width="30"></h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('‵85 Honda City Turbo II [TH]', '1:64', 'Error model (lỗi sản xuất)', 'Malaysia','','','69.000','25.000','JBS25')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#001</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #002 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/1988-jw.jpg" alt="1988 Jeep Wagoneer">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1988 Jeep Wagoneer</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW HOT TRUCKS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1988 Jeep Wagoneer', '1:64', '80%, Peeling decal (bong decal)', 'Malaysia','','','69.000','40.000','HYW95')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#002</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #003 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/mk.jpg" alt="Mighty K">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mighty K</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW HOT TRUCKS 2023]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mighty K', '1:64', '75%, Peeling decal (bong decal)', 'Malaysia','','','69.000','50.000','HKJ03')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#003</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #004 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/fm-me-slv.jpg" alt="1971 Ford Mustang Mach 1">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1971 Ford Mustang Mach 1</h5>
-                            <p class="card-text text-muted">SILVER SERIES [SR: MUSTANG 60 YEAR 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1971 Ford Mustang Mach 1', '1:64', 'Đã tháo gầm, chưa độ', 'Thailand','','','69.000','50.000','JBY52')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#004</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #005 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/vw Baja Bug.jpg" alt="Volkswagen 'Baja Bug'">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Volkswagen "Baja Bug"</h5>
-                            <p class="card-text text-muted">SILVER SERIES [SR: SURF'S UP 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Volkswagen Baja Bug', '1:64', 'rã sơn', 'Malaysia','Volkswagen Baja Bug là phiên bản độ lại của xe Volkswagen Beetle, thiết kế dành cho off-road và đua sa mạc Baja.','','69.000','50.000','JCB70')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#005</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #006 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/jg-hw.jpg" alt="Jaguar MK1">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Jaguar MK1</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW RACE DAY 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Jaguar MK1', '1:64', 'Peeling decal (bong decal)', 'Malaysia','','','69.000','30.000','HYX19')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#006</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #007 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/ds-md.jpg" alt="Datsun Sunny Truck [Nissan]">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Datsun Sunny Truck [Nissan]</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW HOT TRUCKS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Datsun Sunny Truck [Nissan]', '1:64', 'Chipped paint (tróc sơn)', 'Malaysia','','','69.000','30.000','HYX36')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#007</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card #008-#027 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/atm-hw.jpg" alt="Aston Martin DB4GT High-Speed Edition">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Aston Martin DB4GT High-Speed Edition</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DREAM GARAGE]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Aston Martin DB4GT High-Speed Edition', '1:64', '45%, Peeling decal (bong decal)', 'Malaysia','','','69.000','30.000','HYY52')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#008</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/ms3.jpg" alt="Morgan Super 3">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Morgan Super 3</h5>
-                            <p class="card-text text-muted">BASIC [SR: FACTORY FRESH 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Morgan Super 3', '1:64', '20%, Tróc decal và sơn', 'Malaysia','','','69.000','20.000','HYW13')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#009</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/decal3.png" alt="Mazda Repu">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mazda Repu</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mazda Repu', '1:64', 'Đã bán $', 'Malaysia','','','69.000','60.000','HYW98')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#010</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/81-tyt-sl-uth.jpg" alt="'81 Toyota Starlet">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">'81 Toyota Starlet</h5>
-                            <p class="card-text text-muted">ULTRA HOT MIX 1 2025</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('\'81 Toyota Starlet', '1:64', '70%, Peeling decal (bong decal)', 'Malaysia','','','69.000','50','JBY66')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#011</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/hm-hw.jpg" alt="Hirohata Merc">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Hirohata Merc</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW ROD SQUAD]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Hirohata Merc', '1:64', 'Peeling decal (bong decal)', 'Malaysia','','','69.000','50.000','HYW97')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#012</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/hi-rl2-sth.jpg" alt="Hi-Roller II">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Hi-Roller II <img src="./img/STH.png" alt="text" title="STH [Supper Treasure Hunt]" width="30"></h5>
-                            <p class="card-text text-muted">BASIC [SR: HW ART CARS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Hi-Roller II [STH]', '1:64', 'đã bán $', 'Malaysia','','','69.000','30.000','JBC37')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#013</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/dv-hw.jpg" alt="Dimachinni Veloce™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Dimachinni Veloce™</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW RETRO RACERS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Dimachinni Veloce™', '1:64', '79%, Peeling decal (bong decal), đã bán $', 'Malaysia','','','69.000','30.000','HKH03')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#014</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/vw-t3-c.jpg" alt="Volkswagen T3 Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Volkswagen T3 Custom</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW VANS 2024]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Volkswagen T3 Custom', '1:64', 'Chipped paint (tróc sơn), không bán $', 'Malaysia','','','69.000','40.000','HRY57')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#015</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/68-dd.jpg" alt="'68 Dodge Dart">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">'68 Dodge Dart</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW COMPACT KINGS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('\'68 Dodge Dart', '1:64', 'Like new (đã unbox nhưng nguyên trạng),70%, Peeling decal (bong decal)', 'Malaysia','','','69.000','40.000','HYY70')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#016</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/decal3.png" alt="Custom small block ™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Custom small block ™</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW BRICK RIDES]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Custom small block ™', '1:64', '60%, Mất chi tiết (có thể dùng lego thế)', 'Malaysia','','','69.000','30.000','HKJ86')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#017</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/htd.jpg" alt="Hako Type D ™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Hako Type D ™</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Hako Type D ™', '1:64', '90%, Peeling decal (bong decal)', 'Malaysia','','','69.000','50.000','HYW25')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#018</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/67-cv-m.jpg" alt="67 Chevy C10™ CM">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">67 Chevy C10™ CM</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW HOT TRUCKS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('67 Chevy C10™ CM', '1:64', '90%', 'Malaysia','','','69.000','60.000','HYX51')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#019</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/f-150-lt.jpg" alt="F-150 SVT Lightning">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">F-150 SVT Lightning</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW HOT TRUCKS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('F-150 SVT Lightning [Ford]', '1:64', '69%, Peeling decal (bong decal)', 'Malaysia','','','69.000','50.000','HYX37')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#020</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/60-fiat-500d.jpg" alt="60'S Flat 500D Modificado">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">60'S Flat 500D Modificado</h5>
-                            <p class="card-text text-muted">SILVER SERIES [SR: NATIONAL ICON 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('60\'S Flat 500D Modificado', '1:64', 'Chipped paint (tróc sơn), 20%', 'Indonesia','','','69.000','59.000','JBY88')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#021</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/tyt-lc.jpg" alt="Toyota Land Cruiser">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Toyota Land Cruiser</h5>
-                            <p class="card-text text-muted">ANNIVERSARY [SR: GREEN AND GOLD MIX 1 VECHICLES]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Toyota Land Cruiser', '1:64', 'Like new (đã unbox nhưng nguyên trạng), Đã bán $', 'Indonesia','119.000','','69.000','40.000','HVX01')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#022</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/cv-elcm-f.jpg" alt="Chevy® EL CAMINO™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">69' Mercury Cyclone</h5>
-                            <p class="card-text text-muted">BASIC [SR: MUSCLE MANIA]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('69‵ Mercury Cyclone', '1:64', 'Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $', 'Malaysia','','','69.000','40.000','HYY61')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#023</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/1976-elcm.jpg" alt="1967 EL CAMINO™ [FAST_&_FURIOUS]">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1967 EL CAMINO™ [FAST_&_FURIOUS]</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW SCREEN TIME]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1967 EL CAMINO™ [FAST_&_FURIOUS]', '1:64', '95%, Like new Chipped paint (tróc sơn), đã bán $', 'Malaysia','','','69.000','40.000','HYY83')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#024</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/1966-br-hw.jpg" alt="1966-br-hw">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1966-br-hw</h5>
-                            <p class="card-text text-muted">BASIC</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1966-br-hw', '1:64', 'Like new (đã unbox nhưng nguyên trạng),', 'Malaysia','','','69.000','60.000','025')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#025</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/lrd-02.jpg" alt="'15 Land Rover Defender Double Cab">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">'15 Land Rover Defender Double Cab</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DIRT 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('\'15 Land Rover Defender Double Cab', '1:64', '89%', 'Malaysia','','','69.000','60.000','JBB06')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#026</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/lrd-01.jpg" alt="Land Rover Defender 90">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Land Rover Defender 90</h5>
-                            <p class="card-text text-muted">BASIC [SR: THEN AND NOW 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Land Rover Defender 90', '1:64', '95%', 'Malaysia','','','69.000','40.000','JBB29')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#027</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/hcc-hw.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Honda Civic Custom</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW REVERSE]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Honda Civic Custom', '1:64', 'bong chóc decal, 80%', 'Malaysia','','','69.000','54.000','JBB22')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#028</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Vì số lượng quá dài, mình có thể hoàn thiện full 27 card thành 1 file HTML sẵn để bạn copy toàn bộ. -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/mn-cp.jpg" alt="mini Cooper">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Autin Mini Cooper S</h5>
-                            <p class="card-text text-muted">BASIC [SR: THEN AND NOW 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Autin Mini Cooper S [Mới]', '1:64', 'Like new (đã unbox nhưng nguyên trạng), 98%', 'Malaysia','','','','','JJH39')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#029</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/cpr-e.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">CUPRA E-Racer</h5>
-                            <p class="card-text text-muted">BASIC [SR: NIGHTSPEED 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('CUPRA E-Racer ', '1:64', 'Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $', 'Malaysia','','','','','JJJ08')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#030</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/prs-tc.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Porsche Taycan Turbo S</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW EV 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Porsche Taycan Turbo S [Mới]', '1:64', 'Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $', 'Malaysia','','','','','JJJ05')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#031</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/prs-911-tb.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Porsche 911 Turbo Cabriolet</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW THEN AND NOW 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Porsche 911 Turbo Cabriolet [Mới]', '1:64', 'Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $', 'Malaysia','Porsche 911 Turbo Cabriolet là phiên bản mui trần (cabriolet) hiệu suất cao của dòng 911, nổi bật với động cơ boxer twin-turbo mạnh mẽ, hệ dẫn động bốn bánh, hộp số PDK nhanh chóng, và khả năng tăng tốc ấn tượng, mang đến trải nghiệm lái thể thao đỉnh cao với gió trời, có các phiên bản như Turbo và Turbo S với công suất khác nhau (Turbo S thường có công suất lớn hơn), được trang bị nhiều công nghệ tiên tiến của Porsche. ','','','','HYW37')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#032</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/md-01.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mazda MX-5 Miata</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DREAM GARAGE 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mazda MX-5 Miata', '1:64', '85%, bong decal', 'Malaysia','','','','','JJJ02')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#033</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/fmt-01.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Ford Mustang Mach-E 1400 </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW EV 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Ford Mustang Mach-E 1400 ', '1:64', 'New, KHÔNG bán $', 'Malaysia','','','','','JJH86')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#034</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/md-02.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mazda RX-7 </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mazda RX-7 ', '1:64', '95%', 'Malaysia','','','','','JJJ29')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#035</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/lbr-lgt.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">La Liebre™ </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DREAM GARAGE 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('La Liebre™ ', '1:64', '99%', 'Malaysia','','','','0','JJH36')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#036</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/dtx-35.jpg" alt="DXT35 Custom Ford truck">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">DXT35 Custom Ford truck </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW CELEBRATION RACERS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('DXT35 Custom Ford truck ', '1:64', '99%', 'Malaysia','','','','','JBB43')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#037</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/box-drift.jpg" alt="DRIFT BOX™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">DRIFT BOX </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW EURO 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('DRIFT BOX ', '1:64', '40%, bong decal', 'Malaysia','','','','','JJH40')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#038</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/mdm-hw.jpg" alt="La Liebre™">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mattel Dream Mobile™ </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW CELEBRATION RACERS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mattel Dream Mobile™ ', '1:64', '50%, Bong decal, KHÔNG bán $', 'Malaysia','','','','','HYX42')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#039</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/ado-01.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Audi 90 Quattro </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW PEAK PURSUIT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Audi 90 Quattro ', '1:64', '59%, Bong decal', 'Malaysia','','','','','JBB20')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#040</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/75-cbc.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">'75 Chevy Blazer Custom </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DIRT 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('‛75 Chevy Blazer Custom ', '1:64', '90%', 'Malaysia','','','','0','HYY01')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#041</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/md-rx3.jpg" alt="Honda Civic Custom">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Mazda RX-3 </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW COMPACT KINGS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Mazda RX-3 ', '1:64', '89%', 'Malaysia','Mazda RX-3 (còn gọi là Mazda Savanna) là dòng coupe thể thao nhỏ gọn động cơ quay (rotary) sản xuất 1971-1978, nổi tiếng nhờ thành công trên đường đua và trở thành tiền thân của RX-7, được yêu thích bởi cộng đồng độ xe và drift (như Mad Mike Whiddett) với kiểu dáng cổ điển, động cơ mạnh mẽ và khả năng cạnh tranh, vẫn giữ vị thế huyền thoại trong làng xe JDM và xe cổ. ','','','0','HYX24')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#042</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/ns-01.jpg" alt="Nissan Skyline 2000">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Nissan Skyline 2000 </h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORT]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Nissan Skyline 2000 ', '1:64', '98%', 'Malaysia','','','','0','JJJ50')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#043</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/64_DG303.jpg" alt="64_Dodge_330">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">64' Dodge 330</h5>
-                            <p class="card-text text-muted">BASIC [SR: DRAG RACERS 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('64′ Dodge 330', '1:64', '90%', 'Malaysia','','','69.000','0','JJJ64')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#044</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/decal3.png" alt="64_Dodge_330">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">POLESTAR TRX</h5>
-                            <p class="card-text text-muted">BASIC [SR: PEAK PURSUIT 2025]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('POLESTAR TRX', '1:64', '99%', 'Malaysia','','','69.000','0','HYW29')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#045</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/bmw-m3.jpg" alt="64_Dodge_330">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">BMW M3 Wagon Blue</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW MODIFIED]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('BMW M3 Wagon Blue', '1:64', '99%', 'Malaysia','Được mua lại','','40.000','0','HRY67')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#046</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/LB_SIL.jpg" alt="64_Dodge_330">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">LB-SILHOUETTE WORKS GT NISSAN 35GT-RR VER.2</h5>
-                            <p class="card-text text-muted">BASIC [SR: THEN AND NOW]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('LB-SILHOUETTE WORKS GT NISSAN 35GT-RR VER.2', '1:64', '99.9%', 'Malaysia','','','180.000','0','GRX63')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#047</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/NSSL_LBRWK.jpg" alt="nissan skyline 2000gt-r lbwk">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Nissan Skyline 2000GT-R LBWK</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORTS JAPONAISES]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Nissan Skyline 2000GT-R LBWK', '1:64', '99.9%', 'Malaysia','Được mua lại','','70.000','0','HCW32')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#048</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">SOLD</div>
-
-                        <img src="./img/POR_911_C_T.jpg" alt="Porsche 911 Carrera T">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Porsche 911 Carrera T</h5>
-                            <p class="card-text text-muted">BASIC [SR: FATORY FRESH]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Porsche 911 Carrera T', '1:64', '99.9%', 'Malaysia','','','159.000','0','JJH33')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#049</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/1983_POR_928S.jpg" alt="1983 Porsche 928S">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1983 Porsche 928S</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW EURO]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1983 Porsche 928S', '1:64', '99.9%', 'Malaysia','','','0','0','HYW53')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#050</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/AST_M_V_GT3.jpg" alt="2024 Aston Martin Vantage GT3">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">2024 Aston Martin Vantage GT3</h5>
-                            <p class="card-text text-muted">BASIC [SR: EXOTICARS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2024 Aston Martin Vantage GT3', '1:64', '99.9%', 'Malaysia','','','0','0','JJH55')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#051</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/VW_TNR.jpg" alt="TOONED™ VOLKSWAGEN GOLF MK1">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">TOONED™ VOLKSWAGEN GOLF MK1</h5>
-                            <p class="card-text text-muted">BASIC [SR: TOONER™]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('TOONED™ VOLKSWAGEN GOLF MK1', '1:64', '99.9%', 'Malaysia','','','69.000','0','HCT27')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#052</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/FD_E_RS1600.jpg" alt="70 Ford Escort RS1600">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">70 Ford Escort RS1600</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW DRIFT 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('70 Ford Escort RS1600', '1:64', '99.9%', 'Malaysia','','','69.000','0','JJK08')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#053</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/HD_ODS.jpg" alt="HONDA Odyssey">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">HONDA Odyssey</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW J-IMPORTS JAPONAISES]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('HONDA Odyssey', '1:64', '99.9%', 'Malaysia','','','69.000','0','DHP26')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#054</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/DAT_620.jpg" alt="Datsun 620">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Datsun 620</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW COMPACT KINGS 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Datsun 620', '1:64', '99.9%', 'Malaysia','','','69.000','0','JPJ80')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#055</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/BGT_CR.jpg" alt="16 Bugati Chiron">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">16 Bugati Chiron</h5>
-                            <p class="card-text text-muted">BASIC [SR: HW EUROPEAN RACE CAR 10-PACK 2024]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('16 Bugati Chiron', '1:64', '99.9%', 'Malaysia','được mua lại','','150.000','0','HTB88')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#056</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/PGN_TNR.jpg" alt="Pagani Zonda Clinque">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Pagani Zonda Clinque</h5>
-                            <p class="card-text text-muted">BASIC [SR: EXOTICCARS 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Pagani Zonda Clinque', '1:64', '99.9%', 'Malaysia','','','69.000','0','JJH34')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#057</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">XL</div>
-
-                        <img src="./img/bmw-m3.jpg" alt="BMW M3 Wagon Blue">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">MW M3 Wagon </h5>
-                            <p class="card-text text-muted">BASIC [SR: HOTWHEELS XL]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('BMW M3 Wagon Blue', '1:64', '99%', 'Malaysia','Được mua lại','','40.000','0','HRY67')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#058</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="MINI JCW Electric">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">MINI JCW Electric</h5>
-                            <p class="card-text text-muted">BASIC [SR: THEN AND NOW]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('MINI JCW Electric', '1:64', '99%', 'Malaysia','','','40.000','0','JJH62')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#059</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="Aston Martin DB5 safari Edition">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">Aston Martin DB5 safari Edition</h5>
-                            <p class="card-text text-muted">BASIC [SR: THW DIRT 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('Aston Martin DB5 safari Edition', '1:64', '99%', 'Malaysia','','','69.000','0','JJH76')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#060</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="DATSUN 620">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">DATSUN 620</h5>
-                            <p class="card-text text-muted">PREMIUM [SR: JAPAN HISTORIS 5 2026]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('DATSUN 620', '1:64', '99%', 'THAILAND','','','69.000','0','JKF12')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#061</small>
-                            </div>
-                        </div>
-                    </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                <div>
+                    <h1 style="font-family: Space Mono;" title="xuất xứ: Mỹ; Nhà sản xuất: Mattel">HOT WHEELS</h1>
+                    <small class="text-muted">Đang hiển thị <strong id="hwCount">61</strong> / <span id="hwTotal">61</span> mẫu</small>
                 </div>
             </div>
+
+            <div class="hw-toolbar">
+                <div class="hw-filter-group" id="hwFilterGroup">
+                    <button type="button" class="hw-filter-btn active" data-filter="all">Tất cả</button>
+                    <button type="button" class="hw-filter-btn" data-filter="basic">Basic</button>
+                    <button type="button" class="hw-filter-btn" data-filter="silver">Silver Series</button>
+                    <button type="button" class="hw-filter-btn" data-filter="hunt">TH / STH</button>
+                    <button type="button" class="hw-filter-btn" data-filter="tag">NEW / XL / SOLD</button>
+                </div>
+                <div class="hw-controls-right">
+                    <select class="hw-sort-select" id="hwSortSelect" aria-label="Sắp xếp xe">
+                        <option value="az" selected>Tên: A → Z (STT 1–61)</option>
+                        <option value="za">Tên: Z → A (STT 1–61)</option>
+                        <option value="num">Mã gốc: #001 → #061</option>
+                    </select>
+                    <input type="text" class="hw-search-input" id="hwSearchInput" placeholder="Tìm tên xe, series, mã..." />
+                </div>
+            </div>
+
+            <div class="row g-4" id="hwCardsRow"></div>
         </div>
     </section>
-    <button id="btnScrollTop" style="position: fixed; bottom: 40px; right: 40px; 
-               z-index: 1000; opacity: 0; pointer-events: none; 
-               transition: opacity 0.3s ease; 
-               border: none; background: none; padding: 0;">
 
+    <button id="btnScrollTop" style="position: fixed; bottom: 40px; right: 40px;
+               z-index: 1000; opacity: 0; pointer-events: none;
+               transition: opacity 0.3s ease;
+               border: none; background: none; padding: 0;">
         <img src="./img/up_kb.png" alt="Scroll to top" width="50">
     </button>
 
+    <script src="info hw.js"></script>
     <script>
         /* ===== SCROLL TOP ===== */
         const btnScrollTop = document.getElementById('btnScrollTop');
 
         function adjustButtonPosition() {
-            if (window.innerWidth <= 768) {
-                btnScrollTop.style.bottom = '80px';
-            } else {
-                btnScrollTop.style.bottom = '40px';
-            }
+            btnScrollTop.style.bottom = window.innerWidth <= 768 ? '80px' : '40px';
         }
 
         window.addEventListener('resize', adjustButtonPosition);
         adjustButtonPosition();
 
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                btnScrollTop.style.opacity = '1';
-                btnScrollTop.style.pointerEvents = 'auto';
-            } else {
-                btnScrollTop.style.opacity = '0';
-                btnScrollTop.style.pointerEvents = 'none';
-            }
+            const visible = window.scrollY > 300;
+            btnScrollTop.style.opacity = visible ? '1' : '0';
+            btnScrollTop.style.pointerEvents = visible ? 'auto' : 'none';
         });
 
         btnScrollTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-
 
         /* ===== SIDEBAR TOGGLE ===== */
         const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.overlay');
 
         function toggleMenu() {
             sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
         }
 
-
-        /* ===== SIDEBAR DROPDOWN ===== */
         function toggleSidebarDropdown(btn) {
             const dropdown = btn.closest('.sidebar-dropdown');
             dropdown.classList.toggle('active');
         }
+
+        /* ===== HOT WHEELS CARDS (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
+        const hwData = [
+            ["#001","'85 Honda City Turbo II","BASIC [SR: HW J-IMPORT]","./img/hd-tb-th.jpg","1:64","Error model (lỗi sản xuất)","Malaysia","","69.000","25.000","JBS25","TH",""],
+            ["#002","1988 Jeep Wagoneer","BASIC [SR: HW HOT TRUCKS]","./img/1988-jw.jpg","1:64","80%, Peeling decal (bong decal)","Malaysia","","69.000","40.000","HYW95","",""],
+            ["#003","Mighty K","BASIC [SR: HW HOT TRUCKS 2023]","./img/mk.jpg","1:64","75%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HKJ03","",""],
+            ["#004","1971 Ford Mustang Mach 1","SILVER SERIES [SR: MUSTANG 60 YEAR 2025]","./img/fm-me-slv.jpg","1:64","Đã tháo gầm, chưa độ","Thailand","","69.000","50.000","JBY52","",""],
+            ["#005","Volkswagen \"Baja Bug\"","SILVER SERIES [SR: SURF'S UP 2025]","./img/vw Baja Bug.jpg","1:64","rã sơn","Malaysia","Volkswagen Baja Bug là phiên bản độ lại của xe Volkswagen Beetle, thiết kế dành cho off-road và đua sa mạc Baja.","69.000","50.000","JCB70","",""],
+            ["#006","Jaguar MK1","BASIC [SR: HW RACE DAY 2025]","./img/jg-hw.jpg","1:64","Peeling decal (bong decal)","Malaysia","","69.000","30.000","HYX19","",""],
+            ["#007","Datsun Sunny Truck [Nissan]","BASIC [SR: HW HOT TRUCKS]","./img/ds-md.jpg","1:64","Chipped paint (tróc sơn)","Malaysia","","69.000","30.000","HYX36","",""],
+            ["#008","Aston Martin DB4GT High-Speed Edition","BASIC [SR: HW DREAM GARAGE]","./img/atm-hw.jpg","1:64","45%, Peeling decal (bong decal)","Malaysia","","69.000","30.000","HYY52","",""],
+            ["#009","Morgan Super 3","BASIC [SR: FACTORY FRESH 2025]","./img/ms3.jpg","1:64","20%, Tróc decal và sơn","Malaysia","","69.000","20.000","HYW13","",""],
+            ["#010","Mazda Repu","BASIC [SR: HW J-IMPORT]","./img/decal3.png","1:64","Đã bán $","Malaysia","","69.000","60.000","HYW98","",""],
+            ["#011","'81 Toyota Starlet","ULTRA HOT MIX 1 2025","./img/81-tyt-sl-uth.jpg","1:64","70%, Peeling decal (bong decal)","Malaysia","","69.000","50","JBY66","",""],
+            ["#012","Hirohata Merc","BASIC [SR: HW ROD SQUAD]","./img/hm-hw.jpg","1:64","Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYW97","",""],
+            ["#013","Hi-Roller II","BASIC [SR: HW ART CARS]","./img/hi-rl2-sth.jpg","1:64","đã bán $","Malaysia","","69.000","30.000","JBC37","STH",""],
+            ["#014","Dimachinni Veloce™","BASIC [SR: HW RETRO RACERS]","./img/dv-hw.jpg","1:64","79%, Peeling decal (bong decal), đã bán $","Malaysia","","69.000","30.000","HKH03","",""],
+            ["#015","Volkswagen T3 Custom","BASIC [SR: HW VANS 2024]","./img/vw-t3-c.jpg","1:64","Chipped paint (tróc sơn), không bán $","Malaysia","","69.000","40.000","HRY57","",""],
+            ["#016","'68 Dodge Dart","BASIC [SR: HW COMPACT KINGS]","./img/68-dd.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), 70%, Peeling decal","Malaysia","","69.000","40.000","HYY70","",""],
+            ["#017","Custom small block ™","BASIC [SR: HW BRICK RIDES]","./img/decal3.png","1:64","60%, Mất chi tiết (có thể dùng lego thế)","Malaysia","","69.000","30.000","HKJ86","",""],
+            ["#018","Hako Type D ™","BASIC [SR: HW J-IMPORT]","./img/htd.jpg","1:64","90%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYW25","",""],
+            ["#019","67 Chevy C10™ CM","BASIC [SR: HW HOT TRUCKS]","./img/67-cv-m.jpg","1:64","90%","Malaysia","","69.000","60.000","HYX51","",""],
+            ["#020","F-150 SVT Lightning","BASIC [SR: HW HOT TRUCKS]","./img/f-150-lt.jpg","1:64","69%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYX37","",""],
+            ["#021","60'S Flat 500D Modificado","SILVER SERIES [SR: NATIONAL ICON 2025]","./img/60-fiat-500d.jpg","1:64","Chipped paint (tróc sơn), 20%","Indonesia","","69.000","59.000","JBY88","",""],
+            ["#022","Toyota Land Cruiser","ANNIVERSARY [SR: GREEN AND GOLD MIX 1 VECHICLES]","./img/tyt-lc.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), Đã bán $","Indonesia","119.000","119.000","40.000","HVX01","",""],
+            ["#023","69' Mercury Cyclone","BASIC [SR: MUSCLE MANIA]","./img/cv-elcm-f.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","69.000","40.000","HYY61","",""],
+            ["#024","1967 EL CAMINO™ [FAST_&_FURIOUS]","BASIC [SR: HW SCREEN TIME]","./img/1976-elcm.jpg","1:64","95%, Like new Chipped paint (tróc sơn), đã bán $","Malaysia","","69.000","40.000","HYY83","",""],
+            ["#025","1966-br-hw","BASIC","./img/1966-br-hw.jpg","1:64","Like new (đã unbox nhưng nguyên trạng)","Malaysia","","69.000","60.000","025","",""],
+            ["#026","'15 Land Rover Defender Double Cab","BASIC [SR: HW DIRT 2025]","./img/lrd-02.jpg","1:64","89%","Malaysia","","69.000","60.000","JBB06","",""],
+            ["#027","Land Rover Defender 90","BASIC [SR: THEN AND NOW 2025]","./img/lrd-01.jpg","1:64","95%","Malaysia","","69.000","40.000","JBB29","",""],
+            ["#028","Honda Civic Custom","BASIC [SR: HW REVERSE]","./img/hcc-hw.jpg","1:64","bong chóc decal, 80%","Malaysia","","69.000","54.000","JBB22","",""],
+            ["#029","Autin Mini Cooper S","BASIC [SR: THEN AND NOW 2026]","./img/mn-cp.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), 98%","Malaysia","","","","JJH39","",""],
+            ["#030","CUPRA E-Racer","BASIC [SR: NIGHTSPEED 2026]","./img/cpr-e.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","","","JJJ08","",""],
+            ["#031","Porsche Taycan Turbo S","BASIC [SR: HW EV 2026]","./img/prs-tc.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","","","JJJ05","",""],
+            ["#032","Porsche 911 Turbo Cabriolet","BASIC [SR: HW THEN AND NOW 2025]","./img/prs-911-tb.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","Porsche 911 Turbo Cabriolet là phiên bản mui trần (cabriolet) hiệu suất cao của dòng 911, nổi bật với động cơ boxer twin-turbo mạnh mẽ, hệ dẫn động bốn bánh, hộp số PDK nhanh chóng, và khả năng tăng tốc ấn tượng, mang đến trải nghiệm lái thể thao đỉnh cao với gió trời, có các phiên bản như Turbo và Turbo S với công suất khác nhau (Turbo S thường có công suất lớn hơn), được trang bị nhiều công nghệ tiên tiến của Porsche.","","","HYW37","",""],
+            ["#033","Mazda MX-5 Miata","BASIC [SR: HW DREAM GARAGE 2026]","./img/md-01.jpg","1:64","85%, bong decal","Malaysia","","","","JJJ02","",""],
+            ["#034","Ford Mustang Mach-E 1400","BASIC [SR: HW EV 2026]","./img/fmt-01.jpg","1:64","New, KHÔNG bán $","Malaysia","","","","JJH86","",""],
+            ["#035","Mazda RX-7","BASIC [SR: HW J-IMPORT]","./img/md-02.jpg","1:64","95%","Malaysia","","","","JJJ29","",""],
+            ["#036","La Liebre™","BASIC [SR: HW DREAM GARAGE 2026]","./img/lbr-lgt.jpg","1:64","99%","Malaysia","","","0","JJH36","",""],
+            ["#037","DXT35 Custom Ford truck","BASIC [SR: HW CELEBRATION RACERS]","./img/dtx-35.jpg","1:64","99%","Malaysia","","","","JBB43","",""],
+            ["#038","DRIFT BOX","BASIC [SR: HW EURO 2026]","./img/box-drift.jpg","1:64","40%, bong decal","Malaysia","","","","JJH40","",""],
+            ["#039","Mattel Dream Mobile™","BASIC [SR: HW CELEBRATION RACERS]","./img/mdm-hw.jpg","1:64","50%, Bong decal, KHÔNG bán $","Malaysia","","","","HYX42","",""],
+            ["#040","Audi 90 Quattro","BASIC [SR: HW PEAK PURSUIT]","./img/ado-01.jpg","1:64","59%, Bong decal","Malaysia","","","","JBB20","",""],
+            ["#041","'75 Chevy Blazer Custom","BASIC [SR: HW DIRT 2025]","./img/75-cbc.jpg","1:64","90%","Malaysia","","","0","HYY01","",""],
+            ["#042","Mazda RX-3","BASIC [SR: HW COMPACT KINGS]","./img/md-rx3.jpg","1:64","89%","Malaysia","Mazda RX-3 (còn gọi là Mazda Savanna) là dòng coupe thể thao nhỏ gọn động cơ quay (rotary) sản xuất 1971-1978, nổi tiếng nhờ thành công trên đường đua và trở thành tiền thân của RX-7, được yêu thích bởi cộng đồng độ xe và drift (như Mad Mike Whiddett) với kiểu dáng cổ điển, động cơ mạnh mẽ và khả năng cạnh tranh, vẫn giữ vị thế huyền thoại trong làng xe JDM và xe cổ.","","0","HYX24","",""],
+            ["#043","Nissan Skyline 2000","BASIC [SR: HW J-IMPORT]","./img/ns-01.jpg","1:64","98%","Malaysia","","","0","JJJ50","",""],
+            ["#044","64' Dodge 330","BASIC [SR: DRAG RACERS 2026]","./img/64_DG303.jpg","1:64","90%","Malaysia","","69.000","0","JJJ64","",""],
+            ["#045","POLESTAR TRX","BASIC [SR: PEAK PURSUIT 2025]","./img/decal3.png","1:64","99%","Malaysia","","69.000","0","HYW29","",""],
+            ["#046","BMW M3 Wagon Blue","BASIC [SR: HW MODIFIED]","./img/bmw-m3.jpg","1:64","99%","Malaysia","Được mua lại","40.000","0","HRY67","",""],
+            ["#047","LB-SILHOUETTE WORKS GT NISSAN 35GT-RR VER.2","BASIC [SR: THEN AND NOW]","./img/LB_SIL.jpg","1:64","99.9%","Malaysia","","180.000","0","GRX63","",""],
+            ["#048","Nissan Skyline 2000GT-R LBWK","BASIC [SR: HW J-IMPORTS JAPONAISES]","./img/NSSL_LBRWK.jpg","1:64","99.9%","Malaysia","Được mua lại","70.000","0","HCW32","",""],
+            ["#049","Porsche 911 Carrera T","BASIC [SR: FATORY FRESH]","./img/POR_911_C_T.jpg","1:64","99.9%","Malaysia","","159.000","0","JJH33","","SOLD"],
+            ["#050","1983 Porsche 928S","BASIC [SR: HW EURO]","./img/1983_POR_928S.jpg","1:64","99.9%","Malaysia","","0","0","HYW53","",""],
+            ["#051","2024 Aston Martin Vantage GT3","BASIC [SR: EXOTICARS]","./img/AST_M_V_GT3.jpg","1:64","99.9%","Malaysia","","0","0","JJH55","",""],
+            ["#052","TOONED™ VOLKSWAGEN GOLF MK1","BASIC [SR: TOONER™]","./img/VW_TNR.jpg","1:64","99.9%","Malaysia","","69.000","0","HCT27","",""],
+            ["#053","70 Ford Escort RS1600","BASIC [SR: HW DRIFT 2026]","./img/FD_E_RS1600.jpg","1:64","99.9%","Malaysia","","69.000","0","JJK08","",""],
+            ["#054","HONDA Odyssey","BASIC [SR: HW J-IMPORTS JAPONAISES]","./img/HD_ODS.jpg","1:64","99.9%","Malaysia","","69.000","0","DHP26","",""],
+            ["#055","Datsun 620","BASIC [SR: HW COMPACT KINGS 2026]","./img/DAT_620.jpg","1:64","99.9%","Malaysia","","69.000","0","JPJ80","",""],
+            ["#056","16 Bugati Chiron","BASIC [SR: HW EUROPEAN RACE CAR 10-PACK 2024]","./img/BGT_CR.jpg","1:64","99.9%","Malaysia","được mua lại","150.000","0","HTB88","",""],
+            ["#057","Pagani Zonda Clinque","BASIC [SR: EXOTICCARS 2026]","./img/PGN_TNR.jpg","1:64","99.9%","Malaysia","","69.000","0","JJH34","",""],
+            ["#058","MW M3 Wagon","BASIC [SR: HOTWHEELS XL]","./img/bmw-m3.jpg","1:64","99%","Malaysia","Được mua lại","40.000","0","HRY67","","XL"],
+            ["#059","MINI JCW Electric","BASIC [SR: THEN AND NOW]","./img/decal3.png","1:64","99%","Malaysia","","40.000","0","JJH62","","NEW"],
+            ["#060","Aston Martin DB5 safari Edition","BASIC [SR: THW DIRT 2026]","./img/decal3.png","1:64","99%","Malaysia","","69.000","0","JJH76","","NEW"],
+            ["#061","DATSUN 620","PREMIUM [SR: JAPAN HISTORIS 5 2026]","./img/decal3.png","1:64","99%","THAILAND","","69.000","0","JKF12","","NEW"],
+            ["#062","1966 HONDA RA272","BASIC [SR: THROWBACK CRUISERS 2027]","./img/decal3.png","1:64","99%","MALAYSIA","","69.000","0","JNX32","","NEW"]
+        ];
+
+        const hwCardsRow = document.getElementById('hwCardsRow');
+        const hwCountEl = document.getElementById('hwCount');
+        const hwTotalEl = document.getElementById('hwTotal');
+        const hwFilterGroup = document.getElementById('hwFilterGroup');
+        const hwSortSelect = document.getElementById('hwSortSelect');
+        const hwSearchInput = document.getElementById('hwSearchInput');
+        let hwCurrentFilter = 'all';
+
+        hwTotalEl.textContent = hwData.length;
+
+        function normalizeNameForSort(name) {
+            return name
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/^['"“‘`]+/, '')
+                .trim();
+        }
+
+        function hwMatchFilter(car, filter) {
+            const sr = car[2].toUpperCase();
+            const badge = car[11];
+            const tag = car[12];
+            if (filter === 'basic') return sr.includes('BASIC');
+            if (filter === 'silver') return sr.includes('SILVER SERIES');
+            if (filter === 'hunt') return badge === 'TH' || badge === 'STH';
+            if (filter === 'tag') return Boolean(tag);
+            return true;
+        }
+
+        function getExtraInfoFromExternal(num, code) {
+            const dict = window.HW_INFO || window.infoHw || window.carInfoMap || null;
+            if (!dict || typeof dict !== 'object') return null;
+            return dict[num] || dict[num.replace('#', '')] || dict[code] || null;
+        }
+
+        function openCarModal(car, displayNo) {
+            const [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag] = car;
+            const ext = getExtraInfoFromExternal(origId, code);
+            const content = document.getElementById('carModalContent');
+
+            const extraRows = ext && typeof ext === 'object'
+                ? Object.entries(ext)
+                    .map(([k, v]) => `<div class="col-12"><div class="modal-spec-box small"><b>${k}:</b> ${v}</div></div>`)
+                    .join('')
+                : '';
+
+            content.innerHTML = `
+                <img src="${img}" alt="${name}" class="img-fluid rounded border mb-3 w-100" style="max-height:250px;object-fit:cover;border-color:#1e3f3f!important;" onerror="this.src='./img/decal3.png'">
+                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${badge ? `<span class="badge bg-dark">${badge}</span>` : ''} ${tag ? `<span class="badge bg-secondary">${tag}</span>` : ''}</h5>
+                <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${series}</p>
+                <div class="row g-2 small">
+                    <div class="col-6"><div class="modal-spec-box"><b>Tỉ lệ:</b> ${scale || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Mã:</b> ${code || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Xuất xứ:</b> ${origin || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Tình trạng:</b> ${cond || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Giá gốc:</b> ${origPrice && origPrice !== '0' ? origPrice + 'đ' : '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Giá bán:</b> ${salePrice && salePrice !== '0' ? salePrice + 'đ' : '—'}</div></div>
+                    ${extraRows}
+                </div>
+                ${note ? `<div class="mt-3 small modal-spec-box"><b>Ghi chú:</b> ${note}</div>` : ''}
+            `;
+            const modalEl = document.getElementById('carInfoModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function renderHwCards() {
+            const kw = hwSearchInput.value.trim().toLowerCase();
+            const sortMode = hwSortSelect.value;
+
+            const filtered = hwData
+                .filter(car => {
+                    const okFilter = hwMatchFilter(car, hwCurrentFilter);
+                    const okKw = !kw ||
+                        car[0].toLowerCase().includes(kw) ||
+                        car[1].toLowerCase().includes(kw) ||
+                        car[2].toLowerCase().includes(kw) ||
+                        car[10].toLowerCase().includes(kw);
+                    return okFilter && okKw;
+                })
+                .sort((a, b) => {
+                    if (sortMode === 'num') return a[0].localeCompare(b[0]);
+                    const cmp = normalizeNameForSort(a[1]).localeCompare(normalizeNameForSort(b[1]), 'vi');
+                    return sortMode === 'za' ? -cmp : cmp;
+                });
+
+            hwCountEl.textContent = filtered.length;
+
+            if (!filtered.length) {
+                hwCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
+                return;
+            }
+
+            hwCardsRow.innerHTML = filtered.map((car, idx) => {
+                const [origId, name, series, img, , , , , , , code, badge, tag] = car;
+                const displayNo = `#${String(idx + 1).padStart(3, '0')}`;
+                const tagClass = tag === 'SOLD' ? 'sold' : tag === 'XL' ? 'xl' : '';
+                const tagHtml = tag ? `<div class="card-accessory-tag ${tagClass}">${tag}</div>` : '';
+                const badgeTitle = badge === 'STH' ? 'STH [Super Treasure Hunt]' : 'TH [Treasure Hunt]';
+                const badgeHtml = badge ? `<img src="./img/${badge}.png" alt="${badge}" title="${badgeTitle}" class="hunt-badge" onerror="this.style.display='none'">` : '';
+
+                return `
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card shadow-sm">
+                            ${tagHtml}
+                            <div class="card-img-box">
+                                <img src="${img}" alt="${name}" loading="lazy" onerror="this.src='./img/decal3.png'">
+                                <span class="card-code-tag">${code}</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title mb-1">${name}${badgeHtml}</h5>
+                                <p class="card-text text-muted small">${series}</p>
+                                <div class="card-footer-row">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" data-orig="${origId}" data-display="${displayNo}">Xem thêm</button>
+                                    <small class="text-body-dark fw-bold" title="Mã gốc ${origId}">${displayNo}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            hwCardsRow.querySelectorAll('button[data-orig]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const car = hwData.find(item => item[0] === btn.dataset.orig);
+                    if (car) openCarModal(car, btn.dataset.display);
+                });
+            });
+        }
+
+        hwFilterGroup.addEventListener('click', e => {
+            const btn = e.target.closest('.hw-filter-btn');
+            if (!btn) return;
+            hwFilterGroup.querySelectorAll('.hw-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            hwCurrentFilter = btn.dataset.filter;
+            renderHwCards();
+        });
+
+        hwSortSelect.addEventListener('change', renderHwCards);
+        hwSearchInput.addEventListener('input', renderHwCards);
+        renderHwCards();
     </script>
 
-
-    <br>
-    <!-- FOOTER -->
+    <!-- FOOTER (GIỮ NGUYÊN BẢN GỐC) -->
     <footer class="sgr-footer">
         <div class="container footer-content">
             <div class="row">
                 <div class="col-md-4 mb-4">
-
                     <p class="mb-1 text-pixel">1:64 Die-cast Collection</p>
                     <p class="small text-pixel">bộ sưu tập xe mô hình 1:64</p>
                     <p class="mb-1 fw-bold">SINCE 2024 by SGR Collectibles™</p>
-                    <p class="mb-1 fw-bold">Make by <img src="./img/lg editon 3.png" alt="logo" width="100">
-                    </p>
-
+                    <p class="mb-1 fw-bold">Make by <img src="./img/lg editon 3.png" alt="logo" width="100"></p>
                     <img src="./img/warning.svg" alt="logo" width="300">
                 </div>
 
                 <div class="col-md-4 mb-4 text-md-left">
                     <ul class="nav flex-column align-items-md-left">
-                        <li class="nav-item"><a href="index.html" class="nav-link">Trang chủ</a>
-                        </li>
+                        <li class="nav-item"><a href="index.html" class="nav-link">Trang chủ</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a>
-                                </li>
-                                <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a>
-                                </li>
-                                <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a>
-                                </li>
-                                <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a>
-                                </li>
-                                <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a>
-                                </li>
-                                <li><a class="dropdown-item" href="bst-brg.html">Burago</a>
-                                </li>
+                                <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a></li>
+                                <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a></li>
+                                <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a></li>
+                                <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a></li>
+                                <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a></li>
+                                <li><a class="dropdown-item" href="bst-brg.html">Burago</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a>
-                                </li>
-                                <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a>
-                                </li>
-                                <li><a class="dropdown-item" href="sold-bst.html">Sold/ Sold out</a>
-                                </li>
-                                <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
-                                </li>
+                                <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a></li>
+                                <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a></li>
+                                <li><a class="dropdown-item" href="sold-bst.html">Sold/ Sold out</a></li>
+                                <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a href="contact.bst.html" class="nav-link">Contact</a>
-                        </li>
-                        <li class="nav-item"><a href="about-bst.html" class="nav-link">About</a>
-                        </li>
+                        <li class="nav-item"><a href="contact.bst.html" class="nav-link">Contact</a></li>
+                        <li class="nav-item"><a href="about-bst.html" class="nav-link">About</a></li>
                     </ul>
                 </div>
 
@@ -2046,110 +924,34 @@
             </div>
 
             <div class="logo-container">
-
                 <img src="./img/SGR GFT.png" alt="SGR Logo" class="main-logo-img">
-
                 <div class="sticker-layer">
-
                     <img src="./img/csgt.svg" alt="deco" class="sticker st-1">
-
                     <img src="./img/CTCX_SG.svg" alt="deco" class="sticker st-2">
-
                     <img src="./img/vf3.svg" alt="deco" class="sticker st-3">
-
                     <img src="./img/icon4.svg" alt="deco" class="sticker st-4">
-
                 </div>
             </div>
         </div>
+
         <!-- Modal hiển thị thông tin -->
         <div class="modal fade" id="carInfoModal" tabindex="-1" aria-labelledby="carInfoModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;"><img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> Thông tin xe</h5>
+                        <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;">
+                            <img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> Thông tin xe
+                        </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                     </div>
-                    <div class="modal-body" id="carModalContent">
-                        <!-- Nội dung sẽ được thêm bằng JS -->
-                    </div>
+                    <div class="modal-body" id="carModalContent"></div>
                 </div>
             </div>
         </div>
     </footer>
-    </div>
-    <script>
-        function toggleMenu() {
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
-        }
-
-        function toggleDropdown(e) {
-            e.preventDefault();
-            e.currentTarget.nextElementSibling.classList.toggle('show');
-        }
-
-        overlay.onclick = toggleMenu;
-    </script>
-    <script>
-        const el = document.getElementById('typewriter');
-        const text = el.dataset.text;
-        let index = 0;
-
-        function type() {
-            if (index < text.length) {
-                el.textContent += text.charAt(index);
-                index++;
-                setTimeout(type, 28); // tốc độ gõ
-            }
-        }
-
-        type();
-    </script>
-    <script>
-        function toggleMenu() {
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
-        }
-
-        function toggleSidebarDropdown(btn) {
-            btn.parentElement.classList.toggle('active');
-        }
-
-        overlay.onclick = toggleMenu;
-    </script>
-    <script>
-        const counters = document.querySelectorAll('.stat-number');
-
-        counters.forEach(counter => {
-            const target = +counter.dataset.target;
-            let current = 0;
-            const step = Math.ceil(target / 60);
-
-            const update = () => {
-                current += step;
-                if (current < target) {
-                    counter.textContent = current;
-                    requestAnimationFrame(update);
-                } else {
-                    counter.textContent = target;
-                }
-            };
-
-            update();
-        });
-    </script>
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
-    <script src="info hw.js"></script>
-    <script>
-        function toggleSidebarDropdown(btn) {
-            const dropdown = btn.closest('.sidebar-dropdown');
-            dropdown.classList.toggle('active');
-        }
-    </script>
-
 </body>
 
 </html>
