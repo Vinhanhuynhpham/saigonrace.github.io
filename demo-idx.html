@@ -5,12 +5,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
-    <title>SGR Collectibles_Macthbox</title>
+    <title>SGR Collectibles_Burago</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
@@ -217,8 +219,8 @@
             margin-right: 6px;
         }
 
-        /* ===== MATCHBOX TOOLBAR & CARDS ===== */
-        .mbx-toolbar {
+        /* ===== BBURAGO TOOLBAR & CARDS ===== */
+        .brg-toolbar {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -231,15 +233,15 @@
             margin-bottom: 28px;
         }
 
-        .mbx-filter-group,
-        .mbx-controls-right {
+        .brg-filter-group,
+        .brg-controls-right {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 6px;
         }
 
-        .mbx-filter-btn {
+        .brg-filter-btn {
             font-family: 'Space Mono', monospace;
             font-size: 12px;
             font-weight: 700;
@@ -252,17 +254,17 @@
             transition: all 0.2s ease;
         }
 
-        .mbx-filter-btn:hover {
+        .brg-filter-btn:hover {
             background: rgba(30, 63, 63, 0.08);
         }
 
-        .mbx-filter-btn.active {
+        .brg-filter-btn.active {
             background: var(--ink);
             color: #fff;
         }
 
-        .mbx-sort-select,
-        .mbx-search-input {
+        .brg-sort-select,
+        .brg-search-input {
             font-family: 'Space Mono', monospace;
             font-size: 12px;
             padding: 7px 12px;
@@ -273,7 +275,7 @@
             outline: none;
         }
 
-        .mbx-search-input {
+        .brg-search-input {
             min-width: 220px;
         }
 
@@ -315,7 +317,7 @@
             transform: scale(1.04);
         }
 
-        .card-code-tag {
+        .card-scale-tag {
             position: absolute;
             left: 8px;
             bottom: 8px;
@@ -347,8 +349,9 @@
             top: -12px;
             right: -12px;
             z-index: 99;
-            width: 36px;
-            height: 36px;
+            min-width: 44px;
+            height: 30px;
+            padding: 0 8px;
             background-color: #1e3f3f;
             color: #fff;
             border: 2px solid #fff;
@@ -366,13 +369,6 @@
 
         .card-accessory-tag.sold {
             background-color: #b02a37;
-        }
-
-        .chase-badge {
-            height: 22px;
-            width: auto;
-            vertical-align: middle;
-            margin-left: 4px;
         }
 
         /* Modal contrast fix */
@@ -488,9 +484,9 @@
         @media (max-width: 768px) {
             body { overflow-x: hidden; }
             .hero { padding: 24px 20px; }
-            .mbx-controls-right,
-            .mbx-search-input,
-            .mbx-sort-select { width: 100%; min-width: 0; }
+            .brg-controls-right,
+            .brg-search-input,
+            .brg-sort-select { width: 100%; min-width: 0; }
         }
     </style>
 </head>
@@ -585,24 +581,24 @@
         <div class="py-5">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
                 <div>
-                    <h1 style="font-family: Space Mono;" title="xuất xứ: Mĩ; Nhà sản xuất: Mattel">Macthbox</h1>
-                    <small class="text-muted">Đang hiển thị <strong id="mbxCount">6</strong> / <span id="mbxTotal">6</span> mẫu</small>
+                    <h1 style="font-family: Space Mono;" title="xuất xứ: Ý; Nhà sản xuất: May Cheong Group (Bburago)">Bburago</h1>
+                    <small class="text-muted">Đang hiển thị <strong id="brgCount">2</strong> / <span id="brgTotal">2</span> mẫu</small>
                 </div>
             </div>
 
-            <div class="mbx-toolbar">
-                <div class="mbx-filter-group" id="mbxFilterGroup"></div>
-                <div class="mbx-controls-right">
-                    <select class="mbx-sort-select" id="mbxSortSelect" aria-label="Sắp xếp xe">
-                        <option value="az" selected>Tên: A → Z (STT 1–6)</option>
-                        <option value="za">Tên: Z → A (STT 1–6)</option>
-                        <option value="num">Mã gốc: #001 → #006</option>
+            <div class="brg-toolbar">
+                <div class="brg-filter-group" id="brgFilterGroup"></div>
+                <div class="brg-controls-right">
+                    <select class="brg-sort-select" id="brgSortSelect" aria-label="Sắp xếp xe">
+                        <option value="az" selected>Tên: A → Z (STT 1–2)</option>
+                        <option value="za">Tên: Z → A (STT 1–2)</option>
+                        <option value="num">Mã gốc: #001 → #002</option>
                     </select>
-                    <input type="text" class="mbx-search-input" id="mbxSearchInput" placeholder="Tìm tên xe, series, mã..." />
+                    <input type="text" class="brg-search-input" id="brgSearchInput" placeholder="Tìm tên xe, tỉ lệ, mã..." />
                 </div>
             </div>
 
-            <div class="row g-4" id="mbxCardsRow"></div>
+            <div class="row g-4" id="brgCardsRow"></div>
         </div>
     </section>
 
@@ -648,43 +644,36 @@
             dropdown.classList.toggle('active');
         }
 
-        /* ===== MATCHBOX FILTERS (BASIC != MOVING PARTS; CHASE ~ TH/STH) ===== */
-        const MBX_FILTERS = [
+        /* ===== BBURAGO FILTERS ===== */
+        const BRG_FILTERS = [
             { key: 'all', label: 'Tất cả' },
-            { key: 'basic', label: 'Basic' },
-            { key: 'moving', label: 'Moving Parts' },
-            { key: 'collectors', label: 'Collectors' },
-            { key: 'chase', label: 'CHASE / SUPER CHASE' },
-            { key: 'tag', label: 'NEW / SOLD' }
+            { key: 'f1', label: 'Formula Racing' },
+            { key: 'signature', label: 'Signature' },
+            { key: 'raceplay', label: 'Race & Play' },
+            { key: 'scale43', label: '1:43' },
+            { key: 'scale64', label: '1:64' },
+            { key: 'tag', label: 'SOLD / TAG' }
         ];
 
-        /* ===== MATCHBOX DATA (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
-        // [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag]
-        // badge có thể để "" | "CHASE" | "SUPER CHASE" (tương tự TH / STH ở Hot Wheels)
-        const mbxData = [
-            ["#001", "1988 Porsche 911 Turbo Slant nose", "MATCHBOX COLLECTORS 10/20", "./img/por911-m-box.jpg", "1:64", "99%", "Thailand", "", "339.000", "0", "GBJ48", "", ""],
-            ["#002", "2019 Mazda 3", "BASIC [SR: 01/125]", "./img/mz3-m-box.jpg", "1:64", "99%", "Thailand", "0", "69.000", "0", "30782", "", ""],
-            ["#003", "1973 Volkswagen T2b", "BASIC [SR: 2026 THE MOVIE SERIES 10/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JKH37", "", "NEW"],
-            ["#004", "2021 Ford Bronco", "BASIC [SR: 102/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "GVX25", "", "NEW"],
-            ["#005", "2023 Ford Maverick", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
-            ["#006", "2024 GMC Sierra 3500 Wrecker", "BASIC [SR: 68/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JHM00", "", "NEW"],
-            ["#007", "1993 SUBARU Legacy RS", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JHV33/FWD28", "", ""],
-            ["#008", "1986 Ford F150", "BASIC [SR: 2026 THE MOVIE SERIES 09/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
-            ["#009", "Chevy Stock Car", "BASIC [SR: 2026 THE MOVIE SERIES 06/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH33", "", "NEW"],
+        /* ===== BBURAGO DATA (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
+        // [origId, name, line, img, scale, cond, origin, note, origPrice, salePrice, code, tag]
+        const brgData = [
+            ["#001", "Oracle Red Bull racing RB21", "Formula Racing", "./img/redbull_f1.gif.gif", "1:43", "90%", "China", "", "339.000", "0", "001", ""],
+            ["#002", "Oracle Red Bull racing RB21", "Formula Racing", "./img/redbull_f1_sm.jpg", "1:64", "90%", "China", "", "229.000", "0", "002", ""]
         ];
 
-        const mbxCardsRow = document.getElementById('mbxCardsRow');
-        const mbxCountEl = document.getElementById('mbxCount');
-        const mbxTotalEl = document.getElementById('mbxTotal');
-        const mbxFilterGroup = document.getElementById('mbxFilterGroup');
-        const mbxSortSelect = document.getElementById('mbxSortSelect');
-        const mbxSearchInput = document.getElementById('mbxSearchInput');
-        let mbxCurrentFilter = 'all';
+        const brgCardsRow = document.getElementById('brgCardsRow');
+        const brgCountEl = document.getElementById('brgCount');
+        const brgTotalEl = document.getElementById('brgTotal');
+        const brgFilterGroup = document.getElementById('brgFilterGroup');
+        const brgSortSelect = document.getElementById('brgSortSelect');
+        const brgSearchInput = document.getElementById('brgSearchInput');
+        let brgCurrentFilter = 'all';
 
-        mbxTotalEl.textContent = mbxData.length;
+        brgTotalEl.textContent = brgData.length;
 
-        mbxFilterGroup.innerHTML = MBX_FILTERS.map((f, i) =>
-            `<button type="button" class="mbx-filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
+        brgFilterGroup.innerHTML = BRG_FILTERS.map((f, i) =>
+            `<button type="button" class="brg-filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
         ).join('');
 
         function normalizeNameForSort(name) {
@@ -696,33 +685,36 @@
                 .trim();
         }
 
-        function mbxMatchFilter(car, filter) {
-            const sr = String(car[2] || '').toUpperCase();
-            const badge = String(car[11] || '').toUpperCase();
-            const tag = String(car[12] || '').trim();
+        function brgMatchFilter(car, filter) {
+            const name = String(car[1] || '').toUpperCase();
+            const line = String(car[2] || '').toUpperCase();
+            const scale = String(car[4] || '').toUpperCase();
+            const cond = String(car[5] || '').toUpperCase();
+            const tag = String(car[11] || '').trim().toUpperCase();
 
             if (filter === 'all') return true;
-            if (filter === 'moving') return sr.includes('MOVING PARTS');
-            if (filter === 'basic') return sr.includes('BASIC') && !sr.includes('MOVING PARTS');
-            if (filter === 'collectors') return sr.includes('COLLECTORS');
-            if (filter === 'chase') return badge === 'CHASE' || badge === 'SUPER CHASE' || sr.includes('SUPER CHASE');
-            if (filter === 'tag') return Boolean(tag);
+            if (filter === 'f1') return line.includes('FORMULA') || line.includes('F1') || name.includes('RB21');
+            if (filter === 'signature') return line.includes('SIGNATURE');
+            if (filter === 'raceplay') return line.includes('RACE') || line.includes('PLAY');
+            if (filter === 'scale43') return scale.includes('1:43');
+            if (filter === 'scale64') return scale.includes('1:64');
+            if (filter === 'tag') return Boolean(tag) || cond.includes('ĐÃ BÁN');
             return true;
         }
 
-        function openMbxModal(car, displayNo) {
-            const [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag] = car;
+        function openBrgModal(car, displayNo) {
+            const [origId, name, line, img, scale, cond, origin, note, origPrice, salePrice, code, tag] = car;
             const noteDisplay = note && note !== '0' ? note : '—';
             const content = document.getElementById('carModalContent');
 
             content.innerHTML = `
                 <img src="${img}" alt="${name}" class="img-fluid rounded border mb-3 w-100" style="max-height:250px;object-fit:cover;border-color:#1e3f3f!important;" onerror="this.src='./img/decal3.png'">
-                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${badge ? `<span class="badge bg-warning text-dark">${badge}</span>` : ''} ${tag ? `<span class="badge bg-dark">${tag}</span>` : ''}</h5>
-                <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${series}</p>
+                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${tag ? `<span class="badge bg-danger">${tag}</span>` : ''}</h5>
+                <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${line}</p>
                 <div class="row g-2 small">
                     <div class="col-6"><div class="modal-spec-box"><b>Tỉ lệ:</b> ${scale || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Mã:</b> ${code || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Nơi SX:</b> ${origin || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Xuất xứ:</b> ${origin || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Tình trạng:</b> ${cond || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Giá gốc:</b> ${origPrice && origPrice !== '0' ? origPrice + 'đ' : '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Giá bán:</b> ${salePrice && salePrice !== '0' ? salePrice + 'đ' : '—'}</div></div>
@@ -733,20 +725,20 @@
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
         }
 
-        function renderMbxCards() {
-            const kw = mbxSearchInput.value.trim().toLowerCase();
-            const sortMode = mbxSortSelect.value;
+        function renderBrgCards() {
+            const kw = brgSearchInput.value.trim().toLowerCase();
+            const sortMode = brgSortSelect.value;
 
-            const filtered = mbxData
+            const filtered = brgData
                 .map((car, rawIdx) => ({ car, rawIdx }))
                 .filter(({ car }) => {
-                    const okFilter = mbxMatchFilter(car, mbxCurrentFilter);
+                    const okFilter = brgMatchFilter(car, brgCurrentFilter);
                     const okKw = !kw ||
                         car[0].toLowerCase().includes(kw) ||
                         car[1].toLowerCase().includes(kw) ||
                         car[2].toLowerCase().includes(kw) ||
-                        car[10].toLowerCase().includes(kw) ||
-                        car[11].toLowerCase().includes(kw);
+                        car[4].toLowerCase().includes(kw) ||
+                        car[10].toLowerCase().includes(kw);
                     return okFilter && okKw;
                 })
                 .sort((a, b) => {
@@ -755,22 +747,18 @@
                     return sortMode === 'za' ? -cmp : cmp;
                 });
 
-            mbxCountEl.textContent = filtered.length;
+            brgCountEl.textContent = filtered.length;
 
             if (!filtered.length) {
-                mbxCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
+                brgCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
                 return;
             }
 
-            mbxCardsRow.innerHTML = filtered.map(({ car, rawIdx }, idx) => {
-                const [origId, name, series, img, , , , , , , code, badge, tag] = car;
+            brgCardsRow.innerHTML = filtered.map(({ car, rawIdx }, idx) => {
+                const [origId, name, line, img, scale, , , , , , , tag] = car;
                 const displayNo = `#${String(idx + 1).padStart(3, '0')}`;
                 const tagClass = tag === 'SOLD' ? 'sold' : '';
                 const tagHtml = tag ? `<div class="card-accessory-tag ${tagClass}">${tag}</div>` : '';
-                const badgeImgName = badge === 'SUPER CHASE' ? 'SUPER_CHASE' : 'CHASE';
-                const badgeHtml = badge
-                    ? `<img src="./img/${badgeImgName}.png" alt="${badge}" title="${badge}" class="chase-badge" onerror="this.outerHTML=' <span class=\\'badge bg-warning text-dark\\'>${badge}</span>'">`
-                    : '';
 
                 return `
                     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -778,11 +766,11 @@
                             ${tagHtml}
                             <div class="card-img-box">
                                 <img src="${img}" alt="${name}" loading="lazy" onerror="this.src='./img/decal3.png'">
-                                <span class="card-code-tag">${code}</span>
+                                <span class="card-scale-tag">${scale}</span>
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title mb-1">${name}${badgeHtml}</h5>
-                                <p class="card-text text-muted small">${series}</p>
+                                <h5 class="card-title mb-1">${name}</h5>
+                                <p class="card-text text-muted small">${line}</p>
                                 <div class="card-footer-row">
                                     <button type="button" class="btn btn-sm btn-outline-dark" data-idx="${rawIdx}" data-display="${displayNo}">Xem thêm</button>
                                     <small class="text-body-dark fw-bold" title="Mã gốc ${origId}">${displayNo}</small>
@@ -793,26 +781,26 @@
                 `;
             }).join('');
 
-            mbxCardsRow.querySelectorAll('button[data-idx]').forEach(btn => {
+            brgCardsRow.querySelectorAll('button[data-idx]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const entry = mbxData[Number(btn.dataset.idx)];
-                    if (entry) openMbxModal(entry, btn.dataset.display);
+                    const entry = brgData[Number(btn.dataset.idx)];
+                    if (entry) openBrgModal(entry, btn.dataset.display);
                 });
             });
         }
 
-        mbxFilterGroup.addEventListener('click', e => {
-            const btn = e.target.closest('.mbx-filter-btn');
+        brgFilterGroup.addEventListener('click', e => {
+            const btn = e.target.closest('.brg-filter-btn');
             if (!btn) return;
-            mbxFilterGroup.querySelectorAll('.mbx-filter-btn').forEach(b => b.classList.remove('active'));
+            brgFilterGroup.querySelectorAll('.brg-filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            mbxCurrentFilter = btn.dataset.filter;
-            renderMbxCards();
+            brgCurrentFilter = btn.dataset.filter;
+            renderBrgCards();
         });
 
-        mbxSortSelect.addEventListener('change', renderMbxCards);
-        mbxSearchInput.addEventListener('input', renderMbxCards);
-        renderMbxCards();
+        brgSortSelect.addEventListener('change', renderBrgCards);
+        brgSearchInput.addEventListener('input', renderBrgCards);
+        renderBrgCards();
     </script>
 
     <!-- FOOTER (GIỮ NGUYÊN BẢN GỐC) -->
@@ -895,7 +883,7 @@
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
-    <script src="info hw.js"></script>
+    <script src="info.js"></script>
 </body>
 
 </html>
