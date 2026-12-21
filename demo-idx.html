@@ -5,10 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
-    <title>SGR Collectibles_Hotwheels</title>
-    <link rel="icon" href="./img/N-sgr.ico" />
-    <link rel="icon" type="image/png" href="./img/N-sgr.ico" />
-
+    <title>SGR Collectibles_Macthbox</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,8 +217,8 @@
             margin-right: 6px;
         }
 
-        /* ===== UPGRADED HOT WHEELS CARD ZONE ===== */
-        .hw-toolbar {
+        /* ===== MATCHBOX TOOLBAR & CARDS ===== */
+        .mbx-toolbar {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -233,15 +231,15 @@
             margin-bottom: 28px;
         }
 
-        .hw-filter-group,
-        .hw-controls-right {
+        .mbx-filter-group,
+        .mbx-controls-right {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 6px;
         }
 
-        .hw-filter-btn {
+        .mbx-filter-btn {
             font-family: 'Space Mono', monospace;
             font-size: 12px;
             font-weight: 700;
@@ -254,17 +252,17 @@
             transition: all 0.2s ease;
         }
 
-        .hw-filter-btn:hover {
+        .mbx-filter-btn:hover {
             background: rgba(30, 63, 63, 0.08);
         }
 
-        .hw-filter-btn.active {
+        .mbx-filter-btn.active {
             background: var(--ink);
             color: #fff;
         }
 
-        .hw-sort-select,
-        .hw-search-input {
+        .mbx-sort-select,
+        .mbx-search-input {
             font-family: 'Space Mono', monospace;
             font-size: 12px;
             padding: 7px 12px;
@@ -275,7 +273,7 @@
             outline: none;
         }
 
-        .hw-search-input {
+        .mbx-search-input {
             min-width: 220px;
         }
 
@@ -349,9 +347,8 @@
             top: -12px;
             right: -12px;
             z-index: 99;
-            min-width: 40px;
-            height: 32px;
-            padding: 0 7px;
+            width: 36px;
+            height: 36px;
             background-color: #1e3f3f;
             color: #fff;
             border: 2px solid #fff;
@@ -364,18 +361,14 @@
             font-weight: 700;
             line-height: 1;
             text-transform: uppercase;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
         }
 
         .card-accessory-tag.sold {
             background-color: #b02a37;
         }
 
-        .card-accessory-tag.xl {
-            background-color: #b8860b;
-        }
-
-        .hunt-badge {
+        .chase-badge {
             height: 22px;
             width: auto;
             vertical-align: middle;
@@ -495,9 +488,9 @@
         @media (max-width: 768px) {
             body { overflow-x: hidden; }
             .hero { padding: 24px 20px; }
-            .hw-controls-right,
-            .hw-search-input,
-            .hw-sort-select { width: 100%; min-width: 0; }
+            .mbx-controls-right,
+            .mbx-search-input,
+            .mbx-sort-select { width: 100%; min-width: 0; }
         }
     </style>
 </head>
@@ -592,30 +585,24 @@
         <div class="py-5">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
                 <div>
-                    <h1 style="font-family: Space Mono;" title="xuất xứ: Mỹ; Nhà sản xuất: Mattel">HOT WHEELS</h1>
-                    <small class="text-muted">Đang hiển thị <strong id="hwCount">61</strong> / <span id="hwTotal">61</span> mẫu</small>
+                    <h1 style="font-family: Space Mono;" title="xuất xứ: Mĩ; Nhà sản xuất: Mattel">Macthbox</h1>
+                    <small class="text-muted">Đang hiển thị <strong id="mbxCount">6</strong> / <span id="mbxTotal">6</span> mẫu</small>
                 </div>
             </div>
 
-            <div class="hw-toolbar">
-                <div class="hw-filter-group" id="hwFilterGroup">
-                    <button type="button" class="hw-filter-btn active" data-filter="all">Tất cả</button>
-                    <button type="button" class="hw-filter-btn" data-filter="basic">Basic</button>
-                    <button type="button" class="hw-filter-btn" data-filter="silver">Silver Series</button>
-                    <button type="button" class="hw-filter-btn" data-filter="hunt">TH / STH</button>
-                    <button type="button" class="hw-filter-btn" data-filter="tag">NEW / XL / SOLD</button>
-                </div>
-                <div class="hw-controls-right">
-                    <select class="hw-sort-select" id="hwSortSelect" aria-label="Sắp xếp xe">
-                        <option value="az" selected>Tên: A → Z (STT 1–61)</option>
-                        <option value="za">Tên: Z → A (STT 1–61)</option>
-                        <option value="num">Mã gốc: #001 → #061</option>
+            <div class="mbx-toolbar">
+                <div class="mbx-filter-group" id="mbxFilterGroup"></div>
+                <div class="mbx-controls-right">
+                    <select class="mbx-sort-select" id="mbxSortSelect" aria-label="Sắp xếp xe">
+                        <option value="az" selected>Tên: A → Z (STT 1–6)</option>
+                        <option value="za">Tên: Z → A (STT 1–6)</option>
+                        <option value="num">Mã gốc: #001 → #006</option>
                     </select>
-                    <input type="text" class="hw-search-input" id="hwSearchInput" placeholder="Tìm tên xe, series, mã..." />
+                    <input type="text" class="mbx-search-input" id="mbxSearchInput" placeholder="Tìm tên xe, series, mã..." />
                 </div>
             </div>
 
-            <div class="row g-4" id="hwCardsRow"></div>
+            <div class="row g-4" id="mbxCardsRow"></div>
         </div>
     </section>
 
@@ -626,7 +613,6 @@
         <img src="./img/up_kb.png" alt="Scroll to top" width="50">
     </button>
 
-    <script src="info hw.js"></script>
     <script>
         /* ===== SCROLL TOP ===== */
         const btnScrollTop = document.getElementById('btnScrollTop');
@@ -662,81 +648,44 @@
             dropdown.classList.toggle('active');
         }
 
-        /* ===== HOT WHEELS CARDS (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
-        const hwData = [
-            ["#001","'85 Honda City Turbo II","BASIC [SR: HW J-IMPORT]","./img/hd-tb-th.jpg","1:64","Error model (lỗi sản xuất)","Malaysia","","69.000","25.000","JBS25","TH",""],
-            ["#002","1988 Jeep Wagoneer","BASIC [SR: HW HOT TRUCKS]","./img/1988-jw.jpg","1:64","80%, Peeling decal (bong decal)","Malaysia","","69.000","40.000","HYW95","",""],
-            ["#003","Mighty K","BASIC [SR: HW HOT TRUCKS 2023]","./img/mk.jpg","1:64","75%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HKJ03","",""],
-            ["#004","1971 Ford Mustang Mach 1","SILVER SERIES [SR: MUSTANG 60 YEAR 2025]","./img/fm-me-slv.jpg","1:64","Đã tháo gầm, chưa độ","Thailand","","69.000","50.000","JBY52","",""],
-            ["#005","Volkswagen \"Baja Bug\"","SILVER SERIES [SR: SURF'S UP 2025]","./img/vw Baja Bug.jpg","1:64","rã sơn","Malaysia","Volkswagen Baja Bug là phiên bản độ lại của xe Volkswagen Beetle, thiết kế dành cho off-road và đua sa mạc Baja.","69.000","50.000","JCB70","",""],
-            ["#006","Jaguar MK1","BASIC [SR: HW RACE DAY 2025]","./img/jg-hw.jpg","1:64","Peeling decal (bong decal)","Malaysia","","69.000","30.000","HYX19","",""],
-            ["#007","Datsun Sunny Truck [Nissan]","BASIC [SR: HW HOT TRUCKS]","./img/ds-md.jpg","1:64","Chipped paint (tróc sơn)","Malaysia","","69.000","30.000","HYX36","",""],
-            ["#008","Aston Martin DB4GT High-Speed Edition","BASIC [SR: HW DREAM GARAGE]","./img/atm-hw.jpg","1:64","45%, Peeling decal (bong decal)","Malaysia","","69.000","30.000","HYY52","",""],
-            ["#009","Morgan Super 3","BASIC [SR: FACTORY FRESH 2025]","./img/ms3.jpg","1:64","20%, Tróc decal và sơn","Malaysia","","69.000","20.000","HYW13","",""],
-            ["#010","Mazda Repu","BASIC [SR: HW J-IMPORT]","./img/decal3.png","1:64","Đã bán $","Malaysia","","69.000","60.000","HYW98","",""],
-            ["#011","'81 Toyota Starlet","ULTRA HOT MIX 1 2025","./img/81-tyt-sl-uth.jpg","1:64","70%, Peeling decal (bong decal)","Malaysia","","69.000","50","JBY66","",""],
-            ["#012","Hirohata Merc","BASIC [SR: HW ROD SQUAD]","./img/hm-hw.jpg","1:64","Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYW97","",""],
-            ["#013","Hi-Roller II","BASIC [SR: HW ART CARS]","./img/hi-rl2-sth.jpg","1:64","đã bán $","Malaysia","","69.000","30.000","JBC37","STH",""],
-            ["#014","Dimachinni Veloce™","BASIC [SR: HW RETRO RACERS]","./img/dv-hw.jpg","1:64","79%, Peeling decal (bong decal), đã bán $","Malaysia","","69.000","30.000","HKH03","",""],
-            ["#015","Volkswagen T3 Custom","BASIC [SR: HW VANS 2024]","./img/vw-t3-c.jpg","1:64","Chipped paint (tróc sơn), không bán $","Malaysia","","69.000","40.000","HRY57","",""],
-            ["#016","'68 Dodge Dart","BASIC [SR: HW COMPACT KINGS]","./img/68-dd.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), 70%, Peeling decal","Malaysia","","69.000","40.000","HYY70","",""],
-            ["#017","Custom small block ™","BASIC [SR: HW BRICK RIDES]","./img/decal3.png","1:64","60%, Mất chi tiết (có thể dùng lego thế)","Malaysia","","69.000","30.000","HKJ86","",""],
-            ["#018","Hako Type D ™","BASIC [SR: HW J-IMPORT]","./img/htd.jpg","1:64","90%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYW25","",""],
-            ["#019","67 Chevy C10™ CM","BASIC [SR: HW HOT TRUCKS]","./img/67-cv-m.jpg","1:64","90%","Malaysia","","69.000","60.000","HYX51","",""],
-            ["#020","F-150 SVT Lightning","BASIC [SR: HW HOT TRUCKS]","./img/f-150-lt.jpg","1:64","69%, Peeling decal (bong decal)","Malaysia","","69.000","50.000","HYX37","",""],
-            ["#021","60'S Flat 500D Modificado","SILVER SERIES [SR: NATIONAL ICON 2025]","./img/60-fiat-500d.jpg","1:64","Chipped paint (tróc sơn), 20%","Indonesia","","69.000","59.000","JBY88","",""],
-            ["#022","Toyota Land Cruiser","ANNIVERSARY [SR: GREEN AND GOLD MIX 1 VECHICLES]","./img/tyt-lc.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), Đã bán $","Indonesia","119.000","119.000","40.000","HVX01","",""],
-            ["#023","69' Mercury Cyclone","BASIC [SR: MUSCLE MANIA]","./img/cv-elcm-f.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","69.000","40.000","HYY61","",""],
-            ["#024","1967 EL CAMINO™ [FAST_&_FURIOUS]","BASIC [SR: HW SCREEN TIME]","./img/1976-elcm.jpg","1:64","95%, Like new Chipped paint (tróc sơn), đã bán $","Malaysia","","69.000","40.000","HYY83","",""],
-            ["#025","1966-br-hw","BASIC","./img/1966-br-hw.jpg","1:64","Like new (đã unbox nhưng nguyên trạng)","Malaysia","","69.000","60.000","025","",""],
-            ["#026","'15 Land Rover Defender Double Cab","BASIC [SR: HW DIRT 2025]","./img/lrd-02.jpg","1:64","89%","Malaysia","","69.000","60.000","JBB06","",""],
-            ["#027","Land Rover Defender 90","BASIC [SR: THEN AND NOW 2025]","./img/lrd-01.jpg","1:64","95%","Malaysia","","69.000","40.000","JBB29","",""],
-            ["#028","Honda Civic Custom","BASIC [SR: HW REVERSE]","./img/hcc-hw.jpg","1:64","bong chóc decal, 80%","Malaysia","","69.000","54.000","JBB22","",""],
-            ["#029","Autin Mini Cooper S","BASIC [SR: THEN AND NOW 2026]","./img/mn-cp.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), 98%","Malaysia","","","","JJH39","",""],
-            ["#030","CUPRA E-Racer","BASIC [SR: NIGHTSPEED 2026]","./img/cpr-e.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","","","JJJ08","",""],
-            ["#031","Porsche Taycan Turbo S","BASIC [SR: HW EV 2026]","./img/prs-tc.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","","","","JJJ05","",""],
-            ["#032","Porsche 911 Turbo Cabriolet","BASIC [SR: HW THEN AND NOW 2025]","./img/prs-911-tb.jpg","1:64","Like new (đã unbox nhưng nguyên trạng), KHÔNG bán $","Malaysia","Porsche 911 Turbo Cabriolet là phiên bản mui trần (cabriolet) hiệu suất cao của dòng 911, nổi bật với động cơ boxer twin-turbo mạnh mẽ, hệ dẫn động bốn bánh, hộp số PDK nhanh chóng, và khả năng tăng tốc ấn tượng, mang đến trải nghiệm lái thể thao đỉnh cao với gió trời, có các phiên bản như Turbo và Turbo S với công suất khác nhau (Turbo S thường có công suất lớn hơn), được trang bị nhiều công nghệ tiên tiến của Porsche.","","","HYW37","",""],
-            ["#033","Mazda MX-5 Miata","BASIC [SR: HW DREAM GARAGE 2026]","./img/md-01.jpg","1:64","85%, bong decal","Malaysia","","","","JJJ02","",""],
-            ["#034","Ford Mustang Mach-E 1400","BASIC [SR: HW EV 2026]","./img/fmt-01.jpg","1:64","New, KHÔNG bán $","Malaysia","","","","JJH86","",""],
-            ["#035","Mazda RX-7","BASIC [SR: HW J-IMPORT]","./img/md-02.jpg","1:64","95%","Malaysia","","","","JJJ29","",""],
-            ["#036","La Liebre™","BASIC [SR: HW DREAM GARAGE 2026]","./img/lbr-lgt.jpg","1:64","99%","Malaysia","","","0","JJH36","",""],
-            ["#037","DXT35 Custom Ford truck","BASIC [SR: HW CELEBRATION RACERS]","./img/dtx-35.jpg","1:64","99%","Malaysia","","","","JBB43","",""],
-            ["#038","DRIFT BOX","BASIC [SR: HW EURO 2026]","./img/box-drift.jpg","1:64","40%, bong decal","Malaysia","","","","JJH40","",""],
-            ["#039","Mattel Dream Mobile™","BASIC [SR: HW CELEBRATION RACERS]","./img/mdm-hw.jpg","1:64","50%, Bong decal, KHÔNG bán $","Malaysia","","","","HYX42","",""],
-            ["#040","Audi 90 Quattro","BASIC [SR: HW PEAK PURSUIT]","./img/ado-01.jpg","1:64","59%, Bong decal","Malaysia","","","","JBB20","",""],
-            ["#041","'75 Chevy Blazer Custom","BASIC [SR: HW DIRT 2025]","./img/75-cbc.jpg","1:64","90%","Malaysia","","","0","HYY01","",""],
-            ["#042","Mazda RX-3","BASIC [SR: HW COMPACT KINGS]","./img/md-rx3.jpg","1:64","89%","Malaysia","Mazda RX-3 (còn gọi là Mazda Savanna) là dòng coupe thể thao nhỏ gọn động cơ quay (rotary) sản xuất 1971-1978, nổi tiếng nhờ thành công trên đường đua và trở thành tiền thân của RX-7, được yêu thích bởi cộng đồng độ xe và drift (như Mad Mike Whiddett) với kiểu dáng cổ điển, động cơ mạnh mẽ và khả năng cạnh tranh, vẫn giữ vị thế huyền thoại trong làng xe JDM và xe cổ.","","0","HYX24","",""],
-            ["#043","Nissan Skyline 2000","BASIC [SR: HW J-IMPORT]","./img/ns-01.jpg","1:64","98%","Malaysia","","","0","JJJ50","",""],
-            ["#044","64' Dodge 330","BASIC [SR: DRAG RACERS 2026]","./img/64_DG303.jpg","1:64","90%","Malaysia","","69.000","0","JJJ64","",""],
-            ["#045","POLESTAR TRX","BASIC [SR: PEAK PURSUIT 2025]","./img/decal3.png","1:64","99%","Malaysia","","69.000","0","HYW29","",""],
-            ["#046","BMW M3 Wagon Blue","BASIC [SR: HW MODIFIED]","./img/bmw-m3.jpg","1:64","99%","Malaysia","Được mua lại","40.000","0","HRY67","",""],
-            ["#047","LB-SILHOUETTE WORKS GT NISSAN 35GT-RR VER.2","BASIC [SR: THEN AND NOW]","./img/LB_SIL.jpg","1:64","99.9%","Malaysia","","180.000","0","GRX63","",""],
-            ["#048","Nissan Skyline 2000GT-R LBWK","BASIC [SR: HW J-IMPORTS JAPONAISES]","./img/NSSL_LBRWK.jpg","1:64","99.9%","Malaysia","Được mua lại","70.000","0","HCW32","",""],
-            ["#049","Porsche 911 Carrera T","BASIC [SR: FATORY FRESH]","./img/POR_911_C_T.jpg","1:64","99.9%","Malaysia","","159.000","0","JJH33","","SOLD"],
-            ["#050","1983 Porsche 928S","BASIC [SR: HW EURO]","./img/1983_POR_928S.jpg","1:64","99.9%","Malaysia","","0","0","HYW53","",""],
-            ["#051","2024 Aston Martin Vantage GT3","BASIC [SR: EXOTICARS]","./img/AST_M_V_GT3.jpg","1:64","99.9%","Malaysia","","0","0","JJH55","",""],
-            ["#052","TOONED™ VOLKSWAGEN GOLF MK1","BASIC [SR: TOONER™]","./img/VW_TNR.jpg","1:64","99.9%","Malaysia","","69.000","0","HCT27","",""],
-            ["#053","70 Ford Escort RS1600","BASIC [SR: HW DRIFT 2026]","./img/FD_E_RS1600.jpg","1:64","99.9%","Malaysia","","69.000","0","JJK08","",""],
-            ["#054","HONDA Odyssey","BASIC [SR: HW J-IMPORTS JAPONAISES]","./img/HD_ODS.jpg","1:64","99.9%","Malaysia","","69.000","0","DHP26","",""],
-            ["#055","Datsun 620","BASIC [SR: HW COMPACT KINGS 2026]","./img/DAT_620.jpg","1:64","99.9%","Malaysia","","69.000","0","JPJ80","",""],
-            ["#056","16 Bugati Chiron","BASIC [SR: HW EUROPEAN RACE CAR 10-PACK 2024]","./img/BGT_CR.jpg","1:64","99.9%","Malaysia","được mua lại","150.000","0","HTB88","",""],
-            ["#057","Pagani Zonda Clinque","BASIC [SR: EXOTICCARS 2026]","./img/PGN_TNR.jpg","1:64","99.9%","Malaysia","","69.000","0","JJH34","",""],
-            ["#058","MW M3 Wagon","BASIC [SR: HOTWHEELS XL]","./img/bmw-m3.jpg","1:64","99%","Malaysia","Được mua lại","40.000","0","HRY67","","XL"],
-            ["#059","MINI JCW Electric","BASIC [SR: THEN AND NOW]","./img/decal3.png","1:64","99%","Malaysia","","40.000","0","JJH62","","NEW"],
-            ["#060","Aston Martin DB5 safari Edition","BASIC [SR: THW DIRT 2026]","./img/decal3.png","1:64","99%","Malaysia","","69.000","0","JJH76","","NEW"],
-            ["#061","DATSUN 620","PREMIUM [SR: JAPAN HISTORIS 5 2026]","./img/decal3.png","1:64","99%","THAILAND","","69.000","0","JKF12","","NEW"],
-            ["#062","1966 HONDA RA272","BASIC [SR: THROWBACK CRUISERS 2027]","./img/decal3.png","1:64","99%","MALAYSIA","","69.000","0","JNX32","","NEW"]
+        /* ===== MATCHBOX FILTERS (BASIC != MOVING PARTS; CHASE ~ TH/STH) ===== */
+        const MBX_FILTERS = [
+            { key: 'all', label: 'Tất cả' },
+            { key: 'basic', label: 'Basic' },
+            { key: 'moving', label: 'Moving Parts' },
+            { key: 'collectors', label: 'Collectors' },
+            { key: 'chase', label: 'CHASE / SUPER CHASE' },
+            { key: 'tag', label: 'NEW / SOLD' }
         ];
 
-        const hwCardsRow = document.getElementById('hwCardsRow');
-        const hwCountEl = document.getElementById('hwCount');
-        const hwTotalEl = document.getElementById('hwTotal');
-        const hwFilterGroup = document.getElementById('hwFilterGroup');
-        const hwSortSelect = document.getElementById('hwSortSelect');
-        const hwSearchInput = document.getElementById('hwSearchInput');
-        let hwCurrentFilter = 'all';
+        /* ===== MATCHBOX DATA (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
+        // [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag]
+        // badge có thể để "" | "CHASE" | "SUPER CHASE" (tương tự TH / STH ở Hot Wheels)
+        const mbxData = [
+            ["#001", "1988 Porsche 911 Turbo Slant nose", "MATCHBOX COLLECTORS 10/20", "./img/por911-m-box.jpg", "1:64", "99%", "Thailand", "", "339.000", "0", "GBJ48", "", ""],
+            ["#002", "2019 Mazda 3", "BASIC [SR: 01/125]", "./img/mz3-m-box.jpg", "1:64", "99%", "Thailand", "0", "69.000", "0", "30782", "", ""],
+            ["#003", "1973 Volkswagen T2b", "BASIC [SR: 2026 THE MOVIE SERIES 10/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JKH37", "", "NEW"],
+            ["#004", "2021 Ford Bronco", "BASIC [SR: 102/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "GVX25", "", "NEW"],
+            ["#005", "2023 Ford Maverick", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
+            ["#006", "2024 GMC Sierra 3500 Wrecker", "BASIC [SR: 68/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JHM00", "", "NEW"],
+            ["#007", "1993 SUBARU Legacy RS", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JHV33/FWD28", "", ""],
+            ["#008", "1986 Ford F150", "BASIC [SR: 2026 THE MOVIE SERIES 09/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
+            ["#009", "Chevy Stock Car", "BASIC [SR: 2026 THE MOVIE SERIES 06/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH33", "", "NEW"],
+        ];
 
-        hwTotalEl.textContent = hwData.length;
+        const mbxCardsRow = document.getElementById('mbxCardsRow');
+        const mbxCountEl = document.getElementById('mbxCount');
+        const mbxTotalEl = document.getElementById('mbxTotal');
+        const mbxFilterGroup = document.getElementById('mbxFilterGroup');
+        const mbxSortSelect = document.getElementById('mbxSortSelect');
+        const mbxSearchInput = document.getElementById('mbxSearchInput');
+        let mbxCurrentFilter = 'all';
+
+        mbxTotalEl.textContent = mbxData.length;
+
+        mbxFilterGroup.innerHTML = MBX_FILTERS.map((f, i) =>
+            `<button type="button" class="mbx-filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
+        ).join('');
 
         function normalizeNameForSort(name) {
             return name
@@ -747,87 +696,81 @@
                 .trim();
         }
 
-        function hwMatchFilter(car, filter) {
-            const sr = car[2].toUpperCase();
-            const badge = car[11];
-            const tag = car[12];
-            if (filter === 'basic') return sr.includes('BASIC');
-            if (filter === 'silver') return sr.includes('SILVER SERIES');
-            if (filter === 'hunt') return badge === 'TH' || badge === 'STH';
+        function mbxMatchFilter(car, filter) {
+            const sr = String(car[2] || '').toUpperCase();
+            const badge = String(car[11] || '').toUpperCase();
+            const tag = String(car[12] || '').trim();
+
+            if (filter === 'all') return true;
+            if (filter === 'moving') return sr.includes('MOVING PARTS');
+            if (filter === 'basic') return sr.includes('BASIC') && !sr.includes('MOVING PARTS');
+            if (filter === 'collectors') return sr.includes('COLLECTORS');
+            if (filter === 'chase') return badge === 'CHASE' || badge === 'SUPER CHASE' || sr.includes('SUPER CHASE');
             if (filter === 'tag') return Boolean(tag);
             return true;
         }
 
-        function getExtraInfoFromExternal(num, code) {
-            const dict = window.HW_INFO || window.infoHw || window.carInfoMap || null;
-            if (!dict || typeof dict !== 'object') return null;
-            return dict[num] || dict[num.replace('#', '')] || dict[code] || null;
-        }
-
-        function openCarModal(car, displayNo) {
+        function openMbxModal(car, displayNo) {
             const [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag] = car;
-            const ext = getExtraInfoFromExternal(origId, code);
+            const noteDisplay = note && note !== '0' ? note : '—';
             const content = document.getElementById('carModalContent');
-
-            const extraRows = ext && typeof ext === 'object'
-                ? Object.entries(ext)
-                    .map(([k, v]) => `<div class="col-12"><div class="modal-spec-box small"><b>${k}:</b> ${v}</div></div>`)
-                    .join('')
-                : '';
 
             content.innerHTML = `
                 <img src="${img}" alt="${name}" class="img-fluid rounded border mb-3 w-100" style="max-height:250px;object-fit:cover;border-color:#1e3f3f!important;" onerror="this.src='./img/decal3.png'">
-                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${badge ? `<span class="badge bg-dark">${badge}</span>` : ''} ${tag ? `<span class="badge bg-secondary">${tag}</span>` : ''}</h5>
+                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${badge ? `<span class="badge bg-warning text-dark">${badge}</span>` : ''} ${tag ? `<span class="badge bg-dark">${tag}</span>` : ''}</h5>
                 <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${series}</p>
                 <div class="row g-2 small">
                     <div class="col-6"><div class="modal-spec-box"><b>Tỉ lệ:</b> ${scale || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Mã:</b> ${code || '—'}</div></div>
-                    <div class="col-6"><div class="modal-spec-box"><b>Xuất xứ:</b> ${origin || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Nơi SX:</b> ${origin || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Tình trạng:</b> ${cond || '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Giá gốc:</b> ${origPrice && origPrice !== '0' ? origPrice + 'đ' : '—'}</div></div>
                     <div class="col-6"><div class="modal-spec-box"><b>Giá bán:</b> ${salePrice && salePrice !== '0' ? salePrice + 'đ' : '—'}</div></div>
-                    ${extraRows}
                 </div>
-                ${note ? `<div class="mt-3 small modal-spec-box"><b>Ghi chú:</b> ${note}</div>` : ''}
+                <div class="mt-3 small modal-spec-box"><b>Ghi chú:</b> ${noteDisplay}</div>
             `;
             const modalEl = document.getElementById('carInfoModal');
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
         }
 
-        function renderHwCards() {
-            const kw = hwSearchInput.value.trim().toLowerCase();
-            const sortMode = hwSortSelect.value;
+        function renderMbxCards() {
+            const kw = mbxSearchInput.value.trim().toLowerCase();
+            const sortMode = mbxSortSelect.value;
 
-            const filtered = hwData
-                .filter(car => {
-                    const okFilter = hwMatchFilter(car, hwCurrentFilter);
+            const filtered = mbxData
+                .map((car, rawIdx) => ({ car, rawIdx }))
+                .filter(({ car }) => {
+                    const okFilter = mbxMatchFilter(car, mbxCurrentFilter);
                     const okKw = !kw ||
                         car[0].toLowerCase().includes(kw) ||
                         car[1].toLowerCase().includes(kw) ||
                         car[2].toLowerCase().includes(kw) ||
-                        car[10].toLowerCase().includes(kw);
+                        car[10].toLowerCase().includes(kw) ||
+                        car[11].toLowerCase().includes(kw);
                     return okFilter && okKw;
                 })
                 .sort((a, b) => {
-                    if (sortMode === 'num') return a[0].localeCompare(b[0]);
-                    const cmp = normalizeNameForSort(a[1]).localeCompare(normalizeNameForSort(b[1]), 'vi');
+                    if (sortMode === 'num') return a.car[0].localeCompare(b.car[0]) || (a.rawIdx - b.rawIdx);
+                    const cmp = normalizeNameForSort(a.car[1]).localeCompare(normalizeNameForSort(b.car[1]), 'vi');
                     return sortMode === 'za' ? -cmp : cmp;
                 });
 
-            hwCountEl.textContent = filtered.length;
+            mbxCountEl.textContent = filtered.length;
 
             if (!filtered.length) {
-                hwCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
+                mbxCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
                 return;
             }
 
-            hwCardsRow.innerHTML = filtered.map((car, idx) => {
+            mbxCardsRow.innerHTML = filtered.map(({ car, rawIdx }, idx) => {
                 const [origId, name, series, img, , , , , , , code, badge, tag] = car;
                 const displayNo = `#${String(idx + 1).padStart(3, '0')}`;
-                const tagClass = tag === 'SOLD' ? 'sold' : tag === 'XL' ? 'xl' : '';
+                const tagClass = tag === 'SOLD' ? 'sold' : '';
                 const tagHtml = tag ? `<div class="card-accessory-tag ${tagClass}">${tag}</div>` : '';
-                const badgeTitle = badge === 'STH' ? 'STH [Super Treasure Hunt]' : 'TH [Treasure Hunt]';
-                const badgeHtml = badge ? `<img src="./img/${badge}.png" alt="${badge}" title="${badgeTitle}" class="hunt-badge" onerror="this.style.display='none'">` : '';
+                const badgeImgName = badge === 'SUPER CHASE' ? 'SUPER_CHASE' : 'CHASE';
+                const badgeHtml = badge
+                    ? `<img src="./img/${badgeImgName}.png" alt="${badge}" title="${badge}" class="chase-badge" onerror="this.outerHTML=' <span class=\\'badge bg-warning text-dark\\'>${badge}</span>'">`
+                    : '';
 
                 return `
                     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -841,7 +784,7 @@
                                 <h5 class="card-title mb-1">${name}${badgeHtml}</h5>
                                 <p class="card-text text-muted small">${series}</p>
                                 <div class="card-footer-row">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" data-orig="${origId}" data-display="${displayNo}">Xem thêm</button>
+                                    <button type="button" class="btn btn-sm btn-outline-dark" data-idx="${rawIdx}" data-display="${displayNo}">Xem thêm</button>
                                     <small class="text-body-dark fw-bold" title="Mã gốc ${origId}">${displayNo}</small>
                                 </div>
                             </div>
@@ -850,26 +793,26 @@
                 `;
             }).join('');
 
-            hwCardsRow.querySelectorAll('button[data-orig]').forEach(btn => {
+            mbxCardsRow.querySelectorAll('button[data-idx]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const car = hwData.find(item => item[0] === btn.dataset.orig);
-                    if (car) openCarModal(car, btn.dataset.display);
+                    const entry = mbxData[Number(btn.dataset.idx)];
+                    if (entry) openMbxModal(entry, btn.dataset.display);
                 });
             });
         }
 
-        hwFilterGroup.addEventListener('click', e => {
-            const btn = e.target.closest('.hw-filter-btn');
+        mbxFilterGroup.addEventListener('click', e => {
+            const btn = e.target.closest('.mbx-filter-btn');
             if (!btn) return;
-            hwFilterGroup.querySelectorAll('.hw-filter-btn').forEach(b => b.classList.remove('active'));
+            mbxFilterGroup.querySelectorAll('.mbx-filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            hwCurrentFilter = btn.dataset.filter;
-            renderHwCards();
+            mbxCurrentFilter = btn.dataset.filter;
+            renderMbxCards();
         });
 
-        hwSortSelect.addEventListener('change', renderHwCards);
-        hwSearchInput.addEventListener('input', renderHwCards);
-        renderHwCards();
+        mbxSortSelect.addEventListener('change', renderMbxCards);
+        mbxSearchInput.addEventListener('input', renderMbxCards);
+        renderMbxCards();
     </script>
 
     <!-- FOOTER (GIỮ NGUYÊN BẢN GỐC) -->
@@ -884,11 +827,11 @@
                     <img src="./img/warning.svg" alt="logo" width="300">
                 </div>
 
-                <div class="col-md-4 mb-4 text-md-left">
-                    <ul class="nav flex-column align-items-md-left">
-                        <li class="nav-item"><a href="index.html" class="nav-link">Trang chủ</a></li>
+                <div class="col-md-4 mb-4">
+                    <ul class="nav flex-column align-items-start p-0">
+                        <li class="nav-item"><a href="index.html" class="nav-link ps-0">Trang chủ</a></li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
+                            <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a></li>
                                 <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a></li>
@@ -899,7 +842,7 @@
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
+                            <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a></li>
                                 <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a></li>
@@ -907,17 +850,17 @@
                                 <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a href="contact.bst.html" class="nav-link">Contact</a></li>
-                        <li class="nav-item"><a href="about-bst.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="contact.bst.html" class="nav-link ps-0">Contact</a></li>
+                        <li class="nav-item"><a href="about-bst.html" class="nav-link ps-0">About</a></li>
                     </ul>
                 </div>
 
-                <div class="col-md-4 mb-4 text-md-left">
+                <div class="col-md-4 mb-4">
                     <p class="mb-1 text-pixel">liên hệ qua mail:</p>
                     <p class="fw-bold">sgrcollectibles04@gmail.com</p>
                     <div class="social-icons">
-                        <a href="https://www.facebook.com/saigonrace"><i class="bi bi-facebook" title="Facebook"></i></a>
-                        <a href="https://www.instagram.com/vinh_an_huynh_pham/"><i class="bi bi-instagram" title="Instagram"></i></a>
+                        <a href="https://www.facebook.com/saigonrace" class="me-2"><i class="bi bi-facebook" title="Facebook"></i></a>
+                        <a href="https://www.instagram.com/vinh_an_huynh_pham/" class="me-2"><i class="bi bi-instagram" title="Instagram"></i></a>
                         <a href="https://zalo.me/0944835045"><i class="bi bi-telephone-fill" title="Zalo"></i></a>
                     </div>
                 </div>
@@ -952,6 +895,7 @@
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
+    <script src="info hw.js"></script>
 </body>
 
 </html>

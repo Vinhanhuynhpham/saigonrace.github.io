@@ -4,15 +4,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
+    <meta name="google-site-verification" content="bOA04aZzE0Dfyl51Csl9tyfzBsd1rOqKH0-POO8LByI" />
     <title>SGR Collectibles_Macthbox</title>
-   <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
@@ -21,27 +19,25 @@
     <!-- Bootstrap JS Bundle (includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-       :root {
+        :root {
             --ink: #1e3f3f;
+            --sgr-teal: #1e3f3f;
         }
-        
+
         * {
             box-sizing: border-box
         }
-        
+
         body {
             margin: 0;
             font-family: 'Space Mono', monospace;
             color: var(--ink);
             background: #fff url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Cline x1="0" y1="0" x2="0" y2="40" stroke="%23ccc" stroke-width="1" /%3E%3Cline x1="0" y1="0" x2="40" y2="0" stroke="%23ccc" stroke-width="1" /%3E%3C/svg%3E') repeat;
-            /* để footer dính đáy khi trang ngắn */
-            
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        /* ===== FULL BROWSER HERO ===== */
-        
+
         .hero {
             min-height: 100vh;
             width: 100%;
@@ -49,41 +45,40 @@
             flex-direction: column;
             padding: 32px 56px;
         }
+
         /* ===== NAVBAR ===== */
-        
         .nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 13px;
         }
-        
+
         .logo {
             font-weight: 700
         }
-        
+
         .menu {
             display: flex;
             gap: 32px;
         }
-        
+
         .menu a {
             text-decoration: none;
             color: inherit;
             opacity: .65;
             position: relative;
         }
-        
+
         .dropdown {
             position: relative;
         }
-        
+
         .dropdown > a {
             display: inline-block;
             padding-bottom: 8px;
-            /* tạo vùng hover đệm */
         }
-        
+
         .dropdown-content {
             position: absolute;
             top: 100%;
@@ -95,13 +90,12 @@
             display: none;
             z-index: 10;
         }
-        /* MỞ DROPDOWN KHI HOVER CẢ KHỐI */
-        
+
         .dropdown:hover .dropdown-content,
         .dropdown-content:hover {
             display: block;
         }
-        
+
         .dropdown-content a {
             display: block;
             padding: 8px 20px;
@@ -109,26 +103,12 @@
             color: inherit;
             white-space: nowrap;
         }
-        
+
         .dropdown-content a:hover {
             background: rgba(0, 0, 0, .04);
         }
-        /* ===== MAIN ===== */
-        
-        .main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 460px 1fr;
-            align-items: center;
-        }
-        
-        .title {
-            font-size: 88px;
-            font-weight: 700;
-            line-height: 1;
-        }
+
         /* ===== SIDEBAR (MOBILE ONLY) ===== */
-        
         .sidebar {
             position: fixed;
             top: 0;
@@ -141,11 +121,11 @@
             transition: transform .3s ease;
             z-index: 100;
         }
-        
+
         .sidebar.active {
             transform: translateX(0);
         }
-        
+
         .sidebar a {
             display: block;
             margin-bottom: 20px;
@@ -153,11 +133,11 @@
             color: var(--ink);
             font-size: 14px;
         }
-        
+
         .sidebar-dropdown {
             margin-bottom: 20px;
         }
-        
+
         .sidebar-toggle {
             all: unset;
             cursor: pointer;
@@ -168,305 +148,49 @@
             padding: 8px 0;
             color: var(--ink);
         }
-        
+
         .sidebar-toggle span {
             opacity: .5;
         }
-        
+
         .sidebar-sub {
             display: none;
             padding-left: 12px;
             margin-top: 8px;
         }
-        
+
         .sidebar-sub a {
             display: block;
             font-size: 13px;
             opacity: .7;
             margin-bottom: 12px;
         }
-        /* mở dropdown */
-        
+
         .sidebar-dropdown.active .sidebar-sub {
             display: block;
         }
-        /* Overlay */
-        
+
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(30, 63, 63);
+            background: rgba(30, 63, 63, 0.7);
             opacity: 0;
             pointer-events: none;
             transition: .3s;
             z-index: 90;
         }
-        
+
         .overlay.active {
             opacity: 1;
             pointer-events: auto;
+            display: block;
         }
-        
-        .overlay.active {
-            display: block
-        }
-        
-        .overlay.active {
-            display: block
-        }
-        /* ===== MAIN LAYOUT ===== */
-        
-        .main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 460px 1fr;
-            align-items: center;
-        }
-        
-        .left {
-            padding-top: 40px
-        }
-        
-        .credit {
-            font-size: 12px;
-            opacity: .5;
-            margin-bottom: 32px;
-        }
-        
-        .title {
-            font-size: 88px;
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 32px;
-        }
-        
-        .desc {
-            font-size: 14px;
-            line-height: 1.7;
-            opacity: .7;
-            max-width: 340px;
-            margin-bottom: 36px;
-        }
-        
-        .desc::after {
-            content: "|";
-            margin-left: 2px;
-            animation: blink 1s infinite;
-            opacity: .6;
-        }
-        
-        @keyframes blink {
-            0%, 50% {
-                opacity: 1
-            }
-            50.01%,
-            100% {
-                opacity: 0
-            }
-        }
-        
-        .stats {
-            display: flex;
-            gap: 32px;
-            margin-bottom: 40px;
-        }
-        
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .stat-number {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: .5px;
-        }
-        
-        .stat-label {
-            font-size: 12px;
-            opacity: .6;
-        }
-        
-        .cta {
-            display: inline-block;
-            padding: 14px 28px;
-            background: #1e3f3f;
-            color: #fff;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        
-        .right {
-            position: relative;
-            height: 100%;
-            padding: 60px 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-        
-        .about-box h4 {
-            font-size: 14px;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-        
-        .about-box p {
-            font-size: 13px;
-            line-height: 1.7;
-            opacity: .7;
-            max-width: 320px;
-        }
-        
-        .timeline {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .timeline li {
-            font-size: 13px;
-            opacity: .65;
-            margin-bottom: 10px;
-        }
-        /* ảnh chung */
-        
-        .hero-img {
-            position: absolute;
-            object-fit: contain;
-        }
-        /* từng ảnh tự do hoàn toàn */
-        
-        .car {
-            width: 420px;
-            right: 40px;
-            bottom: 40px;
-        }
-        
-        .box {
-            width: 220px;
-            right: 380px;
-            bottom: 60px;
-            opacity: .85;
-        }
-        /* ===== FOOTER ===== */
-        
-        /* LAYER 1: Nền Footer */
-.sgr-footer {
-    position: relative;
-    background-color: var(--sgr-teal); /* Màu nền dự phòng */
-    
-    /* Chèn ảnh SVG của bạn */
-    background-image: url('./img/bg_ft.svg'); 
-    
-    /* Đảm bảo ảnh nền nằm dưới cùng và dàn ngang hết cỡ */
-    background-repeat: no-repeat;
-    background-position: bottom center;
-    background-size: cover; /* Hoặc 'contain' nếu bạn muốn thấy toàn bộ skyline không bị mất hình */
-    
-    /* Quan trọng: Triệt tiêu khoảng hở để logo chạm đáy */
-    padding: 60px 0 0 0 !important; 
-    overflow: hidden;
-    font-family: 'Space Mono', monospace;
-    color: #fff;
-}
 
-/* LAYER 2: Nội dung & Logo */
-.footer-content {
-    /* Đảm bảo container này bao quát toàn bộ độ rộng bạn muốn logo đạt tới */
-    max-width: 1200px; 
-    margin: 0 auto;
-}
-
-.logo-container {
-    position: relative;
-    width: 100%;
-    line-height: 0; /* Khử khoảng hở dưới chân ảnh */
-    margin-top: 40px;
-}
-
-.main-logo-img {
-    /* Logo sẽ tự giãn bằng chính xác độ rộng của cụm thông tin bên trên */
-    width: 100%; 
-    height: auto;
-    display: block; /* Ép chạm đáy hoàn toàn */
-}
-
-/* Khử màu xanh mặc định của link trình duyệt */
-.nav-link {
-    color: white !important;
-}
-
-/* LAYER 3: Sticker (Dán đè lên logo) */
-.sticker-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 20;
-    pointer-events: none;
-}
-
-.social-icons a{color: #fff;}
-
-.sticker {
-    position: absolute;
-    width: 5%; /* Sticker sẽ co giãn theo kích thước logo */
-    height: auto;
-    filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.4));
-}
-
-/* Tọa độ các điểm xanh lá của bạn (tính theo %) */
-.st-1 { top: 12%; left: 18%; transform: rotate(-10deg); }
-.st-2 { top: 62%; left: 28%; transform: rotate(15deg); }
-.st-3 { top: 52%; left: 52%; transform: rotate(-5deg); }
-.st-4 { top: 58%; left: 77%; transform: rotate(10deg); }
-
-/* Căn trái cho các cột trong footer content */
-.footer-content .row > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* Đây là dòng quan trọng nhất để căn trái */
-    text-align: left;        /* Đảm bảo chữ cũng căn trái */
-}
-
-/* Đảm bảo danh sách nav không có padding mặc định làm lệch lề */
-.sgr-footer .nav {
-    padding-left: 0;
-    margin-left: 0;
-    align-items: flex-start;
-}
-
-.sgr-footer .nav-link {
-    padding-left: 0; /* Xóa khoảng trống thừa bên trái của link */
-}
-        /* ===== RESPONSIVE ===== */
-        
-        @media(min-width:768px) {
-            .menu-toggle {
-                display: none
-            }
-            .sidebar,
-            .overlay {
-                display: none
-            }
-        }
-        
-        @media(max-width:767px) {
-            .menu, .icons {
-                display: none
-            }
-            .menu-toggle {
-                display: block
-            }
-        }
-        
         .nav-search {
             display: flex;
             align-items: center;
         }
-        
+
         .nav-search input {
             border: none;
             border-bottom: 1px solid rgba(0, 0, 0, .25);
@@ -478,195 +202,295 @@
             width: 140px;
             outline: none;
         }
-        
+
         .nav-search input::placeholder {
             color: rgba(0, 0, 0, .4);
         }
-        
+
         .nav-search input:focus {
             border-bottom-color: var(--ink);
         }
-        
+
         .search-icon {
             font-size: 30px;
             opacity: .5;
             margin-right: 6px;
         }
-        /* ===== MOBILE STABILITY FIX ===== */
-        
-        @media (max-width: 768px) {
-            body {
-                overflow-x: hidden;
-            }
-            .hero {
-                padding: 24px 20px;
-            }
-            .main {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            /* khóa size chữ */
-            
-            .title {
-                font-size: 42px;
-                line-height: 1.05;
-            }
-            .desc {
-                max-width: 100%;
-                font-size: 13px;
-            }
-            /* stats không tràn */
-            
-            .stats {
-                flex-wrap: wrap;
-                gap: 20px;
-            }
-            .stat-item {
-                width: 45%;
-            }
-            .stat-number {
-                font-size: 22px;
-            }
-            /* right không phình */
-            
-            .right {
-                padding: 0;
-                gap: 24px;
-            }
-            .about-box p,
-            .timeline li {
-                font-size: 12px;
-            }
-            iframe {
-                max-width: 100%;
-            }
+
+        /* ===== MATCHBOX TOOLBAR & CARDS ===== */
+        .mbx-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #f1f8f7;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 28px;
         }
-        
-        
-   /* Nội dung giới hạn */
-.about-page {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
 
-/* Banner full màn hình */
-.about-banner {
-  grid-column: 2 / 12;
-}
-
-.about-banner img {
-  width: 90%;
-  height: 35vw;      /* cao theo màn hình */
-  max-height: 400px;
-  object-fit: cover;
-}
-/* Câu chuyện */
-.about-story {
-  grid-column: 2 / 12;
-}
-
-/* 3 cột dưới */
-.about-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px; /* giảm từ 30px xuống */
-}
-
-/* Cột giữa & phải xếp dọc */
-.middle-column,
-.right-column {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Bỏ hết padding lớn */
-.process,
-.about-me,
-.contact,
-.fanpage,
-.image-box {
-  padding: 10px 0;
-}
-
-@media (max-width: 768px) {
-  .about-bottom {
-    grid-template-columns: 1fr;
-  }
-}
-.icons {
-  display: flex;
-  align-items: center;
-  gap: 18px;              /* khoảng cách giữa icon */
-  font-size: 18px;
-}
-
-.link-dark1 {
-            color: #1e3f3f;
+        .mbx-filter-group,
+        .mbx-controls-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
         }
-        
-        .neon-hover {
-            font-weight: 600;
-            font-family:'Space Mono'; 
-            color: #1e3f3f;
+
+        .mbx-filter-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border: 1.5px solid var(--ink);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 4px;
             cursor: pointer;
-            transition: color 0.25s ease;
+            transition: all 0.2s ease;
         }
-        /* hover bật neon */
-        
-        .neon-hover:hover {
-            color: #4ccfc1;
-            /* neon teal */
-            
-            text-shadow: 0 0 3px rgba(76, 207, 193, 0.4), 0 0 6px rgba(76, 207, 193, 0.25);
+
+        .mbx-filter-btn:hover {
+            background: rgba(30, 63, 63, 0.08);
+        }
+
+        .mbx-filter-btn.active {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .mbx-sort-select,
+        .mbx-search-input {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            padding: 7px 12px;
+            border: 1.5px solid var(--ink);
+            border-radius: 4px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .mbx-search-input {
+            min-width: 220px;
         }
 
         .card {
             position: relative !important;
             overflow: visible !important;
-            /* QUAN TRỌNG: Cho phép phụ kiện hiển thị ra ngoài rìa card */
+            border: 2px solid var(--ink) !important;
+            border-radius: 6px !important;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        /* Định hình nhãn phụ kiện hình vuông có 3 góc (nhô ra ngoài) */
-        
+
+        .card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 5px 5px 0 var(--ink) !important;
+        }
+
+        .card-img-box {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #f1f8f7;
+            border-bottom: 2px solid var(--ink);
+            border-radius: 4px 4px 0 0;
+            overflow: hidden;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .card:hover .card-img-box img {
+            transform: scale(1.04);
+        }
+
+        .card-code-tag {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            background: rgba(19, 41, 41, 0.85);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 3px;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(30, 63, 63, 0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .card-accessory-tag {
             position: absolute;
-            /* Dùng số âm để đẩy tag nhô lên trên và tràn sang phải */
-            
             top: -12px;
             right: -12px;
             z-index: 99;
-            /* Đảm bảo luôn nằm trên cùng, không bị ảnh che */
-            /* Thiết kế hình vuông đồng bộ với lưới background của bạn */
-            
             width: 36px;
-            /* Kích thước ô vuông cố định */
-            
             height: 36px;
             background-color: #1e3f3f;
-            /* Màu xanh Ink mặc định (hoặc đổi màu tùy ý) */
-            
             color: #fff;
+            border: 2px solid #fff;
             border-radius: 4px;
-            /* Bo góc nhẹ để mềm mại hơn */
-            /* Căn chữ vào chính giữa ô vuông phụ kiện */
-            
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Space Mono', monospace;
             font-size: 10px;
-            /* Chữ nhỏ gọn vừa vặn trong ô vuông */
-            
             font-weight: 700;
             line-height: 1;
             text-transform: uppercase;
-            /* Hiệu ứng đổ bóng nhẹ để tạo cảm giác phụ kiện tách rời, dán đè lên */
-            
             box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-accessory-tag.sold {
+            background-color: #b02a37;
+        }
+
+        .chase-badge {
+            height: 22px;
+            width: auto;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        /* Modal contrast fix */
+        #carInfoModal .modal-content {
+            background-color: #ffffff;
+            color: #1e3f3f;
+            border: 2px solid #1e3f3f;
+        }
+
+        .modal-spec-box {
+            background-color: #f1f8f7;
+            color: #1e3f3f;
+            border: 1px solid rgba(30, 63, 63, 0.22);
+            border-radius: 4px;
+            padding: 8px 10px;
+            height: 100%;
+        }
+
+        /* ===== FOOTER ===== */
+        .sgr-footer {
+            position: relative;
+            background-color: var(--sgr-teal);
+            background-image: url('./img/bg_ft.svg');
+            background-repeat: no-repeat;
+            background-position: bottom center;
+            background-size: cover;
+            padding: 60px 0 0 0 !important;
+            overflow: hidden;
+            font-family: 'Space Mono', monospace;
+            color: #fff;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+            margin-top: 40px;
+        }
+
+        .main-logo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .nav-link {
+            color: white !important;
+        }
+
+        .sticker-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .social-icons a {
+            color: #fff;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 5%;
+            height: auto;
+            filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.4));
+        }
+
+        .st-1 { top: 12%; left: 18%; transform: rotate(-10deg); }
+        .st-2 { top: 62%; left: 28%; transform: rotate(15deg); }
+        .st-3 { top: 52%; left: 52%; transform: rotate(-5deg); }
+        .st-4 { top: 58%; left: 77%; transform: rotate(10deg); }
+
+        .footer-content .row > div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .sgr-footer .nav {
+            padding-left: 0;
+            margin-left: 0;
+            align-items: flex-start;
+        }
+
+        .sgr-footer .nav-link {
+            padding-left: 0;
+        }
+
+        @media(min-width:768px) {
+            .menu-toggle, .sidebar, .overlay {
+                display: none
+            }
+        }
+
+        @media(max-width:767px) {
+            .menu, .icons {
+                display: none
+            }
+            .menu-toggle {
+                display: block
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { overflow-x: hidden; }
+            .hero { padding: 24px 20px; }
+            .mbx-controls-right,
+            .mbx-search-input,
+            .mbx-sort-select { width: 100%; min-width: 0; }
         }
     </style>
 </head>
@@ -681,13 +505,13 @@
                 Bộ sưu tâp <i class="bi bi-caret-down-fill"></i><span>▾</span>
             </button>
             <div class="sidebar-sub">
-            <a href="bst-hw.html">Hotwheels</a>
-                        <a href="bst-m-box.html">Macthbox</a>
-            <a href="bst-tmc.html">Tomica</a>
-            <a href="bst-mjr.html">Majorette</a>
-            <a href="bst-p-race.html">Poprace</a>
-                        <a href="bst-mst.html">Maisto</a>
-            <a href="bst-brg.html">Burago</a>
+                <a href="bst-hw.html">Hotwheels</a>
+                <a href="bst-m-box.html">Macthbox</a>
+                <a href="bst-tmc.html">Tomica</a>
+                <a href="bst-mjr.html">Majorette</a>
+                <a href="bst-p-race.html">Poprace</a>
+                <a href="bst-mst.html">Maisto</a>
+                <a href="bst-brg.html">Burago</a>
             </div>
         </div>
         <div class="sidebar-dropdown">
@@ -697,7 +521,7 @@
             <div class="sidebar-sub">
                 <a href="404-bst.html">Sản phẩm <b style="font-size: small;">[Coming soon...]</b></a>
                 <a href="tl-bst.html">Thanh lý</a>
-                        <a href="sold-bst.html">Sold/ Sold out</a>
+                <a href="sold-bst.html">Sold/ Sold out</a>
                 <a href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
             </div>
         </div>
@@ -705,14 +529,13 @@
         <a href="about-bst.html">About</a>
         <br>
         <form class="nav-search" action="https://www.google.com/search" method="GET" target="_blank">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" name="q" placeholder="Search Google…" required />
-                </form>
+            <span class="search-icon">⌕</span>
+            <input type="text" name="q" placeholder="Search Google…" required />
+        </form>
     </div>
 
-    
-
-        <section class="hero"><!-- NAVBAR -->
+    <section class="hero">
+        <!-- NAVBAR -->
         <div class="nav">
             <div class="logo" style="font-size: larger;">
                 <a href="index.html" style="color: #1e3f3f;text-decoration: none;"><img src="./img/N-sgr.png" alt="logo" width="100" class="me-2"> Collectibles
@@ -731,7 +554,7 @@
                         <a href="bst-mjr.html">Majorette</a>
                         <a href="bst-p-race.html">Poprace</a>
                         <a href="bst-mst.html">Maisto</a>
-            <a href="bst-brg.html">Burago</a>
+                        <a href="bst-brg.html">Burago</a>
                     </div>
                 </div>
 
@@ -739,9 +562,9 @@
                     <a href="#">Shop ▾</a>
                     <div class="dropdown-content">
                         <a href="404-bst.html">Sản phẩm <b style="font-size: small;">[Coming soon...]</b></a>
-                <a href="tl-bst.html">Thanh lý</a>
+                        <a href="tl-bst.html">Thanh lý</a>
                         <a href="sold-bst.html">Sold/ Sold out</a>
-                <a href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
+                        <a href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
                     </div>
                 </div>
                 <a href="contact-bst.html">Contact</a>
@@ -749,365 +572,330 @@
             </div>
 
             <div class="menu">
-
                 <form class="nav-search" action="https://www.google.com/search" method="GET" target="_blank">
                     <span class="search-icon">⌕</span>
                     <input type="text" name="q" placeholder="Search Google…" required />
                 </form>
-
             </div>
 
             <div class="overlay" onclick="toggleMenu()"></div>
-            <div class="menu-toggle " style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
+            <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
-
 
         <div class="py-5">
-            <h1 style="font-family: Space Mono;" title="xuất xứ: Mĩ; Nhà sản xuất: Mattel">Macthbox </h1>
-            <br>
-            <div class="row g-4">
-
-                <!-- === BỘ SƯU TẬP HIỆN TẠI === -->
-                <!-- Card #1 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/por911-m-box.jpg" class="card-img-top" alt="Skyline KPGC110 (KENMERI)">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1988 Porsche 911 Turbo Slant nose</h5>
-                            <p class="card-text text-muted">Matchbox Collectors 10/20</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1988 Porsche 911 Turbo Slant nose', '1:64', '99%', 'Thailand','','','339.000','0','GBJ48')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#001</small>
-                            </div>
-                        </div>
-                    </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                <div>
+                    <h1 style="font-family: Space Mono;" title="xuất xứ: Mĩ; Nhà sản xuất: Mattel">Macthbox</h1>
+                    <small class="text-muted">Đang hiển thị <strong id="mbxCount">6</strong> / <span id="mbxTotal">6</span> mẫu</small>
                 </div>
-                <!-- === /Card #1 === -->
-                <!-- Card #2 -->
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-                        <img src="./img/mz3-m-box.jpg" class="card-img-top" alt="Skyline KPGC110 (KENMERI)">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">2019 Mazda 3</h5>
-                            <p class="card-text text-muted">Basic 1/125</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2019 Mazda 3', '1:64', '99%', 'Thailand','','0','69.000','0','30782')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#002</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="1973 Volkswagen T2b" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">1973 Volkswagen T2b</h5>
-                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('1973 Volkswagen T2b', '1:64', '99%', 'Thailand','','0','69.000','0','JKH37')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#003</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="2021 Ford Bronco" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">2021 Ford Bronco</h5>
-                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2021 Ford Bronco', '1:64', '99%', 'Thailand','Có custom','0','69.000','0','GVX25')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#004</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="2023 Ford Maverick" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">2023 Ford Maverick</h5>
-                            <p class="card-text text-muted">BASIC [SR: MATCHBOX MOVING PARTS]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2023 Ford Maverick', '1:64', '99%', 'Thailand','Có custom','0','69.000','0','JKH37')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#005</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card shadow-sm">
-
-                        <div class="card-accessory-tag">NEW</div>
-
-                        <img src="./img/decal3.png" alt="2024 GMC Sierra 3500 Wrecker" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1">2024 GMC Sierra 3500 Wrecker</h5>
-                            <p class="card-text text-muted">BASIC [SR: 2026 THE MOVIE SERIES 10/12]</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo('2024 GMC Sierra 3500 Wrecker', '1:64', '99%', 'Thailand','','0','69.000','0','JHM00')">
-                                        Xem thêm
-                                    </button>
-                                </div>
-                                <small class="text-body-dark">#003</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Copy card trên, đổi thông tin & src cho các xe khác -->
-                <!-- Khi bạn gửi đủ 20 card cũ, mình sẽ xuất toàn bộ khối hoàn chỉnh -->
-
             </div>
+
+            <div class="mbx-toolbar">
+                <div class="mbx-filter-group" id="mbxFilterGroup"></div>
+                <div class="mbx-controls-right">
+                    <select class="mbx-sort-select" id="mbxSortSelect" aria-label="Sắp xếp xe">
+                        <option value="az" selected>Tên: A → Z (STT 1–6)</option>
+                        <option value="za">Tên: Z → A (STT 1–6)</option>
+                        <option value="num">Mã gốc: #001 → #006</option>
+                    </select>
+                    <input type="text" class="mbx-search-input" id="mbxSearchInput" placeholder="Tìm tên xe, series, mã..." />
+                </div>
+            </div>
+
+            <div class="row g-4" id="mbxCardsRow"></div>
         </div>
-        </section>
-            <button id="btnScrollTop" 
-        style="position: fixed; bottom: 40px; right: 40px; 
-               z-index: 1000; opacity: 0; pointer-events: none; 
-               transition: opacity 0.3s ease; 
+    </section>
+
+    <button id="btnScrollTop" style="position: fixed; bottom: 40px; right: 40px;
+               z-index: 1000; opacity: 0; pointer-events: none;
+               transition: opacity 0.3s ease;
                border: none; background: none; padding: 0;">
+        <img src="./img/up_kb.png" alt="Scroll to top" width="50">
+    </button>
 
-    <img src="./img/up_kb.png" alt="Scroll to top" width="50">
-</button>
+    <script>
+        /* ===== SCROLL TOP ===== */
+        const btnScrollTop = document.getElementById('btnScrollTop');
 
-            <script>
-                /* ===== SCROLL TOP ===== */
-                const btnScrollTop = document.getElementById('btnScrollTop');
+        function adjustButtonPosition() {
+            btnScrollTop.style.bottom = window.innerWidth <= 768 ? '80px' : '40px';
+        }
 
-                function adjustButtonPosition() {
-                    if (window.innerWidth <= 768) {
-                        btnScrollTop.style.bottom = '80px';
-                    } else {
-                        btnScrollTop.style.bottom = '40px';
-                    }
-                }
+        window.addEventListener('resize', adjustButtonPosition);
+        adjustButtonPosition();
 
-                window.addEventListener('resize', adjustButtonPosition);
-                adjustButtonPosition();
+        window.addEventListener('scroll', () => {
+            const visible = window.scrollY > 300;
+            btnScrollTop.style.opacity = visible ? '1' : '0';
+            btnScrollTop.style.pointerEvents = visible ? 'auto' : 'none';
+        });
 
-                window.addEventListener('scroll', () => {
-                    if (window.scrollY > 300) {
-                        btnScrollTop.style.opacity = '1';
-                        btnScrollTop.style.pointerEvents = 'auto';
-                    } else {
-                        btnScrollTop.style.opacity = '0';
-                        btnScrollTop.style.pointerEvents = 'none';
-                    }
+        btnScrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ===== SIDEBAR TOGGLE ===== */
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.overlay');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        function toggleSidebarDropdown(btn) {
+            const dropdown = btn.closest('.sidebar-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        /* ===== MATCHBOX FILTERS (BASIC != MOVING PARTS; CHASE ~ TH/STH) ===== */
+        const MBX_FILTERS = [
+            { key: 'all', label: 'Tất cả' },
+            { key: 'basic', label: 'Basic' },
+            { key: 'moving', label: 'Moving Parts' },
+            { key: 'collectors', label: 'Collectors' },
+            { key: 'chase', label: 'CHASE / SUPER CHASE' },
+            { key: 'tag', label: 'NEW / SOLD' }
+        ];
+
+        /* ===== MATCHBOX DATA (GIỮ NGUYÊN DỮ LIỆU GỐC) ===== */
+        // [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag]
+        // badge có thể để "" | "CHASE" | "SUPER CHASE" (tương tự TH / STH ở Hot Wheels)
+        const mbxData = [
+            ["#001", "1988 Porsche 911 Turbo Slant nose", "MATCHBOX COLLECTORS 10/20", "./img/por911-m-box.jpg", "1:64", "99%", "Thailand", "", "339.000", "0", "GBJ48", "", ""],
+            ["#002", "2019 Mazda 3", "BASIC [SR: 01/125]", "./img/mz3-m-box.jpg", "1:64", "99%", "Thailand", "0", "69.000", "0", "30782", "", ""],
+            ["#003", "1973 Volkswagen T2b", "BASIC [SR: 2026 THE MOVIE SERIES 10/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JKH37", "", "NEW"],
+            ["#004", "2021 Ford Bronco", "BASIC [SR: 102/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "GVX25", "", "NEW"],
+            ["#005", "2023 Ford Maverick", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
+            ["#006", "2024 GMC Sierra 3500 Wrecker", "BASIC [SR: 68/125]", "./img/decal3.png", "1:64", "99%", "Thailand", "0", "69.000", "0", "JHM00", "", "NEW"],
+            ["#007", "1993 SUBARU Legacy RS", "MATCHBOX MOVING PARTS", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JHV33/FWD28", "", ""],
+            ["#008", "1986 Ford F150", "BASIC [SR: 2026 THE MOVIE SERIES 09/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH37", "", "NEW"],
+            ["#009", "Chevy Stock Car", "BASIC [SR: 2026 THE MOVIE SERIES 06/12]", "./img/decal3.png", "1:64", "99%", "Thailand", "Có custom", "69.000", "0", "JKH33", "", "NEW"],
+        ];
+
+        const mbxCardsRow = document.getElementById('mbxCardsRow');
+        const mbxCountEl = document.getElementById('mbxCount');
+        const mbxTotalEl = document.getElementById('mbxTotal');
+        const mbxFilterGroup = document.getElementById('mbxFilterGroup');
+        const mbxSortSelect = document.getElementById('mbxSortSelect');
+        const mbxSearchInput = document.getElementById('mbxSearchInput');
+        let mbxCurrentFilter = 'all';
+
+        mbxTotalEl.textContent = mbxData.length;
+
+        mbxFilterGroup.innerHTML = MBX_FILTERS.map((f, i) =>
+            `<button type="button" class="mbx-filter-btn ${i === 0 ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
+        ).join('');
+
+        function normalizeNameForSort(name) {
+            return name
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/^['"“‘`]+/, '')
+                .trim();
+        }
+
+        function mbxMatchFilter(car, filter) {
+            const sr = String(car[2] || '').toUpperCase();
+            const badge = String(car[11] || '').toUpperCase();
+            const tag = String(car[12] || '').trim();
+
+            if (filter === 'all') return true;
+            if (filter === 'moving') return sr.includes('MOVING PARTS');
+            if (filter === 'basic') return sr.includes('BASIC') && !sr.includes('MOVING PARTS');
+            if (filter === 'collectors') return sr.includes('COLLECTORS');
+            if (filter === 'chase') return badge === 'CHASE' || badge === 'SUPER CHASE' || sr.includes('SUPER CHASE');
+            if (filter === 'tag') return Boolean(tag);
+            return true;
+        }
+
+        function openMbxModal(car, displayNo) {
+            const [origId, name, series, img, scale, cond, origin, note, origPrice, salePrice, code, badge, tag] = car;
+            const noteDisplay = note && note !== '0' ? note : '—';
+            const content = document.getElementById('carModalContent');
+
+            content.innerHTML = `
+                <img src="${img}" alt="${name}" class="img-fluid rounded border mb-3 w-100" style="max-height:250px;object-fit:cover;border-color:#1e3f3f!important;" onerror="this.src='./img/decal3.png'">
+                <h5 class="fw-bold mb-1" style="color:#1e3f3f;">${name} ${badge ? `<span class="badge bg-warning text-dark">${badge}</span>` : ''} ${tag ? `<span class="badge bg-dark">${tag}</span>` : ''}</h5>
+                <p class="small mb-3" style="opacity:.8;">STT: ${displayNo} (Mã gốc: ${origId}) • ${series}</p>
+                <div class="row g-2 small">
+                    <div class="col-6"><div class="modal-spec-box"><b>Tỉ lệ:</b> ${scale || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Mã:</b> ${code || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Nơi SX:</b> ${origin || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Tình trạng:</b> ${cond || '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Giá gốc:</b> ${origPrice && origPrice !== '0' ? origPrice + 'đ' : '—'}</div></div>
+                    <div class="col-6"><div class="modal-spec-box"><b>Giá bán:</b> ${salePrice && salePrice !== '0' ? salePrice + 'đ' : '—'}</div></div>
+                </div>
+                <div class="mt-3 small modal-spec-box"><b>Ghi chú:</b> ${noteDisplay}</div>
+            `;
+            const modalEl = document.getElementById('carInfoModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function renderMbxCards() {
+            const kw = mbxSearchInput.value.trim().toLowerCase();
+            const sortMode = mbxSortSelect.value;
+
+            const filtered = mbxData
+                .map((car, rawIdx) => ({ car, rawIdx }))
+                .filter(({ car }) => {
+                    const okFilter = mbxMatchFilter(car, mbxCurrentFilter);
+                    const okKw = !kw ||
+                        car[0].toLowerCase().includes(kw) ||
+                        car[1].toLowerCase().includes(kw) ||
+                        car[2].toLowerCase().includes(kw) ||
+                        car[10].toLowerCase().includes(kw) ||
+                        car[11].toLowerCase().includes(kw);
+                    return okFilter && okKw;
+                })
+                .sort((a, b) => {
+                    if (sortMode === 'num') return a.car[0].localeCompare(b.car[0]) || (a.rawIdx - b.rawIdx);
+                    const cmp = normalizeNameForSort(a.car[1]).localeCompare(normalizeNameForSort(b.car[1]), 'vi');
+                    return sortMode === 'za' ? -cmp : cmp;
                 });
 
-                btnScrollTop.addEventListener('click', () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
+            mbxCountEl.textContent = filtered.length;
+
+            if (!filtered.length) {
+                mbxCardsRow.innerHTML = `<div class="col-12"><div class="alert alert-light border text-center">Không tìm thấy mẫu xe khớp bộ lọc.</div></div>`;
+                return;
+            }
+
+            mbxCardsRow.innerHTML = filtered.map(({ car, rawIdx }, idx) => {
+                const [origId, name, series, img, , , , , , , code, badge, tag] = car;
+                const displayNo = `#${String(idx + 1).padStart(3, '0')}`;
+                const tagClass = tag === 'SOLD' ? 'sold' : '';
+                const tagHtml = tag ? `<div class="card-accessory-tag ${tagClass}">${tag}</div>` : '';
+                const badgeImgName = badge === 'SUPER CHASE' ? 'SUPER_CHASE' : 'CHASE';
+                const badgeHtml = badge
+                    ? `<img src="./img/${badgeImgName}.png" alt="${badge}" title="${badge}" class="chase-badge" onerror="this.outerHTML=' <span class=\\'badge bg-warning text-dark\\'>${badge}</span>'">`
+                    : '';
+
+                return `
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card shadow-sm">
+                            ${tagHtml}
+                            <div class="card-img-box">
+                                <img src="${img}" alt="${name}" loading="lazy" onerror="this.src='./img/decal3.png'">
+                                <span class="card-code-tag">${code}</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title mb-1">${name}${badgeHtml}</h5>
+                                <p class="card-text text-muted small">${series}</p>
+                                <div class="card-footer-row">
+                                    <button type="button" class="btn btn-sm btn-outline-dark" data-idx="${rawIdx}" data-display="${displayNo}">Xem thêm</button>
+                                    <small class="text-body-dark fw-bold" title="Mã gốc ${origId}">${displayNo}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            mbxCardsRow.querySelectorAll('button[data-idx]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const entry = mbxData[Number(btn.dataset.idx)];
+                    if (entry) openMbxModal(entry, btn.dataset.display);
                 });
+            });
+        }
 
+        mbxFilterGroup.addEventListener('click', e => {
+            const btn = e.target.closest('.mbx-filter-btn');
+            if (!btn) return;
+            mbxFilterGroup.querySelectorAll('.mbx-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            mbxCurrentFilter = btn.dataset.filter;
+            renderMbxCards();
+        });
 
-                /* ===== SIDEBAR TOGGLE ===== */
-                const sidebar = document.getElementById('sidebar');
+        mbxSortSelect.addEventListener('change', renderMbxCards);
+        mbxSearchInput.addEventListener('input', renderMbxCards);
+        renderMbxCards();
+    </script>
 
-                function toggleMenu() {
-                    sidebar.classList.toggle('active');
-                }
-
-
-                /* ===== SIDEBAR DROPDOWN ===== */
-                function toggleSidebarDropdown(btn) {
-                    const dropdown = btn.closest('.sidebar-dropdown');
-                    dropdown.classList.toggle('active');
-                }
-            </script>
-
-
-            <br>
-            <!-- FOOTER -->
-            <footer class="sgr-footer">
-    <div class="container footer-content">
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <p class="mb-1 text-pixel">1:64 Die-cast Collection</p>
-                <p class="small text-pixel">bộ sưu tập xe mô hình 1:64</p>
-                <p class="mb-1 fw-bold">SINCE 2024 by SGR Collectibles™</p>
+    <!-- FOOTER (GIỮ NGUYÊN BẢN GỐC) -->
+    <footer class="sgr-footer">
+        <div class="container footer-content">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <p class="mb-1 text-pixel">1:64 Die-cast Collection</p>
+                    <p class="small text-pixel">bộ sưu tập xe mô hình 1:64</p>
+                    <p class="mb-1 fw-bold">SINCE 2024 by SGR Collectibles™</p>
                     <p class="mb-1 fw-bold">Make by <img src="./img/lg editon 3.png" alt="logo" width="100"></p>
+                    <img src="./img/warning.svg" alt="logo" width="300">
+                </div>
 
-                    <img src="./img/warning.svg" alt="logo" width="300" >
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <ul class="nav flex-column align-items-start p-0">
-                    <li class="nav-item"><a href="index.html" class="nav-link ps-0">Trang chủ</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a></li>
-                            <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a></li>
-                            <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a></li>
-                            <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a></li>
-                            <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a></li>
-                            <li><a class="dropdown-item" href="bst-brg.html">Burago</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a></li>
+                <div class="col-md-4 mb-4">
+                    <ul class="nav flex-column align-items-start p-0">
+                        <li class="nav-item"><a href="index.html" class="nav-link ps-0">Trang chủ</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a></li>
+                                <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a></li>
+                                <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a></li>
+                                <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a></li>
+                                <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a></li>
+                                <li><a class="dropdown-item" href="bst-brg.html">Burago</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a></li>
                                 <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a></li>
                                 <li><a class="dropdown-item" href="sold-bst.html">Sold/ Sold out</a></li>
                                 <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></li>
-                        </ul>
-                    </li>
-                    <a href="contact.bst.html" class="nav-link ps-0">Contact</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="contact.bst.html" class="nav-link ps-0">Contact</a></li>
                         <li class="nav-item"><a href="about-bst.html" class="nav-link ps-0">About</a></li>
-                </ul>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <p class="mb-1 text-pixel">liên hệ qua mail:</p>
-                <p class="fw-bold">sgrcollectibles04@gmail.com</p>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/saigonrace" class="me-2"><i class="bi bi-facebook" title="Facebook"></i></a>
-                    <a href="https://www.instagram.com/vinh_an_huynh_pham/" class="me-2"><i class="bi bi-instagram" title="Instagram"></i></a>
-                    <a href="https://zalo.me/0944835045"><i class="bi bi-telephone-fill" title="Zalo"></i></a>
+                    </ul>
                 </div>
-            </div>
-        </div>
 
-        <div class="logo-container">
-            <img src="./img/SGR GFT.png" alt="SGR Logo" class="main-logo-img">
-            <div class="sticker-layer">
-                <img src="./img/csgt.svg" alt="deco" class="sticker st-1">
-                <img src="./img/CTCX_SG.svg" alt="deco" class="sticker st-2">
-                <img src="./img/vf3.svg" alt="deco" class="sticker st-3">
-                <img src="./img/icon4.svg" alt="deco" class="sticker st-4">
-            </div>
-        </div>
-    </div>
-    <!-- Modal hiển thị thông tin -->
-                <div class="modal fade" id="carInfoModal" tabindex="-1" aria-labelledby="carInfoModalLabel" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;"><img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> Thông tin xe</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-                            </div>
-                            <div class="modal-body" id="carModalContent">
-                                <!-- Nội dung sẽ được thêm bằng JS -->
-                            </div>
-                        </div>
+                <div class="col-md-4 mb-4">
+                    <p class="mb-1 text-pixel">liên hệ qua mail:</p>
+                    <p class="fw-bold">sgrcollectibles04@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/saigonrace" class="me-2"><i class="bi bi-facebook" title="Facebook"></i></a>
+                        <a href="https://www.instagram.com/vinh_an_huynh_pham/" class="me-2"><i class="bi bi-instagram" title="Instagram"></i></a>
+                        <a href="https://zalo.me/0944835045"><i class="bi bi-telephone-fill" title="Zalo"></i></a>
                     </div>
                 </div>
-</footer>
+            </div>
 
-            <script>
-                function toggleMenu() {
-                    sidebar.classList.toggle('active');
-                    overlay.classList.toggle('active');
-                }
+            <div class="logo-container">
+                <img src="./img/SGR GFT.png" alt="SGR Logo" class="main-logo-img">
+                <div class="sticker-layer">
+                    <img src="./img/csgt.svg" alt="deco" class="sticker st-1">
+                    <img src="./img/CTCX_SG.svg" alt="deco" class="sticker st-2">
+                    <img src="./img/vf3.svg" alt="deco" class="sticker st-3">
+                    <img src="./img/icon4.svg" alt="deco" class="sticker st-4">
+                </div>
+            </div>
+        </div>
 
-                function toggleDropdown(e) {
-                    e.preventDefault();
-                    e.currentTarget.nextElementSibling.classList.toggle('show');
-                }
+        <!-- Modal hiển thị thông tin -->
+        <div class="modal fade" id="carInfoModal" tabindex="-1" aria-labelledby="carInfoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="carInfoModalLabel" style="color: #1e3f3f;">
+                            <img src="./img/SGRsign.svg" alt="text" width="77" class="navbar-brand text-warning"> Thông tin xe
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body" id="carModalContent"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-                overlay.onclick = toggleMenu;
-            </script>
-            <script>
-                const el = document.getElementById('typewriter');
-                const text = el.dataset.text;
-                let index = 0;
-
-                function type() {
-                    if (index < text.length) {
-                        el.textContent += text.charAt(index);
-                        index++;
-                        setTimeout(type, 28); // tốc độ gõ
-                    }
-                }
-
-                type();
-            </script>
-            <script>
-                function toggleMenu() {
-                    sidebar.classList.toggle('active');
-                    overlay.classList.toggle('active');
-                }
-
-                function toggleSidebarDropdown(btn) {
-                    btn.parentElement.classList.toggle('active');
-                }
-
-                overlay.onclick = toggleMenu;
-            </script>
-            <script>
-                const counters = document.querySelectorAll('.stat-number');
-
-                counters.forEach(counter => {
-                    const target = +counter.dataset.target;
-                    let current = 0;
-                    const step = Math.ceil(target / 60);
-
-                    const update = () => {
-                        current += step;
-                        if (current < target) {
-                            counter.textContent = current;
-                            requestAnimationFrame(update);
-                        } else {
-                            counter.textContent = target;
-                        }
-                    };
-
-                    update();
-                });
-            </script>
-
-            <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
-            <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
-            <script src="info hw.js"></script>
-            <script>
-                function toggleSidebarDropdown(btn) {
-                    const dropdown = btn.closest('.sidebar-dropdown');
-                    dropdown.classList.toggle('active');
-                }
-            </script>
-
+    <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
+    <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
+    <script src="info hw.js"></script>
 </body>
 
-
 </html>
-
-
-
