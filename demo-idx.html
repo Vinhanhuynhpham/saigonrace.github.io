@@ -10,10 +10,10 @@
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
@@ -25,7 +25,6 @@
         :root {
             --ink: #1e3f3f;
             --sgr-teal: #1e3f3f;
-            --signal-ink: #0e1621;
         }
 
         *, *::before, *::after {
@@ -253,171 +252,6 @@
             opacity: 1;
             pointer-events: auto;
             display: block;
-        }
-
-        /* ===== SGR SIGNAL ICON (SCROLLS WITH HERO LAYER) ===== */
-        .sgr-signal-dock {
-            position: absolute;
-            right: 0;
-            top: 132px;
-            z-index: 120;
-            background: transparent;
-            pointer-events: none;
-        }
-
-        .sgr-signal-icon {
-            --size: 52px;
-            --u: calc(var(--size) / 200);
-            --b: max(1.2px, calc(3.5 * var(--u)));
-
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: flex-end;
-            line-height: 1;
-            user-select: none;
-            cursor: pointer;
-            pointer-events: auto;
-            filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
-        }
-
-        .sgr-signal-icon[data-mount="right-edge"] {
-            flex-direction: row;
-        }
-
-        .sgr-signal-icon[data-mount="right-edge"] .body {
-            flex-direction: row;
-        }
-
-        .sgr-signal-icon[data-mount="right-edge"] .mount-svg {
-            width: calc(116 * var(--u));
-            height: calc(140 * var(--u));
-            margin-left: calc(-2 * var(--u));
-            margin-bottom: calc(54 * var(--u));
-            overflow: visible;
-            flex-shrink: 0;
-        }
-
-        .sgr-signal-icon .body {
-            position: relative;
-            z-index: 2;
-            background: #e9b408;
-            border: var(--b) solid var(--signal-ink);
-            border-radius: calc(16 * var(--u));
-            padding: calc(7 * var(--u));
-            display: flex;
-            gap: calc(6 * var(--u));
-            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
-                        inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
-        }
-
-        .sgr-signal-icon .cell {
-            position: relative;
-            width: calc(var(--size) - 14 * var(--u));
-            aspect-ratio: 1 / 1;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
-            border: var(--b) solid var(--signal-ink);
-            border-radius: calc(12 * var(--u));
-            padding: calc(15 * var(--u));
-        }
-
-        .sgr-signal-icon .bolt {
-            position: absolute;
-            width: calc(9 * var(--u));
-            height: calc(9 * var(--u));
-            border-radius: 50%;
-            background: #e5c158;
-            border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
-            z-index: 2;
-        }
-        .sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
-
-        .sgr-signal-icon .ring {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            padding: calc(7 * var(--u));
-            display: grid;
-            place-items: center;
-            background: linear-gradient(145deg, #ffe24a, #c88e02);
-            border: var(--b) solid var(--signal-ink);
-        }
-
-        .sgr-signal-icon .lens {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: #0d1214;
-            border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
-            overflow: hidden;
-            display: grid;
-            place-items: center;
-        }
-
-        .sgr-signal-icon .lens::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
-            background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
-            pointer-events: none;
-        }
-
-        .sgr-signal-icon .lens > i,
-        .sgr-signal-icon .lens > svg {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: calc(102 * var(--u));
-            width: 1em;
-            height: 1em;
-            opacity: .18;
-            transition: opacity .2s ease, filter .2s ease, color .2s ease;
-        }
-
-        .sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
-        .sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
-
-        .sgr-signal-icon[data-state="red"] .cell.red .lens {
-            background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
-        }
-        .sgr-signal-icon[data-state="red"] .cell.red .lens > i {
-            opacity: 1;
-            color: #ff4738;
-            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
-        }
-
-        /* Chỉ icon mặt đèn đổi giữa màu chính và màu phụ trầm */
-        .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
-            animation: sgrIconDual 0.72s ease-in-out infinite alternate;
-        }
-
-        @keyframes sgrIconDual {
-            0%, 30% {
-                opacity: 1;
-                color: #ff4738;
-                filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
-            }
-            70%, 100% {
-                opacity: 0.72;
-                color: #a8201a;
-                filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(255, 59, 48, .25));
-            }
-        }
-
-        .sgr-signal-icon[data-state="green"] .cell.green .lens {
-            background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
-        }
-        .sgr-signal-icon[data-state="green"] .cell.green .lens > i {
-            opacity: 1;
-            color: #48f59a;
-            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
         }
 
         /* ===== FOOTER ===== */
@@ -672,11 +506,6 @@
             .hero {
                 padding: 24px 20px;
             }
-            .sgr-signal-dock {
-                right: 0;
-                top: 112px;
-                margin: 0;
-            }
             .about-page {
                 padding: 20px 0 36px;
                 gap: 24px;
@@ -710,6 +539,157 @@
         .fanpage,
         .image-box {
             padding: 10px 0;
+        }
+
+        /* ===== TRAFFIC SIGNAL BACK-TO-TOP DEMO ===== */
+        .sgr-signal-dock {
+            position: fixed;
+            right: 0;
+            top: 132px;
+            z-index: 120;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .sgr-signal-icon {
+            --signal-ink: #0e1621;
+            --size: 52px;
+            --u: calc(var(--size) / 200);
+            --b: max(1.2px, calc(3.5 * var(--u)));
+
+            position: relative;
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+            line-height: 1;
+            user-select: none;
+            cursor: not-allowed;
+            pointer-events: auto;
+            filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
+        }
+
+        .sgr-signal-icon[data-state="green"] {
+            cursor: pointer;
+        }
+
+        .sgr-signal-icon .mount-svg {
+            width: calc(116 * var(--u));
+            height: calc(140 * var(--u));
+            margin-left: calc(-2 * var(--u));
+            margin-bottom: calc(54 * var(--u));
+            overflow: visible;
+            flex-shrink: 0;
+        }
+
+        .sgr-signal-icon .body {
+            position: relative;
+            z-index: 2;
+            background: #e9b408;
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(16 * var(--u));
+            padding: calc(7 * var(--u));
+            display: flex;
+            flex-direction: row;
+            gap: calc(6 * var(--u));
+            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
+                        inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
+        }
+
+        .sgr-signal-icon .cell {
+            position: relative;
+            width: calc(var(--size) - 14 * var(--u));
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(12 * var(--u));
+            padding: calc(15 * var(--u));
+        }
+
+        .sgr-signal-icon .bolt {
+            position: absolute;
+            width: calc(9 * var(--u));
+            height: calc(9 * var(--u));
+            border-radius: 50%;
+            background: #e5c158;
+            border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
+            z-index: 2;
+        }
+        .sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+
+        .sgr-signal-icon .ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: calc(7 * var(--u));
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #ffe24a, #c88e02);
+            border: var(--b) solid var(--signal-ink);
+        }
+
+        .sgr-signal-icon .lens {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0d1214;
+            border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        .sgr-signal-icon .lens::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
+            background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
+            pointer-events: none;
+        }
+
+        .sgr-signal-icon .lens > i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(102 * var(--u));
+            width: 1em;
+            height: 1em;
+            opacity: .18;
+            transition: opacity .2s ease, filter .2s ease, color .2s ease;
+        }
+
+        .sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
+        .sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
+
+        .sgr-signal-icon[data-state="red"] .cell.red .lens {
+            background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
+        }
+        .sgr-signal-icon[data-state="red"] .cell.red .lens > i {
+            opacity: 1;
+            color: #ff4738;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+        }
+
+        .sgr-signal-icon[data-state="green"] .cell.green .lens {
+            background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
+        }
+        .sgr-signal-icon[data-state="green"] .cell.green .lens > i {
+            opacity: 1;
+            color: #48f59a;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
+        }
+
+        @media (max-width: 768px) {
+            .sgr-signal-dock {
+                top: 112px;
+            }
         }
     </style>
 </head>
@@ -797,9 +777,9 @@
             <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
 
-        <!-- SIGNAL DOCK (TRANSPARENT, WALL-MOUNTED RIGHT EDGE, SCROLLS WITH HERO) -->
+        <!-- SIGNAL DOCK (BACK-TO-TOP SCROLL DEMO) -->
         <div class="sgr-signal-dock">
-            <div class="sgr-signal-icon" id="sgrAboutSignal" data-mount="right-edge" data-state="red" style="--size: 52px;" aria-label="Đèn báo trạng thái nhạc">
+            <div class="sgr-signal-icon" id="sgrAboutSignal" data-state="red" style="--size: 52px;" role="button" tabindex="0" aria-label="Đèn báo cuộn lên đầu trang" title="Chạm đáy trang sẽ bật đèn xanh để cuộn lên đầu">
                 <div class="body">
                     <div class="cell green" data-slot="green">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
@@ -920,93 +900,126 @@
     </audio>
 
     <script>
+        let isPlaying = false;
         const originalTitle = document.title;
-        const PAUSE_BLINK_MS = 3000;     // Nhấp nháy đèn đỏ ~3s khi dừng nhạc -> chuyển xanh chờ
-        const STARTUP_BLINK_MS = 1600;   // Đề-ba nháy nhẹ lúc bật nhạc
-        const STARTUP_GREEN_MS = 2200;   // Chuyển xanh chờ khi nhạc đang chạy
-
-        // 0: đỏ (không nhạc) | 1: đang chạy nhạc (xanh chờ) | 2: đã dừng nhạc (chờ nhấn lần 3 về đỏ)
-        let audioCycleStep = 0;
-        let signalTimer = null;
-        let greenTimer = null;
-
-        function setAboutSignalState(state, blinking = false) {
-            const sig = document.getElementById("sgrAboutSignal");
-            if (!sig) return;
-            sig.dataset.state = state;
-            sig.classList.toggle("blinking", Boolean(blinking));
-        }
-
-        function clearSignalTimers() {
-            clearTimeout(signalTimer);
-            clearTimeout(greenTimer);
-            signalTimer = null;
-            greenTimer = null;
-        }
-
-        function setPlayLabel(text) {
-            const label = document.getElementById("audioPlayLabel");
-            if (label) label.textContent = text;
-        }
 
         function toggleAudio() {
             const audio = document.getElementById("warningSound");
-            clearSignalTimers();
 
-            if (audioCycleStep === 0) {
-                // Nhấn lần 1: bật nhạc + đề-ba đèn kích hoạt vào trạng thái xanh chờ
+            if (isPlaying) {
+                audio.pause();
+                document.title = originalTitle;
+            } else {
                 audio.play().catch(err => {
                     console.log("Audio play bị chặn:", err);
                 });
                 document.title = "SGR Collectibles_About: 🎵 Đang phát_SECRET - TINH HÀ 'SAY HI' ";
-                setPlayLabel("❚❚ PAUSE");
-                setAboutSignalState("red", true);
-
-                greenTimer = setTimeout(() => {
-                    if (audioCycleStep === 1) {
-                        setAboutSignalState("green", false);
-                    }
-                }, STARTUP_GREEN_MS);
-
-                signalTimer = setTimeout(() => {
-                    if (audioCycleStep === 1) {
-                        setAboutSignalState("green", false);
-                    }
-                }, STARTUP_BLINK_MS);
-
-                audioCycleStep = 1;
-            } else if (audioCycleStep === 1) {
-                // Nhấn lần 2: dừng nhạc, đèn đỏ nháy ~3s rồi chuyển xanh chờ lần nhấn tiếp
-                audio.pause();
-                document.title = originalTitle;
-                setPlayLabel("▶ PLAY (CHỜ)");
-                setAboutSignalState("red", true);
-
-                signalTimer = setTimeout(() => {
-                    if (audioCycleStep === 2) {
-                        setAboutSignalState("green", false);
-                    }
-                }, PAUSE_BLINK_MS);
-
-                audioCycleStep = 2;
-            } else {
-                // Nhấn lần 3: chuyển thẳng về đèn đỏ (không nhạc)
-                audio.pause();
-                audio.currentTime = 0;
-                document.title = originalTitle;
-                setPlayLabel("▶ PLAY");
-                setAboutSignalState("red", false);
-                audioCycleStep = 0;
             }
+
+            isPlaying = !isPlaying;
         }
 
-        document.getElementById("warningSound").addEventListener("ended", () => {
-            clearSignalTimers();
-            document.title = originalTitle;
-            setPlayLabel("▶ PLAY");
-            setAboutSignalState("red", false);
-            audioCycleStep = 0;
-        });
+        // Demo đèn giao thông làm nút Back-to-Top
+        (function initScrollSignalDemo() {
+            const signalEl = document.getElementById("sgrAboutSignal");
+            if (!signalEl) return;
+
+            const BOTTOM_THRESHOLD_PX = 24;
+            const TOP_THRESHOLD_PX = 12;
+            const RESET_TO_RED_MS = 2000;
+
+            let isScrollingToTop = false;
+            let resetTimer = null;
+
+            function setSignal(state) {
+                signalEl.dataset.state = state;
+                signalEl.setAttribute(
+                    "aria-label",
+                    state === "green"
+                        ? "Đèn xanh: nhấp để cuộn lên đầu trang"
+                        : "Đèn đỏ: chưa chạm đáy trang"
+                );
+            }
+
+            function isAtBottom() {
+                const scrollTop = window.scrollY || window.pageYOffset || 0;
+                const docHeight = Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body.scrollHeight
+                );
+                return scrollTop + window.innerHeight >= docHeight - BOTTOM_THRESHOLD_PX;
+            }
+
+            function scheduleRedAfterTop() {
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    if ((window.scrollY || window.pageYOffset || 0) <= TOP_THRESHOLD_PX) {
+                        setSignal("red");
+                    }
+                    isScrollingToTop = false;
+                }, RESET_TO_RED_MS);
+            }
+
+            function handleScroll() {
+                const scrollTop = window.scrollY || window.pageYOffset || 0;
+
+                if (isScrollingToTop) {
+                    if (scrollTop <= TOP_THRESHOLD_PX) {
+                        scheduleRedAfterTop();
+                    }
+                    return;
+                }
+
+                if (isAtBottom()) {
+                    clearTimeout(resetTimer);
+                    setSignal("green");
+                } else if (signalEl.dataset.state !== "red") {
+                    setSignal("red");
+                }
+            }
+
+            function triggerBackToTop() {
+                if (signalEl.dataset.state !== "green" || isScrollingToTop) return;
+                isScrollingToTop = true;
+                clearTimeout(resetTimer);
+
+                const scrollTop = window.scrollY || window.pageYOffset || 0;
+                if (scrollTop <= TOP_THRESHOLD_PX) {
+                    scheduleRedAfterTop();
+                    return;
+                }
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+
+                // Dự phòng nếu trình duyệt/OS không bắn đủ scroll event cuối cùng
+                const fallbackCheck = setInterval(() => {
+                    const currentY = window.scrollY || window.pageYOffset || 0;
+                    if (currentY <= TOP_THRESHOLD_PX) {
+                        clearInterval(fallbackCheck);
+                        scheduleRedAfterTop();
+                    }
+                }, 120);
+
+                setTimeout(() => {
+                    clearInterval(fallbackCheck);
+                    if (isScrollingToTop) {
+                        scheduleRedAfterTop();
+                    }
+                }, 2500);
+            }
+
+            signalEl.addEventListener("click", triggerBackToTop);
+            signalEl.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    triggerBackToTop();
+                }
+            });
+
+            window.addEventListener("scroll", handleScroll, { passive: true });
+            window.addEventListener("resize", handleScroll, { passive: true });
+            handleScroll();
+        })();
     </script>
 
     <!-- FOOTER -->

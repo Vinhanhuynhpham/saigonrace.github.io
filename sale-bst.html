@@ -702,7 +702,167 @@ body {
                 });
 
 
-                /* ===== SIDEBAR TOGGLE ===== */
+               /* ===== SGR SIGNAL BACK-TO-TOP JS ===== */
+        (() => {
+            const BOTTOM_THRESHOLD_PX = 24;
+            const TOP_THRESHOLD_PX = 12;
+            const BOTTOM_BLINK_MS = 2000;
+            const RESET_TO_RED_MS = 2000;
+
+            function bindSignal(signalEl) {
+                if (!signalEl || signalEl.dataset.sgrBound === "1") return;
+                signalEl.dataset.sgrBound = "1";
+
+                let isScrollingToTop = false;
+                let isBlinkingToGreen = false;
+                let bottomBlinkTimer = null;
+                let resetTimer = null;
+                let fallbackInterval = null;
+                let fallbackTimeout = null;
+
+                function setSignal(state, blinking = false) {
+                    signalEl.dataset.state = state;
+                    signalEl.classList.toggle("blinking", Boolean(blinking));
+
+                    if (state === "green") {
+                        signalEl.setAttribute("aria-label", "Đèn xanh: nhấp để cuộn lên đầu trang");
+                        signalEl.setAttribute("aria-disabled", "false");
+                    } else if (blinking) {
+                        signalEl.setAttribute("aria-label", "Đèn đỏ đang nhấp nháy: chờ 2 giây để bật đèn xanh");
+                        signalEl.setAttribute("aria-disabled", "true");
+                    } else {
+                        signalEl.setAttribute("aria-label", "Đèn đỏ: chưa chạm đáy trang");
+                        signalEl.setAttribute("aria-disabled", "true");
+                    }
+                }
+
+                function getScrollTop() {
+                    return window.scrollY || window.pageYOffset || 0;
+                }
+
+                function isAtBottom() {
+                    const docHeight = Math.max(
+                        document.documentElement.scrollHeight,
+                        document.body ? document.body.scrollHeight : 0
+                    );
+                    return getScrollTop() + window.innerHeight >= docHeight - BOTTOM_THRESHOLD_PX;
+                }
+
+                function clearScrollWatchers() {
+                    clearInterval(fallbackInterval);
+                    clearTimeout(fallbackTimeout);
+                    fallbackInterval = null;
+                    fallbackTimeout = null;
+                }
+
+                function clearBottomBlink() {
+                    clearTimeout(bottomBlinkTimer);
+                    bottomBlinkTimer = null;
+                    isBlinkingToGreen = false;
+                }
+
+                function startBottomBlinkSequence() {
+                    if (signalEl.dataset.state === "green" || isBlinkingToGreen) return;
+                    clearTimeout(resetTimer);
+                    isBlinkingToGreen = true;
+                    setSignal("red", true);
+
+                    bottomBlinkTimer = setTimeout(() => {
+                        bottomBlinkTimer = null;
+                        isBlinkingToGreen = false;
+                        if (!isScrollingToTop && isAtBottom()) {
+                            setSignal("green", false);
+                        } else {
+                            setSignal("red", false);
+                        }
+                    }, BOTTOM_BLINK_MS);
+                }
+
+                function scheduleRedAfterTop() {
+                    clearTimeout(resetTimer);
+                    clearBottomBlink();
+                    clearScrollWatchers();
+                    resetTimer = setTimeout(() => {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            setSignal("red", false);
+                        }
+                        isScrollingToTop = false;
+                    }, RESET_TO_RED_MS);
+                }
+
+                function handleScroll() {
+                    if (isScrollingToTop) {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            scheduleRedAfterTop();
+                        }
+                        return;
+                    }
+
+                    if (isAtBottom()) {
+                        clearTimeout(resetTimer);
+                        if (signalEl.dataset.state !== "green" && !isBlinkingToGreen) {
+                            startBottomBlinkSequence();
+                        }
+                    } else {
+                        clearBottomBlink();
+                        if (signalEl.dataset.state !== "red" || signalEl.classList.contains("blinking")) {
+                            setSignal("red", false);
+                        }
+                    }
+                }
+
+                function triggerBackToTop() {
+                    if (signalEl.dataset.state !== "green" || isBlinkingToGreen || isScrollingToTop) return;
+                    isScrollingToTop = true;
+                    clearTimeout(resetTimer);
+                    clearBottomBlink();
+                    clearScrollWatchers();
+
+                    if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                        scheduleRedAfterTop();
+                        return;
+                    }
+
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+
+                    fallbackInterval = setInterval(() => {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            scheduleRedAfterTop();
+                        }
+                    }, 120);
+
+                    fallbackTimeout = setTimeout(() => {
+                        if (isScrollingToTop) {
+                            scheduleRedAfterTop();
+                        }
+                    }, 2500);
+                }
+
+                signalEl.addEventListener("click", triggerBackToTop);
+                signalEl.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        triggerBackToTop();
+                    }
+                });
+
+                window.addEventListener("scroll", handleScroll, { passive: true });
+                window.addEventListener("resize", handleScroll, { passive: true });
+                handleScroll();
+            }
+
+            function initAllSignals() {
+                document.querySelectorAll("[data-sgr-signal]").forEach(bindSignal);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAllSignals, { once: true });
+            } else {
+                initAllSignals();
+            }
+        })();
+
+        /* ===== SIDEBAR TOGGLE ===== */
                 const sidebar = document.getElementById('sidebar');
 
                 function toggleMenu() {

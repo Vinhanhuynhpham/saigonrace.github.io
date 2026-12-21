@@ -498,7 +498,184 @@
             .sold-search-input,
             .sold-sort-select { width: 100%; min-width: 0; }
         }
-    </style>
+    
+/* ===== SGR SIGNAL BACK-TO-TOP KIT (ISOLATED) ===== */
+.sgr-signal-dock,
+.sgr-signal-dock *,
+.sgr-signal-dock *::before,
+.sgr-signal-dock *::after {
+    box-sizing: border-box;
+}
+
+.sgr-signal-dock {
+    all: initial;
+    position: fixed;
+    right: 0;
+    top: 132px;
+    z-index: 9990;
+    display: block;
+    background: transparent;
+    pointer-events: none;
+}
+
+.sgr-signal-icon {
+    --signal-ink: #0e1621;
+    --size: 52px;
+    --u: calc(var(--size) / 200);
+    --b: max(1.2px, calc(3.5 * var(--u)));
+
+    position: relative;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    line-height: 1;
+    user-select: none;
+    cursor: not-allowed;
+    pointer-events: auto;
+    filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
+}
+
+.sgr-signal-icon[data-state="green"] {
+    cursor: pointer;
+}
+
+.sgr-signal-icon .mount-svg {
+    width: calc(116 * var(--u));
+    height: calc(140 * var(--u));
+    margin-left: calc(-2 * var(--u));
+    margin-bottom: calc(54 * var(--u));
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.sgr-signal-icon .body {
+    position: relative;
+    z-index: 2;
+    background: #e9b408;
+    border: var(--b) solid var(--signal-ink);
+    border-radius: calc(16 * var(--u));
+    padding: calc(7 * var(--u));
+    display: flex;
+    flex-direction: row;
+    gap: calc(6 * var(--u));
+    box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
+                inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
+}
+
+.sgr-signal-icon .cell {
+    position: relative;
+    width: calc(var(--size) - 14 * var(--u));
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
+    border: var(--b) solid var(--signal-ink);
+    border-radius: calc(12 * var(--u));
+    padding: calc(15 * var(--u));
+}
+
+.sgr-signal-icon .bolt {
+    position: absolute;
+    width: calc(9 * var(--u));
+    height: calc(9 * var(--u));
+    border-radius: 50%;
+    background: #e5c158;
+    border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
+    z-index: 2;
+}
+.sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+.sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+.sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+.sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+
+.sgr-signal-icon .ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: calc(7 * var(--u));
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #ffe24a, #c88e02);
+    border: var(--b) solid var(--signal-ink);
+}
+
+.sgr-signal-icon .lens {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #0d1214;
+    border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.sgr-signal-icon .lens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
+    background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
+    pointer-events: none;
+}
+
+.sgr-signal-icon .lens > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(102 * var(--u));
+    width: 1em;
+    height: 1em;
+    opacity: .18;
+    transition: opacity .2s ease, filter .2s ease, color .2s ease;
+}
+
+.sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
+.sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
+
+.sgr-signal-icon[data-state="red"] .cell.red .lens {
+    background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
+}
+.sgr-signal-icon[data-state="red"] .cell.red .lens > i {
+    opacity: 1;
+    color: #ff4738;
+    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+}
+
+.sgr-signal-icon[data-state="green"] .cell.green .lens {
+    background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
+}
+.sgr-signal-icon[data-state="green"] .cell.green .lens > i {
+    opacity: 1;
+    color: #48f59a;
+    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
+}
+
+@media (max-width: 768px) {
+    .sgr-signal-dock {
+        top: 112px;
+    }
+}
+
+.sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+    animation: sgrKitRedBlink 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes sgrKitRedBlink {
+    0%, 25% {
+        opacity: 1;
+        color: #ff4738;
+        filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .95));
+    }
+    75%, 100% {
+        opacity: 0.22;
+        color: #7f1d1d;
+        filter: none;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -608,33 +785,201 @@
         </div>
     </section>
 
-    <button id="btnScrollTop" style="position: fixed; bottom: 40px; right: 40px;
-               z-index: 1000; opacity: 0; pointer-events: none;
-               transition: opacity 0.3s ease;
-               border: none; background: none; padding: 0;">
-        <img src="./img/up_kb.png" alt="Scroll to top" width="50">
-    </button>
+    <div id="btnScrollTop" class="sgr-signal-dock" data-sgr-signal-dock>
+        <div class="sgr-signal-icon" data-sgr-signal data-state="red" style="--size: 52px;" role="button" tabindex="0" aria-label="Đèn báo cuộn lên đầu trang" title="Chạm đáy trang sẽ bật đèn xanh để cuộn lên đầu">
+            <div class="body">
+                <div class="cell green" data-slot="green">
+                    <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                    <div class="ring"><div class="lens"><i class="bi bi-arrow-up-circle-fill"></i></div></div>
+                </div>
+                <div class="cell red" data-slot="red">
+                    <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                    <div class="ring"><div class="lens"><i class="bi bi-dash-circle-fill"></i></div></div>
+                </div>
+            </div>
+            <svg class="mount-svg" viewBox="0 0 116 140" aria-hidden="true">
+                <defs>
+                    <linearGradient id="sgrKitPipeH" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#447df8"/>
+                        <stop offset="55%" stop-color="#2452d4"/>
+                        <stop offset="100%" stop-color="#122a7a"/>
+                    </linearGradient>
+                    <linearGradient id="sgrKitPipeV" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#1b43b8"/>
+                        <stop offset="50%" stop-color="#447df8"/>
+                        <stop offset="100%" stop-color="#122a7a"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#sgrKitPipeH)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#sgrKitPipeV)" stroke="#0e1621" stroke-width="4"/>
+                <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#sgrKitPipeH)" stroke="#0e1621" stroke-width="4"/>
+            </svg>
+        </div>
+    </div>
 
     <script>
-        /* ===== SCROLL TOP ===== */
-        const btnScrollTop = document.getElementById('btnScrollTop');
+        
 
-        function adjustButtonPosition() {
-            btnScrollTop.style.bottom = window.innerWidth <= 768 ? '80px' : '40px';
-        }
+       /* ===== SGR SIGNAL BACK-TO-TOP JS ===== */
+        (() => {
+            const BOTTOM_THRESHOLD_PX = 24;
+            const TOP_THRESHOLD_PX = 12;
+            const BOTTOM_BLINK_MS = 2000;
+            const RESET_TO_RED_MS = 2000;
 
-        window.addEventListener('resize', adjustButtonPosition);
-        adjustButtonPosition();
+            function bindSignal(signalEl) {
+                if (!signalEl || signalEl.dataset.sgrBound === "1") return;
+                signalEl.dataset.sgrBound = "1";
 
-        window.addEventListener('scroll', () => {
-            const visible = window.scrollY > 300;
-            btnScrollTop.style.opacity = visible ? '1' : '0';
-            btnScrollTop.style.pointerEvents = visible ? 'auto' : 'none';
-        });
+                let isScrollingToTop = false;
+                let isBlinkingToGreen = false;
+                let bottomBlinkTimer = null;
+                let resetTimer = null;
+                let fallbackInterval = null;
+                let fallbackTimeout = null;
 
-        btnScrollTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+                function setSignal(state, blinking = false) {
+                    signalEl.dataset.state = state;
+                    signalEl.classList.toggle("blinking", Boolean(blinking));
+
+                    if (state === "green") {
+                        signalEl.setAttribute("aria-label", "Đèn xanh: nhấp để cuộn lên đầu trang");
+                        signalEl.setAttribute("aria-disabled", "false");
+                    } else if (blinking) {
+                        signalEl.setAttribute("aria-label", "Đèn đỏ đang nhấp nháy: chờ 2 giây để bật đèn xanh");
+                        signalEl.setAttribute("aria-disabled", "true");
+                    } else {
+                        signalEl.setAttribute("aria-label", "Đèn đỏ: chưa chạm đáy trang");
+                        signalEl.setAttribute("aria-disabled", "true");
+                    }
+                }
+
+                function getScrollTop() {
+                    return window.scrollY || window.pageYOffset || 0;
+                }
+
+                function isAtBottom() {
+                    const docHeight = Math.max(
+                        document.documentElement.scrollHeight,
+                        document.body ? document.body.scrollHeight : 0
+                    );
+                    return getScrollTop() + window.innerHeight >= docHeight - BOTTOM_THRESHOLD_PX;
+                }
+
+                function clearScrollWatchers() {
+                    clearInterval(fallbackInterval);
+                    clearTimeout(fallbackTimeout);
+                    fallbackInterval = null;
+                    fallbackTimeout = null;
+                }
+
+                function clearBottomBlink() {
+                    clearTimeout(bottomBlinkTimer);
+                    bottomBlinkTimer = null;
+                    isBlinkingToGreen = false;
+                }
+
+                function startBottomBlinkSequence() {
+                    if (signalEl.dataset.state === "green" || isBlinkingToGreen) return;
+                    clearTimeout(resetTimer);
+                    isBlinkingToGreen = true;
+                    setSignal("red", true);
+
+                    bottomBlinkTimer = setTimeout(() => {
+                        bottomBlinkTimer = null;
+                        isBlinkingToGreen = false;
+                        if (!isScrollingToTop && isAtBottom()) {
+                            setSignal("green", false);
+                        } else {
+                            setSignal("red", false);
+                        }
+                    }, BOTTOM_BLINK_MS);
+                }
+
+                function scheduleRedAfterTop() {
+                    clearTimeout(resetTimer);
+                    clearBottomBlink();
+                    clearScrollWatchers();
+                    resetTimer = setTimeout(() => {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            setSignal("red", false);
+                        }
+                        isScrollingToTop = false;
+                    }, RESET_TO_RED_MS);
+                }
+
+                function handleScroll() {
+                    if (isScrollingToTop) {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            scheduleRedAfterTop();
+                        }
+                        return;
+                    }
+
+                    if (isAtBottom()) {
+                        clearTimeout(resetTimer);
+                        if (signalEl.dataset.state !== "green" && !isBlinkingToGreen) {
+                            startBottomBlinkSequence();
+                        }
+                    } else {
+                        clearBottomBlink();
+                        if (signalEl.dataset.state !== "red" || signalEl.classList.contains("blinking")) {
+                            setSignal("red", false);
+                        }
+                    }
+                }
+
+                function triggerBackToTop() {
+                    if (signalEl.dataset.state !== "green" || isBlinkingToGreen || isScrollingToTop) return;
+                    isScrollingToTop = true;
+                    clearTimeout(resetTimer);
+                    clearBottomBlink();
+                    clearScrollWatchers();
+
+                    if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                        scheduleRedAfterTop();
+                        return;
+                    }
+
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+
+                    fallbackInterval = setInterval(() => {
+                        if (getScrollTop() <= TOP_THRESHOLD_PX) {
+                            scheduleRedAfterTop();
+                        }
+                    }, 120);
+
+                    fallbackTimeout = setTimeout(() => {
+                        if (isScrollingToTop) {
+                            scheduleRedAfterTop();
+                        }
+                    }, 2500);
+                }
+
+                signalEl.addEventListener("click", triggerBackToTop);
+                signalEl.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        triggerBackToTop();
+                    }
+                });
+
+                window.addEventListener("scroll", handleScroll, { passive: true });
+                window.addEventListener("resize", handleScroll, { passive: true });
+                handleScroll();
+            }
+
+            function initAllSignals() {
+                document.querySelectorAll("[data-sgr-signal]").forEach(bindSignal);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAllSignals, { once: true });
+            } else {
+                initAllSignals();
+            }
+        })();
 
         /* ===== SIDEBAR TOGGLE ===== */
         const sidebar = document.getElementById('sidebar');
