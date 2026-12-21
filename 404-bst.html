@@ -26,9 +26,10 @@
         :root {
             --ink: #1e3f3f;
             --sgr-teal: #1e3f3f;
+            --signal-ink: #0e1621;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -40,10 +41,12 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: clip;
         }
 
         /* ===== FULL BROWSER HERO ===== */
         .hero {
+            position: relative;
             min-height: 100vh;
             width: 100%;
             display: flex;
@@ -204,6 +207,171 @@
             text-decoration: none;
         }
 
+        /* ===== SGR SIGNAL ICON (SCROLLS WITH HERO LAYER) ===== */
+        .sgr-signal-dock {
+            position: absolute;
+            right: 0;
+            top: 132px;
+            z-index: 120;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .sgr-signal-icon {
+            --size: 52px;
+            --u: calc(var(--size) / 200);
+            --b: max(1.2px, calc(3.5 * var(--u)));
+
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            line-height: 1;
+            user-select: none;
+            cursor: pointer;
+            pointer-events: auto;
+            filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
+        }
+
+        .sgr-signal-icon[data-mount="right-edge"] {
+            flex-direction: row;
+        }
+
+        .sgr-signal-icon[data-mount="right-edge"] .body {
+            flex-direction: row;
+        }
+
+        .sgr-signal-icon[data-mount="right-edge"] .mount-svg {
+            width: calc(116 * var(--u));
+            height: calc(140 * var(--u));
+            margin-left: calc(-2 * var(--u));
+            margin-bottom: calc(54 * var(--u));
+            overflow: visible;
+            flex-shrink: 0;
+        }
+
+        .sgr-signal-icon .body {
+            position: relative;
+            z-index: 2;
+            background: #e9b408;
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(16 * var(--u));
+            padding: calc(7 * var(--u));
+            display: flex;
+            gap: calc(6 * var(--u));
+            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
+                        inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
+        }
+
+        .sgr-signal-icon .cell {
+            position: relative;
+            width: calc(var(--size) - 14 * var(--u));
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(12 * var(--u));
+            padding: calc(15 * var(--u));
+        }
+
+        .sgr-signal-icon .bolt {
+            position: absolute;
+            width: calc(9 * var(--u));
+            height: calc(9 * var(--u));
+            border-radius: 50%;
+            background: #e5c158;
+            border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
+            z-index: 2;
+        }
+        .sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+
+        .sgr-signal-icon .ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: calc(7 * var(--u));
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #ffe24a, #c88e02);
+            border: var(--b) solid var(--signal-ink);
+        }
+
+        .sgr-signal-icon .lens {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0d1214;
+            border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        .sgr-signal-icon .lens::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
+            background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
+            pointer-events: none;
+        }
+
+        .sgr-signal-icon .lens > i,
+        .sgr-signal-icon .lens > svg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(102 * var(--u));
+            width: 1em;
+            height: 1em;
+            opacity: .18;
+            transition: opacity .2s ease, filter .2s ease, color .2s ease;
+        }
+
+        .sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
+        .sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
+
+        .sgr-signal-icon[data-state="red"] .cell.red .lens {
+            background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
+        }
+        .sgr-signal-icon[data-state="red"] .cell.red .lens > i {
+            opacity: 1;
+            color: #ff4738;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+        }
+
+        /* Chỉ icon mặt đèn đổi giữa màu chính và màu phụ trầm */
+        .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+            animation: sgrIconDual 0.72s ease-in-out infinite alternate;
+        }
+
+        @keyframes sgrIconDual {
+            0%, 30% {
+                opacity: 1;
+                color: #ff4738;
+                filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+            }
+            70%, 100% {
+                opacity: 0.72;
+                color: #a8201a;
+                filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(255, 59, 48, .25));
+            }
+        }
+
+        .sgr-signal-icon[data-state="green"] .cell.green .lens {
+            background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
+        }
+        .sgr-signal-icon[data-state="green"] .cell.green .lens > i {
+            opacity: 1;
+            color: #48f59a;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
+        }
+
         /* ===== FOOTER ===== */
         .sgr-footer {
             position: relative;
@@ -314,10 +482,15 @@
 
         @media (max-width: 768px) {
             body {
-                overflow-x: hidden;
+                overflow-x: clip;
             }
             .hero {
                 padding: 24px 20px;
+            }
+            .sgr-signal-dock {
+                right: 0;
+                top: 112px;
+                margin: 0;
             }
             iframe {
                 max-width: 100%;
@@ -385,6 +558,40 @@
             <div class="menu-toggle" style="font-size: xx-large;" onclick="toggleMenu()">☰</div>
         </div>
 
+        <!-- SIGNAL DOCK (TRANSPARENT, WALL-MOUNTED RIGHT EDGE, SCROLLS WITH HERO) -->
+        <div class="sgr-signal-dock">
+            <div class="sgr-signal-icon" id="sgrBackSignal" data-mount="right-edge" data-state="red" style="--size: 52px;" aria-label="Đèn báo quay lại">
+                <div class="body">
+                    <div class="cell green" data-slot="green">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-emoji-smile-upside-down"></i></div></div>
+                    </div>
+                    <div class="cell red" data-slot="red">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-emoji-frown"></i></div></div>
+                    </div>
+                </div>
+                <svg class="mount-svg" viewBox="0 0 116 140">
+                    <defs>
+                        <linearGradient id="pipeH404" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#447df8"/>
+                            <stop offset="55%" stop-color="#2452d4"/>
+                            <stop offset="100%" stop-color="#122a7a"/>
+                        </linearGradient>
+                        <linearGradient id="pipeV404" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#1b43b8"/>
+                            <stop offset="50%" stop-color="#447df8"/>
+                            <stop offset="100%" stop-color="#122a7a"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeH404)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeV404)" stroke="#0e1621" stroke-width="4"/>
+                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeH404)" stroke="#0e1621" stroke-width="4"/>
+                </svg>
+            </div>
+        </div>
+
         <section class="container py-5" style="text-align: center;">
             <img style="cursor: pointer;" onclick="window.open('https://www.youtube.com/shorts/tqFZ3fUsGTs', '_blank', 'noopener,noreferrer')" src="./img/404.png" alt="img" width="300" title="Click vô nút F5 để quay về hoặc nút Quay lại để về trang chủ.">
             <br>
@@ -392,7 +599,7 @@
                 <h1 class="text-dark">Oops!</h1>
                 <p class="text-dark"><i class="bi bi-exclamation-triangle-fill"></i> Vui lòng quay lại sau!</p>
                 <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
-                    <button class="cta btn btn-outline-dark" type="button" onclick="toggleAudio2()">
+                    <button id="btnBackSequence" class="cta btn btn-outline-dark" type="button" onclick="toggleAudio2()">
                         Quay lại <i class="bi bi-arrow-return-left"></i>
                     </button>
 
@@ -428,34 +635,93 @@
         </audio>
 
         <script>
-            let isPlaying = false;
+            const BACK_TARGET_PAGE = "index.html";
+            const BLINK_START_MS = 5250;   // Nhấp nháy 2 màu trên icon trước khi chuyển xanh
+            const RED_TO_GREEN_MS = 6850;  // 6.85s đèn đỏ -> chuyển xanh
+            const EXIT_MS = 7000;          // ~7s khớp độ dài SFX -> chuyển trang
+
+            let isBackSequenceRunning = false;
+            let titleTimer = null;
+            let blinkTimer = null;
+            let greenTimer = null;
+            let exitTimer = null;
+
+            function setBackSignalState(state, blinking = false) {
+                const sig = document.getElementById("sgrBackSignal");
+                if (!sig) return;
+                sig.dataset.state = state;
+                sig.classList.toggle("blinking", Boolean(blinking));
+            }
+
+            function clearBackSequenceTimers() {
+                clearTimeout(titleTimer);
+                clearTimeout(blinkTimer);
+                clearTimeout(greenTimer);
+                clearTimeout(exitTimer);
+                titleTimer = null;
+                blinkTimer = null;
+                greenTimer = null;
+                exitTimer = null;
+            }
+
+            function navigateBack() {
+                clearBackSequenceTimers();
+                setBackSignalState("green", false);
+                window.location.href = BACK_TARGET_PAGE;
+            }
 
             function toggleAudio2() {
                 const audio = document.getElementById("warningSound");
-                const targetPage = "index.html";
+                const btn = document.getElementById("btnBackSequence");
 
-                document.title = "☢️ Tự hủy...";
-
-                if (isPlaying) {
+                if (isBackSequenceRunning) {
+                    clearBackSequenceTimers();
                     audio.pause();
+                    audio.currentTime = 0;
                     audio.onended = null;
                     document.title = "SGR Collectibles_404";
-                } else {
-                    setTimeout(() => {
-                        if (!audio.paused) document.title = "loading...";
-                    }, 1500);
-
-                    audio.play().then(() => {
-                        audio.onended = function() {
-                            window.location.href = targetPage;
-                        };
-                    }).catch(err => {
-                        console.log("Audio play bị chặn:", err);
-                        setTimeout(() => { window.location.href = targetPage; }, 2000);
-                    });
+                    setBackSignalState("red", false);
+                    if (btn) btn.disabled = false;
+                    isBackSequenceRunning = false;
+                    return;
                 }
 
-                isPlaying = !isPlaying;
+                isBackSequenceRunning = true;
+                if (btn) btn.disabled = true;
+                setBackSignalState("red", false);
+                document.title = "☢️ Tự hủy...";
+
+                titleTimer = setTimeout(() => {
+                    if (isBackSequenceRunning) document.title = "loading...";
+                }, 1500);
+
+                // Nhấp nháy đèn đỏ (2 màu sáng/trầm) trước khi chuyển xanh
+                blinkTimer = setTimeout(() => {
+                    if (isBackSequenceRunning) setBackSignalState("red", true);
+                }, BLINK_START_MS);
+
+                // 6.85s: đèn đỏ chuyển sang xanh
+                greenTimer = setTimeout(() => {
+                    if (isBackSequenceRunning) setBackSignalState("green", false);
+                }, RED_TO_GREEN_MS);
+
+                const scheduleExit = (durationMs) => {
+                    clearTimeout(exitTimer);
+                    exitTimer = setTimeout(navigateBack, Math.max(durationMs, RED_TO_GREEN_MS));
+                };
+
+                audio.currentTime = 0;
+                audio.onended = navigateBack;
+
+                audio.play().then(() => {
+                    const mediaDurationMs = Number.isFinite(audio.duration) && audio.duration > 0
+                        ? audio.duration * 1000
+                        : EXIT_MS;
+                    scheduleExit(Math.max(mediaDurationMs, EXIT_MS));
+                }).catch(err => {
+                    console.log("Audio play bị chặn:", err);
+                    scheduleExit(EXIT_MS);
+                });
             }
         </script>
         <script>
@@ -553,4 +819,3 @@
 </body>
 
 </html>
-```[cite: 7]
