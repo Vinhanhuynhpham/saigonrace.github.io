@@ -9,10 +9,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./img/N-sgr.ico" />
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <!-- Bootstrap & Icons -->
@@ -335,6 +335,19 @@
         .sgr-info-stats strong {
             font-size: 18px;
             display: block;
+            min-height: 27px;
+        }
+
+        .sgr-info-stats strong[contenteditable="true"] {
+            border-bottom: 1px dashed rgba(30, 63, 63, 0.45);
+            padding-right: 4px;
+            outline: none;
+            cursor: text;
+        }
+
+        .sgr-info-stats strong[contenteditable="true"]:focus {
+            border-bottom-color: #4ccfc1;
+            color: #0f5c54;
         }
 
         .sgr-info-stats span {
@@ -887,13 +900,13 @@
                         Với tinh thần xây dựng một cộng đồng văn minh, SGR chỉ phát sinh giao dịch khi bạn đã cầm chắc xe trên tay và tuyệt đối nói không với các hình thức giao dịch tiêu cực!
                     </p>
 
-                    <div class="sgr-info-stats">
-                        <div><strong>78</strong><span><b style="font-size: medium;">Tổng</b></span></div>
-                        <div><strong>58</strong><span>HW</span></div>
-                        <div><strong>2</strong><span>M.box</span></div>
-                        <div><strong>1</strong><span>P.Race</span></div>
-                        <div><strong>17</strong><span>Khác</span></div>
-                        <div><strong>7</strong><span>T.lý/Bán</span></div>
+                    <div class="sgr-info-stats" id="sgrInfoStats">
+                        <div><strong data-stat-total></strong><span><b style="font-size: medium;">Tổng</b></span></div>
+                        <div><strong data-stat-part="hw" contenteditable="true" inputmode="numeric">62</strong><span>HW</span></div>
+                        <div><strong data-stat-part="mbox" contenteditable="true" inputmode="numeric">9</strong><span>M.box</span></div>
+                        <div><strong data-stat-part="prace" contenteditable="true" inputmode="numeric">8</strong><span>P.Race</span></div>
+                        <div><strong data-stat-part="other" contenteditable="true" inputmode="numeric">10</strong><span>Khác</span></div>
+                        <div><strong data-stat-sold contenteditable="true" inputmode="numeric">7</strong><span>T.lý/Bán</span></div>
                     </div>
                 </div>
 
@@ -1167,32 +1180,116 @@
         updateClock();
 
         const statsEl = document.querySelector(".sgr-info-stats");
-        if (statsEl) {
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const counters = entry.target.querySelectorAll("strong");
-                        counters.forEach(counter => {
-                            const target = +counter.innerText;
-                            counter.innerText = "0";
-                            const duration = 2500;
-                            const startTime = performance.now();
 
-                            function animate(time) {
-                                const progress = Math.min((time - startTime) / duration, 1);
-                                counter.innerText = Math.floor(progress * target);
-                                if (progress < 1) {
-                                    requestAnimationFrame(animate);
-                                } else {
-                                    counter.innerText = target;
-                                }
-                            }
-                            requestAnimationFrame(animate);
-                        });
-                        observer.unobserve(entry.target);
+        function parseStatNumber(el) {
+            const cleaned = (el?.textContent || "").replace(/[^\d]/g, "");
+            const value = parseInt(cleaned, 10);
+            return Number.isNaN(value) ? 0 : value;
+        }
+
+        function animateCounter(counter, target, duration = 450) {
+            const start = parseStatNumber(counter);
+            const startTime = performance.now();
+
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                counter.textContent = String(Math.round(start + (target - start) * progress));
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    counter.textContent = String(target);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function recalcSGRStats({ animateTotal = false } = {}) {
+            if (!statsEl) return 0;
+
+            // Chỉ tính xe đang còn trong bộ sưu tập, không cộng T.lý/Bán
+            const parts = statsEl.querySelectorAll("[data-stat-part]");
+            const totalEl = statsEl.querySelector("[data-stat-total]");
+            let sum = 0;
+
+            parts.forEach((el) => {
+                sum += parseStatNumber(el);
+            });
+
+            if (totalEl) {
+                totalEl.dataset.target = String(sum);
+                if (animateTotal) {
+                    animateCounter(totalEl, sum, 400);
+                } else {
+                    totalEl.textContent = String(sum);
+                }
+            }
+
+            return sum;
+        }
+
+        // Helper dùng khi pass 1 xe từ hãng (vd: 'hw') sang mục T.lý/Bán
+        function moveOneToSold(brandKey = "hw") {
+            if (!statsEl) return;
+            const partEl = statsEl.querySelector(`[data-stat-part="${brandKey}"]`);
+            const soldEl = statsEl.querySelector("[data-stat-sold]");
+            const currentPart = parseStatNumber(partEl);
+            if (!partEl || currentPart <= 0) return;
+
+            partEl.textContent = String(currentPart - 1);
+            if (soldEl) {
+                soldEl.textContent = String(parseStatNumber(soldEl) + 1);
+            }
+            recalcSGRStats({ animateTotal: true });
+        }
+
+        if (statsEl) {
+            // Tính ngay từ lúc khởi tạo, không phụ thuộc số cứng trong HTML
+            recalcSGRStats({ animateTotal: false });
+
+            statsEl.querySelectorAll("[contenteditable]").forEach((cell) => {
+                cell.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        cell.blur();
+                    }
+                });
+
+                cell.addEventListener("input", () => {
+                    const digitsOnly = (cell.textContent || "").replace(/[^\d]/g, "");
+                    if (cell.textContent !== digitsOnly) {
+                        cell.textContent = digitsOnly;
+                    }
+                    if (cell.hasAttribute("data-stat-part")) {
+                        recalcSGRStats({ animateTotal: false });
+                    }
+                });
+
+                cell.addEventListener("blur", () => {
+                    if (cell.textContent.trim() === "") cell.textContent = "0";
+                    if (cell.hasAttribute("data-stat-part")) {
+                        recalcSGRStats({ animateTotal: true });
                     }
                 });
             });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const sum = recalcSGRStats({ animateTotal: false });
+                    entry.target.querySelectorAll("strong").forEach((counter) => {
+                        const target = counter.hasAttribute("data-stat-total")
+                            ? sum
+                            : parseStatNumber(counter);
+                        counter.textContent = "0";
+                        animateCounter(counter, target, 1600);
+                    });
+
+                    observer.unobserve(entry.target);
+                });
+            });
+
             observer.observe(statsEl);
         }
 
