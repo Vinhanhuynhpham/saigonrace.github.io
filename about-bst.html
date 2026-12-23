@@ -26,11 +26,13 @@
             --ink: #1e3f3f;
             --sgr-teal: #1e3f3f;
         }
-
-        *, *::before, *::after {
+        
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
-
+        
         body {
             margin: 0;
             font-family: 'Space Mono', monospace;
@@ -41,7 +43,7 @@
             flex-direction: column;
             overflow-x: clip;
         }
-
+        
         .card {
             border: none;
             border-radius: 8px;
@@ -49,26 +51,26 @@
             background-color: #fff;
             overflow: hidden;
         }
-
+        
         .card:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
         }
-
+        
         .card-title {
             color: var(--ink);
             font-family: 'Space Mono', monospace;
             font-size: 16px;
             font-weight: 700;
         }
-
+        
         .card-text.text-muted {
             font-size: 12px;
             letter-spacing: -0.2px;
             opacity: 0.7;
             margin-bottom: 15px;
         }
-
+        
         .card img {
             width: 100%;
             height: auto;
@@ -77,11 +79,11 @@
             object-fit: cover;
             border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
-
+        
         .card-body {
             padding: 1.25rem;
         }
-
+        
         .btn-outline-dark {
             border-color: var(--ink);
             color: var(--ink);
@@ -89,19 +91,19 @@
             font-size: 12px;
             border-radius: 0;
         }
-
+        
         .btn-outline-dark:hover {
             background-color: var(--ink);
             color: #fff;
         }
-
+        
         .text-body-dark {
             font-size: 12px;
             font-weight: 700;
             opacity: 0.5;
         }
-
         /* ===== FULL BROWSER HERO ===== */
+        
         .hero {
             position: relative;
             width: 100%;
@@ -109,8 +111,8 @@
             flex-direction: column;
             padding: 32px 56px;
         }
-
         /* ===== NAVBAR ===== */
+        
         .nav {
             position: relative;
             z-index: 200;
@@ -119,32 +121,32 @@
             justify-content: space-between;
             font-size: 13px;
         }
-
+        
         .logo {
             font-weight: 700;
         }
-
+        
         .menu {
             display: flex;
             gap: 32px;
         }
-
+        
         .menu a {
             text-decoration: none;
             color: inherit;
             opacity: .65;
             position: relative;
         }
-
+        
         .dropdown {
             position: relative;
         }
-
+        
         .dropdown > a {
             display: inline-block;
             padding-bottom: 8px;
         }
-
+        
         .dropdown-content {
             position: absolute;
             top: 100%;
@@ -157,12 +159,12 @@
             opacity: 1;
             z-index: 210;
         }
-
+        
         .dropdown:hover .dropdown-content,
         .dropdown-content:hover {
             display: block;
         }
-
+        
         .dropdown-content a {
             display: block;
             padding: 8px 20px;
@@ -171,12 +173,12 @@
             opacity: 1;
             white-space: nowrap;
         }
-
+        
         .dropdown-content a:hover {
             background: rgba(0, 0, 0, .04);
         }
-
         /* ===== SIDEBAR (MOBILE ONLY) ===== */
+        
         .sidebar {
             position: fixed;
             top: 0;
@@ -189,11 +191,11 @@
             transition: transform .3s ease;
             z-index: 300;
         }
-
+        
         .sidebar.active {
             transform: translateX(0);
         }
-
+        
         .sidebar a {
             display: block;
             margin-bottom: 20px;
@@ -201,11 +203,11 @@
             color: var(--ink);
             font-size: 14px;
         }
-
+        
         .sidebar-dropdown {
             margin-bottom: 20px;
         }
-
+        
         .sidebar-toggle {
             all: unset;
             cursor: pointer;
@@ -216,28 +218,28 @@
             padding: 8px 0;
             color: var(--ink);
         }
-
+        
         .sidebar-toggle span {
             opacity: .5;
         }
-
+        
         .sidebar-sub {
             display: none;
             padding-left: 12px;
             margin-top: 8px;
         }
-
+        
         .sidebar-sub a {
             display: block;
             font-size: 13px;
             opacity: .7;
             margin-bottom: 12px;
         }
-
+        
         .sidebar-dropdown.active .sidebar-sub {
             display: block;
         }
-
+        
         .overlay {
             position: fixed;
             inset: 0;
@@ -247,14 +249,14 @@
             transition: .3s;
             z-index: 250;
         }
-
+        
         .overlay.active {
             opacity: 1;
             pointer-events: auto;
             display: block;
         }
-
         /* ===== FOOTER ===== */
+        
         .sgr-footer {
             position: relative;
             background-color: var(--sgr-teal);
@@ -267,29 +269,29 @@
             font-family: 'Space Mono', monospace;
             color: #fff;
         }
-
+        
         .footer-content {
             max-width: 1200px;
             margin: 0 auto;
         }
-
+        
         .logo-container {
             position: relative;
             width: 100%;
             line-height: 0;
             margin-top: 40px;
         }
-
+        
         .main-logo-img {
             width: 100%;
             height: auto;
             display: block;
         }
-
+        
         .nav-link {
             color: white !important;
         }
-
+        
         .sticker-layer {
             position: absolute;
             top: 0;
@@ -299,43 +301,65 @@
             z-index: 20;
             pointer-events: none;
         }
-
+        
         .social-icons a {
             color: #fff;
         }
-
+        
         .sticker {
             position: absolute;
             width: 5%;
             height: auto;
             filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.4));
         }
-
-        .st-1 { top: 12%; left: 18%; transform: rotate(-10deg); }
-        .st-2 { top: 62%; left: 28%; transform: rotate(15deg); }
-        .st-3 { top: 52%; left: 52%; transform: rotate(-5deg); }
-        .st-4 { top: 58%; left: 77%; transform: rotate(10deg); }
-
+        
+        .st-1 {
+            top: 12%;
+            left: 18%;
+            transform: rotate(-10deg);
+        }
+        
+        .st-2 {
+            top: 62%;
+            left: 28%;
+            transform: rotate(15deg);
+        }
+        
+        .st-3 {
+            top: 52%;
+            left: 52%;
+            transform: rotate(-5deg);
+        }
+        
+        .st-4 {
+            top: 58%;
+            left: 77%;
+            transform: rotate(10deg);
+        }
+        
         @media (min-width: 768px) {
-            .menu-toggle, .sidebar, .overlay {
+            .menu-toggle,
+            .sidebar,
+            .overlay {
                 display: none;
             }
         }
-
+        
         @media (max-width: 767px) {
-            .menu, .icons {
+            .menu,
+            .icons {
                 display: none;
             }
             .menu-toggle {
                 display: block;
             }
         }
-
+        
         .nav-search {
             display: flex;
             align-items: center;
         }
-
+        
         .nav-search input {
             border: none;
             border-bottom: 1px solid rgba(0, 0, 0, .25);
@@ -347,22 +371,22 @@
             width: 140px;
             outline: none;
         }
-
+        
         .nav-search input::placeholder {
             color: rgba(0, 0, 0, .4);
         }
-
+        
         .nav-search input:focus {
             border-bottom-color: var(--ink);
         }
-
+        
         .search-icon {
             font-size: 30px;
             opacity: .5;
             margin-right: 6px;
         }
-
         /* ===== ABOUT BODY LAYOUT FIX ===== */
+        
         .about-page {
             width: 100%;
             max-width: 1100px;
@@ -372,13 +396,13 @@
             flex-direction: column;
             gap: 32px;
         }
-
+        
         .about-banner {
             width: 100%;
             margin: 0;
             padding: 0;
         }
-
+        
         .about-banner img {
             width: 100%;
             height: auto;
@@ -388,49 +412,49 @@
             display: block;
             border-radius: 6px;
         }
-
+        
         .about-story {
             padding: 0;
         }
-
+        
         .about-story h2 {
             font-size: clamp(20px, 2.4vw, 28px);
             line-height: 1.35;
             margin-bottom: 12px;
         }
-
+        
         .about-story p {
             font-size: 14px;
             line-height: 1.75;
             opacity: .88;
             margin: 0;
         }
-
+        
         .about-bottom {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 28px;
             align-items: start;
         }
-
+        
         .process,
         .middle-column,
         .right-column {
             min-width: 0;
         }
-
+        
         .process {
             display: flex;
             flex-direction: column;
         }
-
+        
         .middle-column,
         .right-column {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
-
+        
         .process h3,
         .about-me h3,
         .contact h3,
@@ -438,7 +462,7 @@
             font-size: 18px;
             margin-bottom: 14px;
         }
-
+        
         .process,
         .about-me,
         .contact,
@@ -446,7 +470,7 @@
         .image-box {
             padding: 0;
         }
-
+        
         .tenure-box {
             margin-top: 18px;
             padding: 14px 16px;
@@ -454,13 +478,13 @@
             background: rgba(30, 63, 63, 0.04);
             border-radius: 6px;
         }
-
+        
         .tenure-box h4 {
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 10px;
         }
-
+        
         .tenure-box ul {
             list-style: none;
             padding: 0;
@@ -471,25 +495,25 @@
             font-size: 12.5px;
             line-height: 1.5;
         }
-
+        
         .feature-card.feature-image {
             display: flex;
             flex-direction: column;
             gap: 16px;
             max-width: 100%;
         }
-
+        
         .feature-card.feature-image iframe {
             max-width: 100%;
         }
-
+        
         .image-box img {
             max-width: 100%;
             height: auto;
             display: block;
             border-radius: 6px;
         }
-
+        
         @media (max-width: 992px) {
             .about-bottom {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -498,7 +522,7 @@
                 grid-column: 1 / -1;
             }
         }
-
+        
         @media (max-width: 768px) {
             body {
                 overflow-x: clip;
@@ -518,11 +542,11 @@
                 grid-column: auto;
             }
         }
-
+        
         .link-dark1 {
             color: #1e3f3f;
         }
-
+        
         .neon-hover {
             font-weight: 600;
             font-family: 'Space Mono', monospace;
@@ -530,18 +554,18 @@
             cursor: pointer;
             transition: color 0.25s ease;
         }
-
+        
         .neon-hover:hover {
             color: #4ccfc1;
             text-shadow: 0 0 3px rgba(76, 207, 193, 0.4), 0 0 6px rgba(76, 207, 193, 0.25);
         }
-
+        
         .fanpage,
         .image-box {
             padding: 10px 0;
         }
-
         /* ===== TRAFFIC SIGNAL (FOLLOWS SCROLL, NO BOUNDARY) ===== */
+        
         .sgr-signal-dock {
             position: fixed;
             right: 0;
@@ -550,13 +574,12 @@
             background: transparent;
             pointer-events: none;
         }
-
+        
         .sgr-signal-icon {
             --signal-ink: #0e1621;
             --size: 52px;
             --u: calc(var(--size) / 200);
             --b: max(1.2px, calc(3.5 * var(--u)));
-
             position: relative;
             display: inline-flex;
             flex-direction: row;
@@ -568,7 +591,7 @@
             pointer-events: auto;
             filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
         }
-
+        
         .sgr-signal-icon .mount-svg {
             width: calc(116 * var(--u));
             height: calc(140 * var(--u));
@@ -577,7 +600,7 @@
             overflow: visible;
             flex-shrink: 0;
         }
-
+        
         .sgr-signal-icon .body {
             position: relative;
             z-index: 2;
@@ -588,10 +611,9 @@
             display: flex;
             flex-direction: row;
             gap: calc(6 * var(--u));
-            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
-                        inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
+            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5), inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
         }
-
+        
         .sgr-signal-icon .cell {
             position: relative;
             width: calc(var(--size) - 14 * var(--u));
@@ -603,7 +625,7 @@
             border-radius: calc(12 * var(--u));
             padding: calc(15 * var(--u));
         }
-
+        
         .sgr-signal-icon .bolt {
             position: absolute;
             width: calc(9 * var(--u));
@@ -613,11 +635,27 @@
             border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
             z-index: 2;
         }
-        .sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-        .sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
-
+        
+        .sgr-signal-icon .b-tl {
+            top: calc(7 * var(--u));
+            left: calc(7 * var(--u));
+        }
+        
+        .sgr-signal-icon .b-tr {
+            top: calc(7 * var(--u));
+            right: calc(7 * var(--u));
+        }
+        
+        .sgr-signal-icon .b-bl {
+            bottom: calc(7 * var(--u));
+            left: calc(7 * var(--u));
+        }
+        
+        .sgr-signal-icon .b-br {
+            bottom: calc(7 * var(--u));
+            right: calc(7 * var(--u));
+        }
+        
         .sgr-signal-icon .ring {
             width: 100%;
             height: 100%;
@@ -628,7 +666,7 @@
             background: linear-gradient(145deg, #ffe24a, #c88e02);
             border: var(--b) solid var(--signal-ink);
         }
-
+        
         .sgr-signal-icon .lens {
             position: relative;
             width: 100%;
@@ -640,7 +678,7 @@
             display: grid;
             place-items: center;
         }
-
+        
         .sgr-signal-icon .lens::after {
             content: "";
             position: absolute;
@@ -649,7 +687,7 @@
             background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
             pointer-events: none;
         }
-
+        
         .sgr-signal-icon .lens > i {
             display: flex;
             align-items: center;
@@ -660,122 +698,179 @@
             opacity: .18;
             transition: opacity .2s ease, filter .2s ease, color .2s ease;
         }
-
-        .sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
-        .sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
-
+        
+        .sgr-signal-icon .cell.red .lens > i {
+            color: #7f1d1d;
+        }
+        
+        .sgr-signal-icon .cell.green .lens > i {
+            color: #064e3b;
+        }
+        
         .sgr-signal-icon[data-state="red"] .cell.red .lens {
             background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
         }
+        
         .sgr-signal-icon[data-state="red"] .cell.red .lens > i {
             opacity: 1;
             color: #ff4738;
             filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
         }
-
+        
         .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
             animation: sgrIconDual 0.72s ease-in-out infinite alternate;
         }
-
+        
         @keyframes sgrIconDual {
             0%, 30% {
                 opacity: 1;
                 color: #ff4738;
                 filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
             }
-            70%, 100% {
+            70%,
+            100% {
                 opacity: 0.72;
                 color: #a8201a;
                 filter: drop-shadow(0 0 calc(3 * var(--u)) rgba(255, 59, 48, .25));
             }
         }
-
+        
         .sgr-signal-icon[data-state="green"] .cell.green .lens {
             background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
         }
+        
         .sgr-signal-icon[data-state="green"] .cell.green .lens > i {
             opacity: 1;
             color: #48f59a;
             filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
         }
-
+        
         @media (max-width: 768px) {
             .sgr-signal-dock {
                 top: 112px;
             }
         }
-
-        .sgr-signal-icon .cell.yellow .lens > i { color: #78350f; }
-
-.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens,
-.sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens {
-    background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
+        
+        .sgr-signal-icon .cell.yellow .lens > i {
+            color: #78350f;
+        }
+        
+        .sgr-signal-icon[data-state="yellow"] .cell.yellow .lens,
+        .sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens {
+            background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
+        }
+        
+        .sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i,
+        .sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens > i {
+            opacity: 1;
+            color: #facc15;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+        }
+        
+        .sgr-signal-icon .cell.yellow {
+            cursor: pointer;
+        }
+        
+        .qr-pay-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border: 2px solid var(--ink);
+            background: rgba(30, 63, 63, 0.04);
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 14px;
+            align-items: center;
+        }
+        
+        .qr-pay-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+        }
+        
+        .qr-pay-text h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .qr-pay-text p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            opacity: 0.85;
+        }
+        
+        .qr-pay-img {
+            --qr-size: 140px;
+            /* kích thước full của ảnh (đổi 1 số này là xong) */
+            
+            width: auto;
+            height: auto;
+            max-width: var(--qr-size);
+            max-height: var(--qr-size);
+            object-fit: contain;
+            display: block;
+        }
+        
+        @media (max-width: 480px) {
+            .qr-pay-box {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .qr-pay-img {
+                --qr-h: 150px;
+                max-width: 160px;
+            }
+        }
+        
+        .about-me .card .card-avatar-mask {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    position: relative;
+    background: #102424; /* tránh nháy trắng khi ảnh/animation đổi trạng thái */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i,
-.sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens > i {
-    opacity: 1;
-    color: #facc15;
-    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+/* Lớp phủ nhẹ tạo độ sâu, bớt cảm giác "cắt thô" khi quay */
+.about-me .card .card-avatar-mask::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 28px rgba(14, 22, 33, 0.28);
 }
 
-.sgr-signal-icon .cell.yellow {
-    cursor: pointer;
-}
-
-.qr-pay-box {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border: 2px solid var(--ink);
-    background: rgba(30, 63, 63, 0.04);
-    border-radius: 6px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: center;
-}
-
-.qr-pay-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 4px;
-}
-
-.qr-pay-text h4 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.qr-pay-text p {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.45;
-    opacity: 0.85;
-}
-
-.qr-pay-img {
-    --qr-size: 140px; /* kích thước full của ảnh (đổi 1 số này là xong) */
-    width: auto;
-    height: auto;
-    max-width: var(--qr-size);
-    max-height: var(--qr-size);
-    object-fit: contain;
+.about-me .card .card-avatar-spin {
+    --spin-scale: 1.82;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
+    transform-origin: center center;
+    will-change: transform;
+    transform: translateZ(0) scale(1) rotate(0deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 480px) {
-    .qr-pay-box {
-        grid-template-columns: 1fr;
-        justify-items: center;
+@keyframes sgrAvatarSpinLocked {
+    0% {
+        transform: translateZ(0) scale(var(--spin-scale)) rotate(0deg);
     }
-    .qr-pay-img {
-        --qr-h: 150px;
-        max-width: 160px;
+    100% {
+        transform: translateZ(0) scale(var(--spin-scale)) rotate(360deg);
     }
+}
+
+.about-me .card.is-playing .card-avatar-spin {
+    transition: none;
+    animation: sgrAvatarSpinLocked 14s linear infinite;
 }
     </style>
 </head>
@@ -869,34 +964,43 @@
                 <div class="body">
                     <div class="cell green" data-slot="green">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
-                        <div class="ring"><div class="lens"><i class="bi bi-play-circle"></i></div></div>
+                        <div class="ring">
+                            <div class="lens"><i class="bi bi-play-circle"></i>
+                            </div>
+                        </div>
                     </div>
                     <div class="cell yellow" data-slot="yellow" role="button" tabindex="0" aria-label="Đèn vàng: cuộn lên đầu trang" title="Cuộn lên đầu trang">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
-                        <div class="ring"><div class="lens"><i class="bi bi-arrow-up-circle"></i></div></div>
+                        <div class="ring">
+                            <div class="lens"><i class="bi bi-arrow-up-circle"></i>
+                            </div>
+                        </div>
                     </div>
                     <div class="cell red" data-slot="red">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
-                        <div class="ring"><div class="lens"><i class="bi bi-pause-circle"></i></div></div>
+                        <div class="ring">
+                            <div class="lens"><i class="bi bi-pause-circle"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <svg class="mount-svg" viewBox="0 0 116 140">
                     <defs>
                         <linearGradient id="pipeHAbout" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#447df8"/>
-                            <stop offset="55%" stop-color="#2452d4"/>
-                            <stop offset="100%" stop-color="#122a7a"/>
+                            <stop offset="0%" stop-color="#447df8" />
+                            <stop offset="55%" stop-color="#2452d4" />
+                            <stop offset="100%" stop-color="#122a7a" />
                         </linearGradient>
                         <linearGradient id="pipeVAbout" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#1b43b8"/>
-                            <stop offset="50%" stop-color="#447df8"/>
-                            <stop offset="100%" stop-color="#122a7a"/>
+                            <stop offset="0%" stop-color="#1b43b8" />
+                            <stop offset="50%" stop-color="#447df8" />
+                            <stop offset="100%" stop-color="#122a7a" />
                         </linearGradient>
                     </defs>
-                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeHAbout)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeVAbout)" stroke="#0e1621" stroke-width="4"/>
-                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeHAbout)" stroke="#0e1621" stroke-width="4"/>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeHAbout)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeVAbout)" stroke="#0e1621" stroke-width="4" />
+                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeHAbout)" stroke="#0e1621" stroke-width="4" />
                 </svg>
             </div>
         </div>
@@ -919,7 +1023,10 @@
             <div class="about-bottom">
                 <div class="process">
                     <h3>Hành trình <i class="bi bi-rocket-takeoff"></i></h3>
-                    <p><b>2023:</b> bắt đầu sưu tập.<br><b>2024 - 2025:</b> ý tưởng đưa toàn bộ xe mình có lên web dạng bst số.<br><b>2025 - NAY:</b> định hướng mới, mục tiêu phát triển <b>SGR Collectibles</b><br> Coming soon...</p>
+                    <p><b>2023:</b> bắt đầu sưu tập.
+                        <br><b>2024 - 2025:</b> ý tưởng đưa toàn bộ xe mình có lên web dạng bst số.
+                        <br><b>2025 - NAY:</b> định hướng mới, mục tiêu phát triển <b>SGR Collectibles</b>
+                        <br> Coming soon...</p>
 
                     <div class="tenure-box">
                         <h4>Thâm niên &amp; Gu <i class="bi bi-car-front-fill"></i></h4>
@@ -931,33 +1038,36 @@
                         </ul>
                     </div>
                     <div class="qr-pay-box">
-    <div class="qr-pay-text">
-        <h4>QR PAY</h4>
-        <p>Ủng hộ dự án nuôi Bé iu! <b>(Con Bé ấy là Em)</b></p>
-        <p>tùy tâm nhé quý vị không quan trọng con số nhưng số lớn là mê! 🤣</p>
-    </div>
-    <img class="qr-pay-img" src="./img/QRpay.png" alt="QR PAY SGR Collectibles">
-</div>
+                        <div class="qr-pay-text">
+                            <h4>QR PAY</h4>
+                            <p>Ủng hộ dự án nuôi Bé iu! <b>(Con Bé ấy là Em)</b>
+                            </p>
+                            <p>tùy tâm nhé quý vị không quan trọng con số nhưng số lớn là mê! 🤣</p>
+                        </div>
+                        <img class="qr-pay-img" src="./img/QRpay.png" alt="QR PAY SGR Collectibles">
+                    </div>
                 </div>
-                
+
 
                 <div class="middle-column">
                     <div class="about-me">
                         <h3>Về tôi <i class="bi bi-person-wheelchair"></i></h3>
-                        <div class="card shadow-sm">
-                            <img src="./img/AN.jpg" alt="64_Dodge_330">
+                        <div class="card shadow-sm" id="aboutProfileCard">
+                            <div class="card-avatar-mask">
+                                <img src="./img/AN.jpg" alt="64_Dodge_330" class="card-avatar-spin">
+                            </div>
                             <div class="card-body">
+                                ...
                                 <h5 class="card-title mb-1 neon-hover" title="đừng tò mò 🤣">Huynh Pham Vinh An</h5>
-                                <p class="card-text text-muted">Sinh Viên (graphic design)<br>Cao Đẳng FPT PoLYTECHNIC</p>
+                                <p class="card-text text-muted">Sinh Viên (graphic design)
+                                    <br>Cao Đẳng FPT PoLYTECHNIC</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-sm btn-outline-dark" onclick="showCarInfo()">
                                             Xem thêm
                                         </button>
                                     </div>
-                                    <small id="audioPlayLabel" class="text-body-dark" onclick="toggleAudio()" style="cursor: pointer; transition: 0.2s;"
-                                        onmouseover="this.style.opacity='0.6'; this.style.color='#ff4d4d';"
-                                        onmouseout="this.style.opacity='1'; this.style.color='#1e3f3f';" title="▶ PLAY Music now!">▶ PLAY</small>
+                                    <small id="audioPlayLabel" class="text-body-dark" onclick="toggleAudio()" style="cursor: pointer; transition: 0.2s;" onmouseover="this.style.opacity='0.6'; this.style.color='#ff4d4d';" onmouseout="this.style.opacity='1'; this.style.color='#1e3f3f';" title="▶ PLAY Music now!">▶ PLAY</small>
                                 </div>
                             </div>
                         </div>
@@ -965,7 +1075,8 @@
 
                     <div class="contact">
                         <h3>Tài liệu <i class="bi bi-filetype-exe"></i></h3>
-                        <p><a class="link-dark1" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></p>
+                        <p><a class="link-dark1" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
+                        </p>
                     </div>
                 </div>
 
@@ -973,19 +1084,12 @@
                     <h3>Fanpage <i class="bi bi-facebook"></i></h3>
                     <div class="fanpage">
                         <div class="feature-card feature-image">
-                            <iframe
-                                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsaigonrace%2F&tabs&width=340&height=330&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId"
-                                width="340"
-                                height="330"
-                                style="border:none;overflow:hidden;width:100%;max-width:340px;height:332px;min-height:330px;"
-                                scrolling="no"
-                                frameborder="0"
-                                allowfullscreen="true"
-                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                            <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsaigonrace%2F&tabs&width=340&height=330&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" width="340" height="330" style="border:none;overflow:hidden;width:100%;max-width:340px;height:332px;min-height:330px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
                             </iframe>
 
                             <div class="image-box">
-                                <a href="404-bst.html"><img src="./img/bna1.gif" alt="About Armonia Excursions" width="340"></a>
+                                <a href="404-bst.html"><img src="./img/bna1.gif" alt="About Armonia Excursions" width="340">
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1005,6 +1109,9 @@
         const TO_RED_DELAY_MS = 2000;
         let transitionTimer = null;
 
+        const audioEl = document.getElementById("warningSound");
+        const aboutProfileCard = document.getElementById("aboutProfileCard");
+
         function setAboutSignalState(state, blinking = false) {
             const sig = document.getElementById("sgrAboutSignal");
             if (!sig) return;
@@ -1017,8 +1124,23 @@
             if (label) label.textContent = text;
         }
 
+        function syncCardSpinState(playing) {
+            if (!aboutProfileCard) return;
+            aboutProfileCard.classList.toggle("is-playing", Boolean(playing));
+        }
+
+        function resetAudioUI(signalState = "red", blinking = false) {
+            clearTimeout(transitionTimer);
+            transitionTimer = null;
+            isPlaying = false;
+            document.title = originalTitle;
+            setPlayLabel("▶ PLAY");
+            syncCardSpinState(false);
+            setAboutSignalState(signalState, blinking);
+        }
+
         function toggleAudio() {
-            const audio = document.getElementById("warningSound");
+            if (!audioEl) return;
             clearTimeout(transitionTimer);
             transitionTimer = null;
 
@@ -1027,20 +1149,22 @@
                 setPlayLabel("❚❚ PAUSE");
                 document.title = "SGR Collectibles_About: 🎵 Đang phát_TINH HÀ SAY HI - LAVIEM (TEAM QUANG HÙNG MASTERD)";
                 setAboutSignalState("red", true);
+                syncCardSpinState(true);
 
-                audio.play().catch(err => {
+                audioEl.play().catch(err => {
                     console.log("Audio play bị chặn:", err);
+                    resetAudioUI("red", false);
                 });
 
                 transitionTimer = setTimeout(() => {
-                    if (isPlaying) setAboutSignalState("green", false);
+                    if (isPlaying && !audioEl.paused) {
+                        setAboutSignalState("green", false);
+                    }
                 }, TO_GREEN_BLINK_MS);
             } else {
-                isPlaying = false;
-                audio.pause();
-                document.title = originalTitle;
-                setPlayLabel("▶ PLAY");
-                setAboutSignalState("green", false);
+                audioEl.pause();
+                resetAudioUI("green", false);
+                syncCardSpinState(false);
 
                 transitionTimer = setTimeout(() => {
                     if (!isPlaying) setAboutSignalState("red", false);
@@ -1048,17 +1172,15 @@
             }
         }
 
-        document.getElementById("warningSound").addEventListener("ended", () => {
-            clearTimeout(transitionTimer);
-            transitionTimer = null;
-            isPlaying = false;
-            document.title = originalTitle;
-            setPlayLabel("▶ PLAY");
-            setAboutSignalState("red", false);
-        });
+        if (audioEl) {
+            audioEl.addEventListener("play", () => syncCardSpinState(true));
+            audioEl.addEventListener("pause", () => syncCardSpinState(false));
+            audioEl.addEventListener("ended", () => resetAudioUI("red", false));
+        }
+
         (() => {
             const sig = document.getElementById("sgrAboutSignal");
-            const yellowCell = sig?.querySelector('[data-slot="yellow"]');
+            const yellowCell = sig ? sig.querySelector('[data-slot="yellow"]') : null;
             if (!sig || !yellowCell) return;
 
             function syncYellowScrollState() {
@@ -1068,7 +1190,10 @@
 
             function scrollToTopFromYellow(e) {
                 if (e) e.stopPropagation();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
             }
 
             yellowCell.addEventListener("click", scrollToTopFromYellow);
@@ -1079,12 +1204,15 @@
                 }
             });
 
-            window.addEventListener("scroll", syncYellowScrollState, { passive: true });
-            window.addEventListener("resize", syncYellowScrollState, { passive: true });
+            window.addEventListener("scroll", syncYellowScrollState, {
+                passive: true
+            });
+            window.addEventListener("resize", syncYellowScrollState, {
+                passive: true
+            });
             syncYellowScrollState();
         })();
     </script>
-
     <!-- FOOTER -->
     <footer class="sgr-footer">
         <div class="container footer-content">
@@ -1093,36 +1221,51 @@
                     <p class="mb-1 text-pixel">1:64 Die-cast Collection</p>
                     <p class="small text-pixel">bộ sưu tập xe mô hình 1:64</p>
                     <p class="mb-1 fw-bold">SINCE 2024 by SGR Collectibles™</p>
-                    <p class="mb-1 fw-bold">Make by <img src="./img/lg editon 3.png" alt="logo" width="100"></p>
+                    <p class="mb-1 fw-bold">Make by <img src="./img/lg editon 3.png" alt="logo" width="100">
+                    </p>
                     <img src="./img/warning.svg" alt="logo" width="300">
                 </div>
 
                 <div class="col-md-4 mb-4">
                     <ul class="nav flex-column align-items-start p-0">
-                        <li class="nav-item"><a href="index.html" class="nav-link ps-0">Trang chủ</a></li>
+                        <li class="nav-item"><a href="index.html" class="nav-link ps-0">Trang chủ</a>
+                        </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Bộ sưu tập</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a></li>
-                                <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a></li>
-                                <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a></li>
-                                <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a></li>
-                                <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a></li>
-                                <li><a class="dropdown-item" href="bst-mst.html">Maisto</a></li>
-                                <li><a class="dropdown-item" href="bst-brg.html">Burago</a></li>
+                                <li><a class="dropdown-item" href="bst-hw.html">Hot Wheels</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-m-box.html">Macthbox</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-tmc.html">Tomica</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-mjr.html">Majorette</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-p-race.html">Pop Race</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-mst.html">Maisto</a>
+                                </li>
+                                <li><a class="dropdown-item" href="bst-brg.html">Burago</a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle ps-0" data-bs-toggle="dropdown" href="#" role="button">Shop</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a></li>
-                                <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a></li>
-                                <li><a class="dropdown-item" href="sold-bst.html">Sold/ Sold out</a></li>
-                                <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a></li>
+                                <li><a class="dropdown-item" href="sale-bst.html">Sản Phẩm</a>
+                                </li>
+                                <li><a class="dropdown-item" href="tl-bst.html">Thanh lý</a>
+                                </li>
+                                <li><a class="dropdown-item" href="sold-bst.html">Sold/ Sold out</a>
+                                </li>
+                                <li><a class="dropdown-item" href="https://docs.google.com/spreadsheets/d/1VrywcS-HlmKHSEtWk7kA7-ZZyxMc9CjTkAMhlpKvMdw/edit?usp=sharing">Bảng đánh giá</a>
+                                </li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a href="contact-bst.html" class="nav-link ps-0">Contact</a></li>
-                        <li class="nav-item"><a href="about-bst.html" class="nav-link ps-0">About</a></li>
+                        <li class="nav-item"><a href="contact-bst.html" class="nav-link ps-0">Contact</a>
+                        </li>
+                        <li class="nav-item"><a href="about-bst.html" class="nav-link ps-0">About</a>
+                        </li>
                     </ul>
                 </div>
 
