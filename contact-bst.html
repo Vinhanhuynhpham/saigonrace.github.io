@@ -729,6 +729,37 @@
         filter: none;
     }
 }
+
+.sgr-signal-icon .cell.yellow .lens > i { color: #78350f; }
+
+.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens {
+    background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
+}
+.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i {
+    opacity: 1;
+    color: #facc15;
+    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+}
+
+.sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+    animation: sgrKitRedBlink 0.5s ease-in-out infinite alternate;
+}
+.sgr-signal-icon[data-state="yellow"].blinking .cell.yellow .lens > i {
+    animation: sgrKitYellowBlink 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes sgrKitYellowBlink {
+    0%, 25% {
+        opacity: 1;
+        color: #facc15;
+        filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+    }
+    75%, 100% {
+        opacity: 0.22;
+        color: #78350f;
+        filter: none;
+    }
+}
 </style>
 </head>
 
@@ -774,6 +805,42 @@
     </div>
 
     <section class="hero">
+        <div class="sgr-signal-dock" data-sgr-signal-dock>
+            <div class="sgr-signal-icon" id="sgrContactSignal" data-sgr-signal data-state="red" style="--size: 52px;" aria-label="Đèn báo trạng thái form liên hệ">
+                <div class="body">
+                    <div class="cell green" data-slot="green">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-check-circle"></i></div></div>
+                    </div>
+                    <div class="cell yellow" data-slot="yellow">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-exclamation-circle"></i></div></div>
+                    </div>
+                    <div class="cell red" data-slot="red">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-x-circle"></i></div></div>
+                    </div>
+                </div>
+                <svg class="mount-svg" viewBox="0 0 116 140" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pipeHContact" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#447df8"/>
+                            <stop offset="55%" stop-color="#2452d4"/>
+                            <stop offset="100%" stop-color="#122a7a"/>
+                        </linearGradient>
+                        <linearGradient id="pipeVContact" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#1b43b8"/>
+                            <stop offset="50%" stop-color="#447df8"/>
+                            <stop offset="100%" stop-color="#122a7a"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="#0e1621" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 0 116 L 68 116 Q 90 116 90 94 L 90 14" fill="none" stroke="url(#pipeHContact)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="6" y="101" width="24" height="30" rx="5" fill="url(#pipeVContact)" stroke="#0e1621" stroke-width="4"/>
+                    <rect x="76" y="0" width="40" height="24" rx="4" fill="url(#pipeHContact)" stroke="#0e1621" stroke-width="4"/>
+                </svg>
+            </div>
+        </div>
         <!-- NAVBAR -->
         <div class="nav">
             <div class="logo" style="font-size: larger;">
@@ -974,12 +1041,76 @@
             const sgrOverlay = document.getElementById("overlay-troll");
             const sgrCaptcha = document.getElementById("captchaWrapper");
             const sgrCheck = document.getElementById("realCaptcha");
+            const sig = document.getElementById("sgrContactSignal");
 
+            const BLINK_MS = 2000;
             let isTrollDone = false;
+            let isSubmitting = false;
+            let signalTimer = null;
+            let invalidHandledInSubmit = false;
+
+            function setSignal(state, blinking = false) {
+                if (!sig) return;
+                sig.dataset.state = state;
+                sig.classList.toggle("blinking", Boolean(blinking));
+            }
+
+            function blinkThenRed(color) {
+                clearTimeout(signalTimer);
+                setSignal(color, true);
+                signalTimer = setTimeout(() => {
+                    if (!isSubmitting) setSignal("red", false);
+                }, BLINK_MS);
+            }
+
+            function resetContactState() {
+                clearTimeout(signalTimer);
+                signalTimer = null;
+                isTrollDone = false;
+                isSubmitting = false;
+                setSignal("red", false);
+                if (sgrCheck) {
+                    sgrCheck.checked = false;
+                    sgrCheck.disabled = false;
+                }
+                if (sgrOverlay) sgrOverlay.style.removeProperty("display");
+                if (sgrCaptcha) {
+                    sgrCaptcha.style.removeProperty("display");
+                    sgrCaptcha.classList.remove("captcha-active");
+                }
+                if (sgrBtn) {
+                    sgrBtn.style.display = "flex";
+                    sgrBtn.style.visibility = "visible";
+                    sgrBtn.style.opacity = "1";
+                    sgrBtn.style.pointerEvents = "auto";
+                }
+            }
+
+            window.addEventListener("pageshow", (e) => {
+                if (e.persisted) resetContactState();
+            });
 
             if (sgrForm) {
+                sgrForm.addEventListener("invalid", function(e) {
+                    if (invalidHandledInSubmit) return;
+                    invalidHandledInSubmit = true;
+                    const field = e.target;
+                    const isEmpty = !field.value || !field.value.trim();
+                    blinkThenRed(isEmpty ? "red" : "yellow");
+                    setTimeout(() => { invalidHandledInSubmit = false; }, 100);
+                }, true);
+
                 sgrForm.addEventListener("submit", function(e) {
                     e.preventDefault();
+                    if (isSubmitting) return;
+
+                    if (!sgrForm.checkValidity()) {
+                        const inputs = Array.from(sgrForm.querySelectorAll("[required]"));
+                        const hasEmpty = inputs.some(el => !el.value || !el.value.trim());
+                        blinkThenRed(hasEmpty ? "red" : "yellow");
+                        sgrForm.reportValidity();
+                        return;
+                    }
 
                     if (!isTrollDone) {
                         if (sgrOverlay) sgrOverlay.style.display = "block";
@@ -988,15 +1119,22 @@
                             sgrCaptcha.style.display = "flex";
                             sgrCaptcha.classList.add("captcha-active");
                         }
-                    } else {
-                        performSGRSubmit(this);
+                        return;
                     }
+
+                    isSubmitting = true;
+                    clearTimeout(signalTimer);
+                    setSignal("red", true);
+                    signalTimer = setTimeout(() => {
+                        setSignal("green", false);
+                        performSGRSubmit(this);
+                    }, BLINK_MS);
                 });
             }
 
             if (sgrCheck) {
                 sgrCheck.onchange = function() {
-                    const txt = document.querySelector('.captcha-text');
+                    const txt = document.querySelector(".captcha-text");
                     const a1 = document.getElementById("warningSound");
                     const a2 = document.getElementById("gaySound");
 
@@ -1017,22 +1155,22 @@
                         setTimeout(() => {
                             alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
                             isTrollDone = true;
+                            setSignal("red", false);
 
                             if (sgrOverlay) {
-                                sgrOverlay.style.display = 'none';
+                                sgrOverlay.style.display = "none";
                                 sgrOverlay.style.setProperty("display", "none", "important");
                             }
                             if (sgrCaptcha) {
-                                sgrCaptcha.style.display = 'none';
+                                sgrCaptcha.style.display = "none";
                                 sgrCaptcha.style.setProperty("display", "none", "important");
-                                sgrCaptcha.classList.remove('captcha-active');
+                                sgrCaptcha.classList.remove("captcha-active");
                             }
-
                             if (sgrBtn) {
-                                sgrBtn.style.display = 'flex';
-                                sgrBtn.style.visibility = 'visible';
-                                sgrBtn.style.opacity = '1';
-                                sgrBtn.style.pointerEvents = 'auto';
+                                sgrBtn.style.display = "flex";
+                                sgrBtn.style.visibility = "visible";
+                                sgrBtn.style.opacity = "1";
+                                sgrBtn.style.pointerEvents = "auto";
                             }
                         }, 1500);
                     }, 3000);
@@ -1059,6 +1197,9 @@
                 })
                 .catch(err => {
                     console.error("Lỗi SGR:", err);
+                    isSubmitting = false;
+                    setSignal("red", false);
+                    if (sgrBtn) sgrBtn.style.opacity = "1";
                     alert("Lỗi kết nối Server!");
                 });
             }
