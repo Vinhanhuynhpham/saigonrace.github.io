@@ -730,7 +730,7 @@
     background: rgba(30, 63, 63, 0.04);
     border-radius: 6px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 108px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px;
     align-items: center;
 }
@@ -757,21 +757,12 @@
     opacity: 0.85;
 }
 
-.qr-pay-frame {
-    width: 108px;
-    aspect-ratio: 1 / 1;
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-    background: #fff;
-    padding: 6px;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-}
-
-.qr-pay-frame img {
-    width: 100%;
-    height: 100%;
+.qr-pay-img {
+    --qr-size: 200px; /* kích thước full của ảnh (đổi 1 số này là xong) */
+    width: auto;
+    height: auto;
+    max-width: var(--qr-size);
+    max-height: var(--qr-size);
     object-fit: contain;
     display: block;
 }
@@ -781,8 +772,9 @@
         grid-template-columns: 1fr;
         justify-items: center;
     }
-    .qr-pay-frame {
-        width: 132px;
+    .qr-pay-img {
+        --qr-h: 150px;
+        max-width: 160px;
     }
 }
     </style>
@@ -941,11 +933,9 @@
                     <div class="qr-pay-box">
     <div class="qr-pay-text">
         <h4>QR PAY</h4>
-        <p>Ủng hộ / chuyển khoản</p>
+        <p>Ủng hộ dự án nuôi Bé iu! <b>(Con Bé ấy là Em)</b></p>
     </div>
-    <div class="qr-pay-frame">
-        <img src="./img/QRpay.png" alt="QR PAY SGR Collectibles">
-    </div>
+    <img class="qr-pay-img" src="./img/QRpay.png" alt="QR PAY SGR Collectibles">
 </div>
                 </div>
                 
