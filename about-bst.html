@@ -704,6 +704,24 @@
                 top: 112px;
             }
         }
+
+        .sgr-signal-icon .cell.yellow .lens > i { color: #78350f; }
+
+.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens,
+.sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens {
+    background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
+}
+
+.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i,
+.sgr-signal-icon[data-scroll-top="ready"] .cell.yellow .lens > i {
+    opacity: 1;
+    color: #facc15;
+    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+}
+
+.sgr-signal-icon .cell.yellow {
+    cursor: pointer;
+}
     </style>
 </head>
 
@@ -792,11 +810,15 @@
 
         <!-- SIGNAL DOCK (FOLLOWS SCROLL) -->
         <div class="sgr-signal-dock">
-            <div class="sgr-signal-icon" id="sgrAboutSignal" data-state="red" style="--size: 52px;" aria-label="Đèn báo trạng thái nhạc">
+            <div class="sgr-signal-icon" id="sgrAboutSignal" data-state="red" data-scroll-top="idle" style="--size: 52px;" aria-label="Đèn báo trạng thái nhạc và cuộn lên đầu trang">
                 <div class="body">
                     <div class="cell green" data-slot="green">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
                         <div class="ring"><div class="lens"><i class="bi bi-play-circle"></i></div></div>
+                    </div>
+                    <div class="cell yellow" data-slot="yellow" role="button" tabindex="0" aria-label="Đèn vàng: cuộn lên đầu trang" title="Cuộn lên đầu trang">
+                        <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
+                        <div class="ring"><div class="lens"><i class="bi bi-arrow-up-circle"></i></div></div>
                     </div>
                     <div class="cell red" data-slot="red">
                         <i class="bolt b-tl"></i><i class="bolt b-tr"></i><i class="bolt b-bl"></i><i class="bolt b-br"></i>
@@ -834,7 +856,7 @@
             <div class="about-story">
                 <h2>Bạn bắt đầu chơi xe mô hình từ đâu<b style="font-size: larger; font-family: space mono;">?</b></h2>
                 <p>
-                    Hành trình sưu tầm của tôi bắt đầu từ những chiếc xe ngẫu hứng, cho đến khi 'vận may' mỉm cười với chiếc Hot Wheels STH đầu tiên. Đó chính là cột mốc biến sở thích cá nhân thành niềm đam mê thực thụ. Hiện tại, bộ sưu tập đã không còn gói gọn trong Hot Wheels mà được mở rộng sang nhiều dòng mô hình cao cấp khác, tạo nên một hệ sinh thái xe thu nhỏ đa dạng và đầy màu sắc.
+                    Hành trình sưu tầm của tôi bắt đầu từ những chiếc xe ngẫu hứng, cho đến việc tìm 'vận may' với chiếc Hot Wheels TH hay STH, sau đó gu chơi dần định hình. Đó chính là cảm giác thực thụ mà các con nghiệm đều găp. Hiện tại, bộ sưu tập đã không còn gói gọn trong Hot Wheels mà được mở rộng sang nhiều dòng mô hình cao cấp khác, tạo nên một hệ sinh thái xe thu nhỏ đa dạng và đầy màu sắc.
                 </p>
             </div>
 
@@ -970,6 +992,33 @@
             setPlayLabel("▶ PLAY");
             setAboutSignalState("red", false);
         });
+        (() => {
+            const sig = document.getElementById("sgrAboutSignal");
+            const yellowCell = sig?.querySelector('[data-slot="yellow"]');
+            if (!sig || !yellowCell) return;
+
+            function syncYellowScrollState() {
+                const y = window.scrollY || window.pageYOffset || 0;
+                sig.dataset.scrollTop = y > 200 ? "ready" : "idle";
+            }
+
+            function scrollToTopFromYellow(e) {
+                if (e) e.stopPropagation();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            yellowCell.addEventListener("click", scrollToTopFromYellow);
+            yellowCell.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    scrollToTopFromYellow(e);
+                }
+            });
+
+            window.addEventListener("scroll", syncYellowScrollState, { passive: true });
+            window.addEventListener("resize", syncYellowScrollState, { passive: true });
+            syncYellowScrollState();
+        })();
     </script>
 
     <!-- FOOTER -->
