@@ -221,7 +221,7 @@
         </section>
 
         <audio id="bgMusic" preload="auto">
-            <source src="./img/audio/vine-boom-sound-effect.mp3" type="audio/mpeg">
+            <source src="./img/audio/ishowspeed-im-g-but-michael-jackson-bad.mp3" type="audio/mpeg">
         </audio>
         <audio id="warningSound" preload="auto">
             <source src="./img/audio/anime-ahh.mp3" type="audio/mpeg">
@@ -294,9 +294,25 @@ function handleHomeTroll() {
     const sfx = document.getElementById("bgMusic");
     if (btn) btn.disabled = true;
 
+    let done = false;
+    let safetyTimer = null;
+
     const reloadNow = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(safetyTimer);
+        cleanup();
         window.location.reload();
     };
+
+    const onEnded = () => reloadNow();
+    const onError = () => reloadNow();
+
+    function cleanup() {
+        if (!sfx) return;
+        sfx.removeEventListener("ended", onEnded);
+        sfx.removeEventListener("error", onError);
+    }
 
     if (!sfx) {
         reloadNow();
@@ -305,15 +321,27 @@ function handleHomeTroll() {
 
     sfx.pause();
     sfx.currentTime = 0;
+    sfx.addEventListener("ended", onEnded, { once: true });
+    sfx.addEventListener("error", onError, { once: true });
 
-    const fallbackTimer = setTimeout(reloadNow, 1300);
-    sfx.addEventListener("ended", () => {
-        clearTimeout(fallbackTimer);
-        reloadNow();
-    }, { once: true });
+    const armSafetyTimer = () => {
+        clearTimeout(safetyTimer);
+        if (Number.isFinite(sfx.duration) && sfx.duration > 0) {
+            // Canh theo độ dài thật của file + đệm 1.5s đề phòng decoding/lag
+            const bufferMs = Math.min(Math.max(sfx.duration * 1000 * 0.25, 1500), 8000);
+            safetyTimer = setTimeout(reloadNow, sfx.duration * 1000 + bufferMs);
+        }
+    };
 
-    sfx.play().catch(() => {
-        clearTimeout(fallbackTimer);
+    if (sfx.readyState >= 1) {
+        armSafetyTimer();
+    } else {
+        sfx.addEventListener("loadedmetadata", armSafetyTimer, { once: true });
+    }
+
+    sfx.play().then(() => {
+        armSafetyTimer();
+    }).catch(() => {
         reloadNow();
     });
 }
