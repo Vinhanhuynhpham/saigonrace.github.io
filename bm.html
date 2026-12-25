@@ -213,9 +213,9 @@
                 <div style="padding: 40px;">
                     <h1 class="text-dark1">Bạn nghĩ sẽ quay về trang trước?</h1>
                     <p class="text-dark1"><i class="bi bi-exclamation-triangle-fill"></i> Chưa tày đâu! bấm xác thực để quay về!</p>
-                    <button class="cta btn btn-outline-dark" type="button" onclick="window.location.href='404-bst.html'">
-                        Trang chủ</i>
-                    </button>
+                    <button class="cta btn btn-outline-dark" id="homeTrollBtn" type="button" onclick="handleHomeTroll()">
+    Trang chủ
+</button>
                 </div>
             </div>
         </section>
@@ -283,6 +283,40 @@
         // Backup nếu không đóng được thì đá sang Google
         window.location.href = "https://www.youtube.com/shorts/tqFZ3fUsGTs";
     }
+
+    let isHomeReloading = false;
+
+function handleHomeTroll() {
+    if (isHomeReloading) return;
+    isHomeReloading = true;
+
+    const btn = document.getElementById("homeTrollBtn");
+    const sfx = document.getElementById("bgMusic");
+    if (btn) btn.disabled = true;
+
+    const reloadNow = () => {
+        window.location.reload();
+    };
+
+    if (!sfx) {
+        reloadNow();
+        return;
+    }
+
+    sfx.pause();
+    sfx.currentTime = 0;
+
+    const fallbackTimer = setTimeout(reloadNow, 1300);
+    sfx.addEventListener("ended", () => {
+        clearTimeout(fallbackTimer);
+        reloadNow();
+    }, { once: true });
+
+    sfx.play().catch(() => {
+        clearTimeout(fallbackTimer);
+        reloadNow();
+    });
+}
 </script>
     </section>
 
