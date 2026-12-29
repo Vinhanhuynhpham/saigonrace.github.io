@@ -1044,17 +1044,17 @@
         const sig = document.getElementById("sgrContactSignal");
 
         const BLINK_MS = 2000;
-        const MAX_EMPTY_SUBMITS = 3;
-        const EMPTY_SUBMIT_REDIRECT_URL = "caution-bst.html"; // Đổi link cảnh báo tại đây (vd: "bm.html")
-        const EMPTY_REDIRECT_DELAY_MS = 700;
+        const MAX_REQUIRED_WARNINGS = 3; // Quá 3 lần nhắc required (tức lần thứ 4) sẽ chuyển trang
+        const CAUTION_REDIRECT_URL = "caution-bst.html";
+        const CAUTION_REDIRECT_DELAY_MS = 700;
 
         let isTrollDone = false;
         let isSubmitting = false;
         let signalTimer = null;
-        let invalidHandledInSubmit = false;
-        let emptySubmitCount = 0;
-        let isRedirectingByEmptySpam = false;
-        let emptyRedirectTimer = null;
+        let warningFrameLock = false;
+        let requiredWarningCount = 0;
+        let isRedirectingByWarning = false;
+        let cautionRedirectTimer = null;
 
         function setSignal(state, blinking = false) {
             if (!sig) return;
@@ -1066,11 +1066,11 @@
             clearTimeout(signalTimer);
             setSignal(color, true);
             signalTimer = setTimeout(() => {
-                if (!isSubmitting && !isRedirectingByEmptySpam) setSignal("red", false);
+                if (!isSubmitting && !isRedirectingByWarning) setSignal("red", false);
             }, BLINK_MS);
         }
 
-        function isFormEmptyOrMissing(form) {
+        function hasEmptyRequiredField(form) {
             const fields = Array.from(form.querySelectorAll("[required]"));
             return fields.some(el => {
                 if (el.type === "checkbox" || el.type === "radio") return !el.checked;
@@ -1078,15 +1078,55 @@
             });
         }
 
+        function triggerCautionRedirect() {
+            if (isRedirectingByWarning) return;
+            isRedirectingByWarning = true;
+            clearTimeout(signalTimer);
+            clearTimeout(cautionRedirectTimer);
+
+            setSignal("red", true);
+            if (sgrBtn) {
+                sgrBtn.disabled = true;
+                sgrBtn.style.opacity = "0.5";
+                sgrBtn.style.pointerEvents = "none";
+            }
+
+            cautionRedirectTimer = setTimeout(() => {
+                window.location.href = CAUTION_REDIRECT_URL;
+            }, CAUTION_REDIRECT_DELAY_MS);
+        }
+
+        function registerRequiredWarning(isEmpty) {
+            if (isSubmitting || isRedirectingByWarning) return false;
+            if (warningFrameLock) return isRedirectingByWarning;
+
+            warningFrameLock = true;
+            requestAnimationFrame(() => {
+                warningFrameLock = false;
+            });
+
+            blinkThenRed(isEmpty ? "red" : "yellow");
+
+            if (!isEmpty) return false;
+
+            requiredWarningCount += 1;
+            if (requiredWarningCount > MAX_REQUIRED_WARNINGS) {
+                triggerCautionRedirect();
+                return true;
+            }
+            return false;
+        }
+
         function resetContactState() {
             clearTimeout(signalTimer);
-            clearTimeout(emptyRedirectTimer);
+            clearTimeout(cautionRedirectTimer);
             signalTimer = null;
-            emptyRedirectTimer = null;
+            cautionRedirectTimer = null;
+            warningFrameLock = false;
             isTrollDone = false;
             isSubmitting = false;
-            emptySubmitCount = 0;
-            isRedirectingByEmptySpam = false;
+            requiredWarningCount = 0;
+            isRedirectingByWarning = false;
             setSignal("red", false);
 
             if (sgrCheck) {
@@ -1112,48 +1152,33 @@
         });
 
         if (sgrForm) {
+            // Bắt mọi lần trình duyệt nhắc lỗi required / validity
             sgrForm.addEventListener("invalid", function(e) {
-                if (invalidHandledInSubmit || isRedirectingByEmptySpam) return;
-                invalidHandledInSubmit = true;
+                if (isRedirectingByWarning) {
+                    e.preventDefault();
+                    return;
+                }
                 const field = e.target;
-                const isEmpty = !field.value || !field.value.trim();
-                blinkThenRed(isEmpty ? "red" : "yellow");
-                setTimeout(() => { invalidHandledInSubmit = false; }, 120);
+                const isFieldEmpty = (field.type === "checkbox" || field.type === "radio")
+                    ? !field.checked
+                    : !String(field.value || "").trim();
+
+                const redirected = registerRequiredWarning(isFieldEmpty || hasEmptyRequiredField(sgrForm));
+                if (redirected) e.preventDefault();
             }, true);
 
             sgrForm.addEventListener("submit", function(e) {
                 e.preventDefault();
-                if (isSubmitting || isRedirectingByEmptySpam) return;
+                if (isSubmitting || isRedirectingByWarning) return;
 
                 if (!sgrForm.checkValidity()) {
-                    const hasEmpty = isFormEmptyOrMissing(sgrForm);
-                    blinkThenRed(hasEmpty ? "red" : "yellow");
-
-                    if (hasEmpty) {
-                        emptySubmitCount += 1;
-                        if (emptySubmitCount > MAX_EMPTY_SUBMITS) {
-                            isRedirectingByEmptySpam = true;
-                            clearTimeout(signalTimer);
-                            setSignal("red", true);
-
-                            if (sgrBtn) {
-                                sgrBtn.disabled = true;
-                                sgrBtn.style.opacity = "0.5";
-                                sgrBtn.style.pointerEvents = "none";
-                            }
-
-                            emptyRedirectTimer = setTimeout(() => {
-                                window.location.href = EMPTY_SUBMIT_REDIRECT_URL;
-                            }, EMPTY_REDIRECT_DELAY_MS);
-                            return;
-                        }
-                    }
-
-                    sgrForm.reportValidity();
+                    const isEmpty = hasEmptyRequiredField(sgrForm);
+                    const redirected = registerRequiredWarning(isEmpty);
+                    if (!redirected) sgrForm.reportValidity();
                     return;
                 }
 
-                emptySubmitCount = 0;
+                requiredWarningCount = 0;
 
                 if (!isTrollDone) {
                     if (sgrOverlay) sgrOverlay.style.display = "block";
@@ -1237,7 +1262,7 @@
                 body: JSON.stringify({ data: dataObj })
             })
             .then(() => {
-                emptySubmitCount = 0;
+                requiredWarningCount = 0;
                 window.location.href = "pass-bst.html";
             })
             .catch(err => {
@@ -1250,6 +1275,9 @@
         }
     });
 </script>
+```[cite: 4]
+
+Nếu bạn muốn sau đúng **3 lần** nhắc (không cần bấm lần thứ 4) thì chỉ cần đổi `requiredWarningCount > MAX_REQUIRED_WARNINGS` thành `requiredWarningCount >= MAX_REQUIRED_WARNINGS`.
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
