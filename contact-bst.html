@@ -1021,190 +1021,235 @@
     </footer>
 
     <script>
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('overlay');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
 
-        function toggleMenu() {
-            sidebar.classList.toggle('active');
-            if (overlay) overlay.classList.toggle('active');
-            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    function toggleMenu() {
+        sidebar.classList.toggle('active');
+        if (overlay) overlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    }
+
+    function toggleSidebarDropdown(btn) {
+        const dropdown = btn.closest('.sidebar-dropdown');
+        dropdown.classList.toggle('active');
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const sgrForm = document.getElementById("supportForm");
+        const sgrBtn = document.getElementById("mainSubmitBtn");
+        const sgrOverlay = document.getElementById("overlay-troll");
+        const sgrCaptcha = document.getElementById("captchaWrapper");
+        const sgrCheck = document.getElementById("realCaptcha");
+        const sig = document.getElementById("sgrContactSignal");
+
+        const BLINK_MS = 2000;
+        const MAX_EMPTY_SUBMITS = 3;
+        const EMPTY_SUBMIT_REDIRECT_URL = "caution-bst.html"; // Đổi link cảnh báo tại đây (vd: "bm.html")
+        const EMPTY_REDIRECT_DELAY_MS = 700;
+
+        let isTrollDone = false;
+        let isSubmitting = false;
+        let signalTimer = null;
+        let invalidHandledInSubmit = false;
+        let emptySubmitCount = 0;
+        let isRedirectingByEmptySpam = false;
+        let emptyRedirectTimer = null;
+
+        function setSignal(state, blinking = false) {
+            if (!sig) return;
+            sig.dataset.state = state;
+            sig.classList.toggle("blinking", Boolean(blinking));
         }
 
-        function toggleSidebarDropdown(btn) {
-            const dropdown = btn.closest('.sidebar-dropdown');
-            dropdown.classList.toggle('active');
+        function blinkThenRed(color) {
+            clearTimeout(signalTimer);
+            setSignal(color, true);
+            signalTimer = setTimeout(() => {
+                if (!isSubmitting && !isRedirectingByEmptySpam) setSignal("red", false);
+            }, BLINK_MS);
         }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const sgrForm = document.getElementById("supportForm");
-            const sgrBtn = document.getElementById("mainSubmitBtn");
-            const sgrOverlay = document.getElementById("overlay-troll");
-            const sgrCaptcha = document.getElementById("captchaWrapper");
-            const sgrCheck = document.getElementById("realCaptcha");
-            const sig = document.getElementById("sgrContactSignal");
-
-            const BLINK_MS = 2000;
-            let isTrollDone = false;
-            let isSubmitting = false;
-            let signalTimer = null;
-            let invalidHandledInSubmit = false;
-
-            function setSignal(state, blinking = false) {
-                if (!sig) return;
-                sig.dataset.state = state;
-                sig.classList.toggle("blinking", Boolean(blinking));
-            }
-
-            function blinkThenRed(color) {
-                clearTimeout(signalTimer);
-                setSignal(color, true);
-                signalTimer = setTimeout(() => {
-                    if (!isSubmitting) setSignal("red", false);
-                }, BLINK_MS);
-            }
-
-            function resetContactState() {
-                clearTimeout(signalTimer);
-                signalTimer = null;
-                isTrollDone = false;
-                isSubmitting = false;
-                setSignal("red", false);
-                if (sgrCheck) {
-                    sgrCheck.checked = false;
-                    sgrCheck.disabled = false;
-                }
-                if (sgrOverlay) sgrOverlay.style.removeProperty("display");
-                if (sgrCaptcha) {
-                    sgrCaptcha.style.removeProperty("display");
-                    sgrCaptcha.classList.remove("captcha-active");
-                }
-                if (sgrBtn) {
-                    sgrBtn.style.display = "flex";
-                    sgrBtn.style.visibility = "visible";
-                    sgrBtn.style.opacity = "1";
-                    sgrBtn.style.pointerEvents = "auto";
-                }
-            }
-
-            window.addEventListener("pageshow", (e) => {
-                if (e.persisted) resetContactState();
+        function isFormEmptyOrMissing(form) {
+            const fields = Array.from(form.querySelectorAll("[required]"));
+            return fields.some(el => {
+                if (el.type === "checkbox" || el.type === "radio") return !el.checked;
+                return !String(el.value || "").trim();
             });
+        }
 
-            if (sgrForm) {
-                sgrForm.addEventListener("invalid", function(e) {
-                    if (invalidHandledInSubmit) return;
-                    invalidHandledInSubmit = true;
-                    const field = e.target;
-                    const isEmpty = !field.value || !field.value.trim();
-                    blinkThenRed(isEmpty ? "red" : "yellow");
-                    setTimeout(() => { invalidHandledInSubmit = false; }, 100);
-                }, true);
-
-                sgrForm.addEventListener("submit", function(e) {
-                    e.preventDefault();
-                    if (isSubmitting) return;
-
-                    if (!sgrForm.checkValidity()) {
-                        const inputs = Array.from(sgrForm.querySelectorAll("[required]"));
-                        const hasEmpty = inputs.some(el => !el.value || !el.value.trim());
-                        blinkThenRed(hasEmpty ? "red" : "yellow");
-                        sgrForm.reportValidity();
-                        return;
-                    }
-
-                    if (!isTrollDone) {
-                        if (sgrOverlay) sgrOverlay.style.display = "block";
-                        if (sgrBtn) sgrBtn.style.display = "none";
-                        if (sgrCaptcha) {
-                            sgrCaptcha.style.display = "flex";
-                            sgrCaptcha.classList.add("captcha-active");
-                        }
-                        return;
-                    }
-
-                    isSubmitting = true;
-                    clearTimeout(signalTimer);
-                    setSignal("red", true);
-                    signalTimer = setTimeout(() => {
-                        setSignal("green", false);
-                        performSGRSubmit(this);
-                    }, BLINK_MS);
-                });
-            }
+        function resetContactState() {
+            clearTimeout(signalTimer);
+            clearTimeout(emptyRedirectTimer);
+            signalTimer = null;
+            emptyRedirectTimer = null;
+            isTrollDone = false;
+            isSubmitting = false;
+            emptySubmitCount = 0;
+            isRedirectingByEmptySpam = false;
+            setSignal("red", false);
 
             if (sgrCheck) {
-                sgrCheck.onchange = function() {
-                    const txt = document.querySelector(".captcha-text");
-                    const a1 = document.getElementById("warningSound");
-                    const a2 = document.getElementById("gaySound");
+                sgrCheck.checked = false;
+                sgrCheck.disabled = false;
+            }
+            if (sgrOverlay) sgrOverlay.style.removeProperty("display");
+            if (sgrCaptcha) {
+                sgrCaptcha.style.removeProperty("display");
+                sgrCaptcha.classList.remove("captcha-active");
+            }
+            if (sgrBtn) {
+                sgrBtn.disabled = false;
+                sgrBtn.style.display = "flex";
+                sgrBtn.style.visibility = "visible";
+                sgrBtn.style.opacity = "1";
+                sgrBtn.style.pointerEvents = "auto";
+            }
+        }
 
-                    this.disabled = true;
-                    if (txt) txt.innerText = "Đang Xác nhận...";
-                    if (a1) a1.play().catch(() => {});
+        window.addEventListener("pageshow", (e) => {
+            if (e.persisted) resetContactState();
+        });
+
+        if (sgrForm) {
+            sgrForm.addEventListener("invalid", function(e) {
+                if (invalidHandledInSubmit || isRedirectingByEmptySpam) return;
+                invalidHandledInSubmit = true;
+                const field = e.target;
+                const isEmpty = !field.value || !field.value.trim();
+                blinkThenRed(isEmpty ? "red" : "yellow");
+                setTimeout(() => { invalidHandledInSubmit = false; }, 120);
+            }, true);
+
+            sgrForm.addEventListener("submit", function(e) {
+                e.preventDefault();
+                if (isSubmitting || isRedirectingByEmptySpam) return;
+
+                if (!sgrForm.checkValidity()) {
+                    const hasEmpty = isFormEmptyOrMissing(sgrForm);
+                    blinkThenRed(hasEmpty ? "red" : "yellow");
+
+                    if (hasEmpty) {
+                        emptySubmitCount += 1;
+                        if (emptySubmitCount > MAX_EMPTY_SUBMITS) {
+                            isRedirectingByEmptySpam = true;
+                            clearTimeout(signalTimer);
+                            setSignal("red", true);
+
+                            if (sgrBtn) {
+                                sgrBtn.disabled = true;
+                                sgrBtn.style.opacity = "0.5";
+                                sgrBtn.style.pointerEvents = "none";
+                            }
+
+                            emptyRedirectTimer = setTimeout(() => {
+                                window.location.href = EMPTY_SUBMIT_REDIRECT_URL;
+                            }, EMPTY_REDIRECT_DELAY_MS);
+                            return;
+                        }
+                    }
+
+                    sgrForm.reportValidity();
+                    return;
+                }
+
+                emptySubmitCount = 0;
+
+                if (!isTrollDone) {
+                    if (sgrOverlay) sgrOverlay.style.display = "block";
+                    if (sgrBtn) sgrBtn.style.display = "none";
+                    if (sgrCaptcha) {
+                        sgrCaptcha.style.display = "flex";
+                        sgrCaptcha.classList.add("captcha-active");
+                    }
+                    return;
+                }
+
+                isSubmitting = true;
+                clearTimeout(signalTimer);
+                setSignal("red", true);
+                signalTimer = setTimeout(() => {
+                    setSignal("green", false);
+                    performSGRSubmit(this);
+                }, BLINK_MS);
+            });
+        }
+
+        if (sgrCheck) {
+            sgrCheck.onchange = function() {
+                const txt = document.querySelector(".captcha-text");
+                const a1 = document.getElementById("warningSound");
+                const a2 = document.getElementById("gaySound");
+
+                this.disabled = true;
+                if (txt) txt.innerText = "Đang Xác nhận...";
+                if (a1) a1.play().catch(() => {});
+
+                setTimeout(() => {
+                    if (a1) { a1.pause(); a1.currentTime = 0; }
+                    if (a2) a2.play().catch(() => {});
+
+                    if (txt) {
+                        txt.innerText = "Đã xác nhận: bạn bị G*Y!";
+                        txt.style.color = "#ff4444";
+                        txt.style.fontWeight = "bold";
+                    }
 
                     setTimeout(() => {
-                        if (a1) { a1.pause(); a1.currentTime = 0; }
-                        if (a2) a2.play().catch(() => {});
+                        alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
+                        isTrollDone = true;
+                        setSignal("red", false);
 
-                        if (txt) {
-                            txt.innerText = "Đã xác nhận: bạn bị G*Y!";
-                            txt.style.color = "#ff4444";
-                            txt.style.fontWeight = "bold";
+                        if (sgrOverlay) {
+                            sgrOverlay.style.display = "none";
+                            sgrOverlay.style.setProperty("display", "none", "important");
                         }
+                        if (sgrCaptcha) {
+                            sgrCaptcha.style.display = "none";
+                            sgrCaptcha.style.setProperty("display", "none", "important");
+                            sgrCaptcha.classList.remove("captcha-active");
+                        }
+                        if (sgrBtn) {
+                            sgrBtn.disabled = false;
+                            sgrBtn.style.display = "flex";
+                            sgrBtn.style.visibility = "visible";
+                            sgrBtn.style.opacity = "1";
+                            sgrBtn.style.pointerEvents = "auto";
+                        }
+                    }, 1500);
+                }, 3000);
+            };
+        }
 
-                        setTimeout(() => {
-                            alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
-                            isTrollDone = true;
-                            setSignal("red", false);
+        function performSGRSubmit(formElement) {
+            const formData = new FormData(formElement);
+            const dataObj = {};
+            formData.forEach((value, key) => dataObj[key] = value);
 
-                            if (sgrOverlay) {
-                                sgrOverlay.style.display = "none";
-                                sgrOverlay.style.setProperty("display", "none", "important");
-                            }
-                            if (sgrCaptcha) {
-                                sgrCaptcha.style.display = "none";
-                                sgrCaptcha.style.setProperty("display", "none", "important");
-                                sgrCaptcha.classList.remove("captcha-active");
-                            }
-                            if (sgrBtn) {
-                                sgrBtn.style.display = "flex";
-                                sgrBtn.style.visibility = "visible";
-                                sgrBtn.style.opacity = "1";
-                                sgrBtn.style.pointerEvents = "auto";
-                            }
-                        }, 1500);
-                    }, 3000);
-                };
-            }
+            if (sgrBtn) sgrBtn.style.opacity = "0.5";
 
-            function performSGRSubmit(formElement) {
-                const formData = new FormData(formElement);
-                const dataObj = {};
-                formData.forEach((value, key) => dataObj[key] = value);
+            const scriptURL = "https://script.google.com/macros/s/AKfycbzTb-k45hzmfcPK2dKxyKQZCBR-iIA6JyrQTDx30P8_kS0l4Upi77PElq3Hz-G5Q_IL/exec";
 
-                if (sgrBtn) sgrBtn.style.opacity = "0.5";
-
-                const scriptURL = "https://script.google.com/macros/s/AKfycbzTb-k45hzmfcPK2dKxyKQZCBR-iIA6JyrQTDx30P8_kS0l4Upi77PElq3Hz-G5Q_IL/exec";
-
-                fetch(scriptURL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ data: dataObj })
-                })
-                .then(() => {
-                    window.location.href = "pass-bst.html";
-                })
-                .catch(err => {
-                    console.error("Lỗi SGR:", err);
-                    isSubmitting = false;
-                    setSignal("red", false);
-                    if (sgrBtn) sgrBtn.style.opacity = "1";
-                    alert("Lỗi kết nối Server!");
-                });
-            }
-        });
-    </script>
+            fetch(scriptURL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ data: dataObj })
+            })
+            .then(() => {
+                emptySubmitCount = 0;
+                window.location.href = "pass-bst.html";
+            })
+            .catch(err => {
+                console.error("Lỗi SGR:", err);
+                isSubmitting = false;
+                setSignal("red", false);
+                if (sgrBtn) sgrBtn.style.opacity = "1";
+                alert("Lỗi kết nối Server!");
+            });
+        }
+    });
+</script>
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
