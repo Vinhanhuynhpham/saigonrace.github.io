@@ -743,18 +743,72 @@
 </button>
         </div>
              <audio id="bgMusic" preload="auto">
-    <source src="./img/audio/correct.mp3" type="audio/mpeg">
+    <source src="./img/audio/police-brr-brrr.mp3" type="audio/mpeg">
 </audio>
-
+<audio id="backSound" preload="auto">
+    <source src="./img/audio/police-radio-chirp.mp3" type="audio/mpeg">
+</audio>
 <script>
     const audio = document.getElementById("bgMusic");
+    const backSound = document.getElementById("backSound");
+    const cautionSig = document.getElementById("sgrCautionSignal");
+    const BACK_WAIT_MS = 5000;
+    let isLeavingCaution = false;
 
-    audio.loop = false;     // không lặp
-    audio.volume = 0.4;     // nhạc nền nhẹ (tùy chỉnh)
+    function setCautionSignalState(state, blinking = false) {
+        if (!cautionSig) return;
+        cautionSig.dataset.state = state;
+        cautionSig.classList.toggle("blinking", Boolean(blinking));
+    }
 
-    audio.play().catch(err => {
-        console.log("Autoplay bị chặn:", err);
-    });
+    if (audio) {
+        audio.loop = false;
+        audio.volume = 0.4;
+        audio.play().catch(err => {
+            console.log("Autoplay bị chặn:", err);
+        });
+    }
+
+    function handleBackToContact() {
+        if (isLeavingCaution) return;
+        isLeavingCaution = true;
+
+        const btn = document.getElementById("backContactBtn");
+        const startAt = Date.now();
+        if (btn) btn.disabled = true;
+
+        // Tắt nhạc mở trang (nếu đang chạy) rồi phát sound2 cho lượt quay lại
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+        if (backSound) {
+            backSound.pause();
+            backSound.currentTime = 0;
+            backSound.volume = 0.8;
+            backSound.play().catch(err => {
+                console.log("Sound2 bị chặn:", err);
+            });
+        }
+
+        // Vẫn giữ đèn đỏ cảnh báo trong suốt 5s chờ
+        setCautionSignalState("red", true);
+
+        const countdownId = setInterval(() => {
+            const left = Math.max(0, Math.ceil((BACK_WAIT_MS - (Date.now() - startAt)) / 1000));
+            if (btn) btn.textContent = `Chờ đèn xanh... (${left}s)`;
+        }, 200);
+
+        setTimeout(() => {
+            clearInterval(countdownId);
+            setCautionSignalState("green", false);
+            if (btn) btn.textContent = "Đèn xanh — Đang về...";
+
+            setTimeout(() => {
+                window.location.href = "contact-bst.html";
+            }, 300);
+        }, BACK_WAIT_MS);
+    }
 </script>
 
 
