@@ -382,10 +382,21 @@
 
         .sr-logo {
             border-right: 4px solid #1e3f3f;
-            padding: 14px;
+            padding: 12px;
             font-weight: 700;
             display: flex;
             align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sr-logo img {
+            display: block;
+            max-width: 100%;
+            max-height: 112px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
         }
 
         .sr-title {
@@ -552,215 +563,215 @@
         }
 
         .captcha-logo img { width: 44px; }
-    
-/* ===== SGR SIGNAL BACK-TO-TOP KIT (ISOLATED) ===== */
-.sgr-signal-dock,
-.sgr-signal-dock *,
-.sgr-signal-dock *::before,
-.sgr-signal-dock *::after {
-    box-sizing: border-box;
-}
 
-.sgr-signal-dock {
-    all: initial;
-    position: fixed;
-    right: 0;
-    top: 132px;
-    z-index: 9990;
-    display: block;
-    background: transparent;
-    pointer-events: none;
-}
+        /* ===== SGR SIGNAL BACK-TO-TOP KIT (ISOLATED) ===== */
+        .sgr-signal-dock,
+        .sgr-signal-dock *,
+        .sgr-signal-dock *::before,
+        .sgr-signal-dock *::after {
+            box-sizing: border-box;
+        }
 
-.sgr-signal-icon {
-    --signal-ink: #0e1621;
-    --size: 52px;
-    --u: calc(var(--size) / 200);
-    --b: max(1.2px, calc(3.5 * var(--u)));
+        .sgr-signal-dock {
+            all: initial;
+            position: fixed;
+            right: 0;
+            top: 132px;
+            z-index: 9990;
+            display: block;
+            background: transparent;
+            pointer-events: none;
+        }
 
-    position: relative;
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    line-height: 1;
-    user-select: none;
-    cursor: not-allowed;
-    pointer-events: auto;
-    filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
-}
+        .sgr-signal-icon {
+            --signal-ink: #0e1621;
+            --size: 52px;
+            --u: calc(var(--size) / 200);
+            --b: max(1.2px, calc(3.5 * var(--u)));
 
-.sgr-signal-icon[data-state="green"] {
-    cursor: pointer;
-}
+            position: relative;
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+            line-height: 1;
+            user-select: none;
+            cursor: not-allowed;
+            pointer-events: auto;
+            filter: drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(14, 22, 33, .22));
+        }
 
-.sgr-signal-icon .mount-svg {
-    width: calc(116 * var(--u));
-    height: calc(140 * var(--u));
-    margin-left: calc(-2 * var(--u));
-    margin-bottom: calc(54 * var(--u));
-    overflow: visible;
-    flex-shrink: 0;
-}
+        .sgr-signal-icon[data-state="green"] {
+            cursor: pointer;
+        }
 
-.sgr-signal-icon .body {
-    position: relative;
-    z-index: 2;
-    background: #e9b408;
-    border: var(--b) solid var(--signal-ink);
-    border-radius: calc(16 * var(--u));
-    padding: calc(7 * var(--u));
-    display: flex;
-    flex-direction: row;
-    gap: calc(6 * var(--u));
-    box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
-                inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
-}
+        .sgr-signal-icon .mount-svg {
+            width: calc(116 * var(--u));
+            height: calc(140 * var(--u));
+            margin-left: calc(-2 * var(--u));
+            margin-bottom: calc(54 * var(--u));
+            overflow: visible;
+            flex-shrink: 0;
+        }
 
-.sgr-signal-icon .cell {
-    position: relative;
-    width: calc(var(--size) - 14 * var(--u));
-    aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
-    border: var(--b) solid var(--signal-ink);
-    border-radius: calc(12 * var(--u));
-    padding: calc(15 * var(--u));
-}
+        .sgr-signal-icon .body {
+            position: relative;
+            z-index: 2;
+            background: #e9b408;
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(16 * var(--u));
+            padding: calc(7 * var(--u));
+            display: flex;
+            flex-direction: row;
+            gap: calc(6 * var(--u));
+            box-shadow: inset calc(4 * var(--u)) calc(4 * var(--u)) 0 rgba(255, 243, 155, .5),
+                        inset calc(-5 * var(--u)) calc(-6 * var(--u)) 0 rgba(164, 108, 0, .5);
+        }
 
-.sgr-signal-icon .bolt {
-    position: absolute;
-    width: calc(9 * var(--u));
-    height: calc(9 * var(--u));
-    border-radius: 50%;
-    background: #e5c158;
-    border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
-    z-index: 2;
-}
-.sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-.sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
-.sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
-.sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+        .sgr-signal-icon .cell {
+            position: relative;
+            width: calc(var(--size) - 14 * var(--u));
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(155deg, #ffd82e, #eab409 58%, #c58c02);
+            border: var(--b) solid var(--signal-ink);
+            border-radius: calc(12 * var(--u));
+            padding: calc(15 * var(--u));
+        }
 
-.sgr-signal-icon .ring {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    padding: calc(7 * var(--u));
-    display: grid;
-    place-items: center;
-    background: linear-gradient(145deg, #ffe24a, #c88e02);
-    border: var(--b) solid var(--signal-ink);
-}
+        .sgr-signal-icon .bolt {
+            position: absolute;
+            width: calc(9 * var(--u));
+            height: calc(9 * var(--u));
+            border-radius: 50%;
+            background: #e5c158;
+            border: max(1px, calc(2 * var(--u))) solid var(--signal-ink);
+            z-index: 2;
+        }
+        .sgr-signal-icon .b-tl { top: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-tr { top: calc(7 * var(--u)); right: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-bl { bottom: calc(7 * var(--u)); left: calc(7 * var(--u)); }
+        .sgr-signal-icon .b-br { bottom: calc(7 * var(--u)); right: calc(7 * var(--u)); }
 
-.sgr-signal-icon .lens {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #0d1214;
-    border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-}
+        .sgr-signal-icon .ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: calc(7 * var(--u));
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #ffe24a, #c88e02);
+            border: var(--b) solid var(--signal-ink);
+        }
 
-.sgr-signal-icon .lens::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
-    background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
-    pointer-events: none;
-}
+        .sgr-signal-icon .lens {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0d1214;
+            border: max(1px, calc(2.5 * var(--u))) solid var(--signal-ink);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
 
-.sgr-signal-icon .lens > i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(102 * var(--u));
-    width: 1em;
-    height: 1em;
-    opacity: .18;
-    transition: opacity .2s ease, filter .2s ease, color .2s ease;
-}
+        .sgr-signal-icon .lens::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(rgba(0, 0, 0, .55) calc(1 * var(--u)), transparent calc(1.2 * var(--u)));
+            background-size: calc(4.2 * var(--u)) calc(4.2 * var(--u));
+            pointer-events: none;
+        }
 
-.sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
-.sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
+        .sgr-signal-icon .lens > i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(102 * var(--u));
+            width: 1em;
+            height: 1em;
+            opacity: .18;
+            transition: opacity .2s ease, filter .2s ease, color .2s ease;
+        }
 
-.sgr-signal-icon[data-state="red"] .cell.red .lens {
-    background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
-}
-.sgr-signal-icon[data-state="red"] .cell.red .lens > i {
-    opacity: 1;
-    color: #ff4738;
-    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
-}
+        .sgr-signal-icon .cell.red .lens > i { color: #7f1d1d; }
+        .sgr-signal-icon .cell.green .lens > i { color: #064e3b; }
 
-.sgr-signal-icon[data-state="green"] .cell.green .lens {
-    background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
-}
-.sgr-signal-icon[data-state="green"] .cell.green .lens > i {
-    opacity: 1;
-    color: #48f59a;
-    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
-}
+        .sgr-signal-icon[data-state="red"] .cell.red .lens {
+            background: radial-gradient(circle, #7f1410 0%, #1b0504 78%);
+        }
+        .sgr-signal-icon[data-state="red"] .cell.red .lens > i {
+            opacity: 1;
+            color: #ff4738;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .9));
+        }
 
-@media (max-width: 768px) {
-    .sgr-signal-dock {
-        top: 112px;
-    }
-}
+        .sgr-signal-icon[data-state="green"] .cell.green .lens {
+            background: radial-gradient(circle, #0c5e38 0%, #03170e 78%);
+        }
+        .sgr-signal-icon[data-state="green"] .cell.green .lens > i {
+            opacity: 1;
+            color: #48f59a;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 224, 124, .9));
+        }
 
-.sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
-    animation: sgrKitRedBlink 0.55s ease-in-out infinite alternate;
-}
+        @media (max-width: 768px) {
+            .sgr-signal-dock {
+                top: 112px;
+            }
+        }
 
-@keyframes sgrKitRedBlink {
-    0%, 25% {
-        opacity: 1;
-        color: #ff4738;
-        filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .95));
-    }
-    75%, 100% {
-        opacity: 0.22;
-        color: #7f1d1d;
-        filter: none;
-    }
-}
+        .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+            animation: sgrKitRedBlink 0.55s ease-in-out infinite alternate;
+        }
 
-.sgr-signal-icon .cell.yellow .lens > i { color: #78350f; }
+        @keyframes sgrKitRedBlink {
+            0%, 25% {
+                opacity: 1;
+                color: #ff4738;
+                filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 59, 48, .95));
+            }
+            75%, 100% {
+                opacity: 0.22;
+                color: #7f1d1d;
+                filter: none;
+            }
+        }
 
-.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens {
-    background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
-}
-.sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i {
-    opacity: 1;
-    color: #facc15;
-    filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
-}
+        .sgr-signal-icon .cell.yellow .lens > i { color: #78350f; }
 
-.sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
-    animation: sgrKitRedBlink 0.5s ease-in-out infinite alternate;
-}
-.sgr-signal-icon[data-state="yellow"].blinking .cell.yellow .lens > i {
-    animation: sgrKitYellowBlink 0.5s ease-in-out infinite alternate;
-}
+        .sgr-signal-icon[data-state="yellow"] .cell.yellow .lens {
+            background: radial-gradient(circle, #a16207 0%, #1c1203 78%);
+        }
+        .sgr-signal-icon[data-state="yellow"] .cell.yellow .lens > i {
+            opacity: 1;
+            color: #facc15;
+            filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+        }
 
-@keyframes sgrKitYellowBlink {
-    0%, 25% {
-        opacity: 1;
-        color: #facc15;
-        filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
-    }
-    75%, 100% {
-        opacity: 0.22;
-        color: #78350f;
-        filter: none;
-    }
-}
-</style>
+        .sgr-signal-icon[data-state="red"].blinking .cell.red .lens > i {
+            animation: sgrKitRedBlink 0.5s ease-in-out infinite alternate;
+        }
+        .sgr-signal-icon[data-state="yellow"].blinking .cell.yellow .lens > i {
+            animation: sgrKitYellowBlink 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes sgrKitYellowBlink {
+            0%, 25% {
+                opacity: 1;
+                color: #facc15;
+                filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(250, 204, 21, .95));
+            }
+            75%, 100% {
+                opacity: 0.22;
+                color: #78350f;
+                filter: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -891,7 +902,7 @@
         <form class="sr-page" id="supportForm">
             <div class="sr-contact">
                 <div class="sr-row sr-head">
-                    <div class="sr-logo"><img src="./img/tem vn2.png" alt="logo" width="88"></div>
+                    <div class="sr-logo"><img src="./img/tem vn2.png" alt="logo"></div>
                     <div class="sr-title"><b>CONTACT</b></div>
                 </div>
 
@@ -1021,263 +1032,259 @@
     </footer>
 
     <script>
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
 
-    function toggleMenu() {
-        sidebar.classList.toggle('active');
-        if (overlay) overlay.classList.toggle('active');
-        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
-    }
-
-    function toggleSidebarDropdown(btn) {
-        const dropdown = btn.closest('.sidebar-dropdown');
-        dropdown.classList.toggle('active');
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-        const sgrForm = document.getElementById("supportForm");
-        const sgrBtn = document.getElementById("mainSubmitBtn");
-        const sgrOverlay = document.getElementById("overlay-troll");
-        const sgrCaptcha = document.getElementById("captchaWrapper");
-        const sgrCheck = document.getElementById("realCaptcha");
-        const sig = document.getElementById("sgrContactSignal");
-
-        const BLINK_MS = 2000;
-        const MAX_REQUIRED_WARNINGS = 3; // Quá 3 lần nhắc required (tức lần thứ 4) sẽ chuyển trang
-        const CAUTION_REDIRECT_URL = "caution-bst.html";
-        const CAUTION_REDIRECT_DELAY_MS = 700;
-
-        let isTrollDone = false;
-        let isSubmitting = false;
-        let signalTimer = null;
-        let warningFrameLock = false;
-        let requiredWarningCount = 0;
-        let isRedirectingByWarning = false;
-        let cautionRedirectTimer = null;
-
-        function setSignal(state, blinking = false) {
-            if (!sig) return;
-            sig.dataset.state = state;
-            sig.classList.toggle("blinking", Boolean(blinking));
+        function toggleMenu() {
+            sidebar.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
         }
 
-        function blinkThenRed(color) {
-            clearTimeout(signalTimer);
-            setSignal(color, true);
-            signalTimer = setTimeout(() => {
-                if (!isSubmitting && !isRedirectingByWarning) setSignal("red", false);
-            }, BLINK_MS);
+        function toggleSidebarDropdown(btn) {
+            const dropdown = btn.closest('.sidebar-dropdown');
+            dropdown.classList.toggle('active');
         }
 
-        function hasEmptyRequiredField(form) {
-            const fields = Array.from(form.querySelectorAll("[required]"));
-            return fields.some(el => {
-                if (el.type === "checkbox" || el.type === "radio") return !el.checked;
-                return !String(el.value || "").trim();
-            });
-        }
+        document.addEventListener("DOMContentLoaded", function() {
+            const sgrForm = document.getElementById("supportForm");
+            const sgrBtn = document.getElementById("mainSubmitBtn");
+            const sgrOverlay = document.getElementById("overlay-troll");
+            const sgrCaptcha = document.getElementById("captchaWrapper");
+            const sgrCheck = document.getElementById("realCaptcha");
+            const sig = document.getElementById("sgrContactSignal");
 
-        function triggerCautionRedirect() {
-            if (isRedirectingByWarning) return;
-            isRedirectingByWarning = true;
-            clearTimeout(signalTimer);
-            clearTimeout(cautionRedirectTimer);
+            const BLINK_MS = 2000;
+            const MAX_REQUIRED_WARNINGS = 3;
+            const CAUTION_REDIRECT_URL = "caution-bst.html";
+            const CAUTION_REDIRECT_DELAY_MS = 700;
 
-            setSignal("red", true);
-            if (sgrBtn) {
-                sgrBtn.disabled = true;
-                sgrBtn.style.opacity = "0.5";
-                sgrBtn.style.pointerEvents = "none";
+            let isTrollDone = false;
+            let isSubmitting = false;
+            let signalTimer = null;
+            let warningFrameLock = false;
+            let requiredWarningCount = 0;
+            let isRedirectingByWarning = false;
+            let cautionRedirectTimer = null;
+
+            function setSignal(state, blinking = false) {
+                if (!sig) return;
+                sig.dataset.state = state;
+                sig.classList.toggle("blinking", Boolean(blinking));
             }
 
-            cautionRedirectTimer = setTimeout(() => {
-                window.location.href = CAUTION_REDIRECT_URL;
-            }, CAUTION_REDIRECT_DELAY_MS);
-        }
+            function blinkThenRed(color) {
+                clearTimeout(signalTimer);
+                setSignal(color, true);
+                signalTimer = setTimeout(() => {
+                    if (!isSubmitting && !isRedirectingByWarning) setSignal("red", false);
+                }, BLINK_MS);
+            }
 
-        function registerRequiredWarning(isEmpty) {
-            if (isSubmitting || isRedirectingByWarning) return false;
-            if (warningFrameLock) return isRedirectingByWarning;
+            function hasEmptyRequiredField(form) {
+                const fields = Array.from(form.querySelectorAll("[required]"));
+                return fields.some(el => {
+                    if (el.type === "checkbox" || el.type === "radio") return !el.checked;
+                    return !String(el.value || "").trim();
+                });
+            }
 
-            warningFrameLock = true;
-            requestAnimationFrame(() => {
+            function triggerCautionRedirect() {
+                if (isRedirectingByWarning) return;
+                isRedirectingByWarning = true;
+                clearTimeout(signalTimer);
+                clearTimeout(cautionRedirectTimer);
+
+                setSignal("red", true);
+                if (sgrBtn) {
+                    sgrBtn.disabled = true;
+                    sgrBtn.style.opacity = "0.5";
+                    sgrBtn.style.pointerEvents = "none";
+                }
+
+                cautionRedirectTimer = setTimeout(() => {
+                    window.location.href = CAUTION_REDIRECT_URL;
+                }, CAUTION_REDIRECT_DELAY_MS);
+            }
+
+            function registerRequiredWarning(isEmpty) {
+                if (isSubmitting || isRedirectingByWarning) return false;
+                if (warningFrameLock) return isRedirectingByWarning;
+
+                warningFrameLock = true;
+                requestAnimationFrame(() => {
+                    warningFrameLock = false;
+                });
+
+                blinkThenRed(isEmpty ? "red" : "yellow");
+
+                if (!isEmpty) return false;
+
+                requiredWarningCount += 1;
+                if (requiredWarningCount > MAX_REQUIRED_WARNINGS) {
+                    triggerCautionRedirect();
+                    return true;
+                }
+                return false;
+            }
+
+            function resetContactState() {
+                clearTimeout(signalTimer);
+                clearTimeout(cautionRedirectTimer);
+                signalTimer = null;
+                cautionRedirectTimer = null;
                 warningFrameLock = false;
+                isTrollDone = false;
+                isSubmitting = false;
+                requiredWarningCount = 0;
+                isRedirectingByWarning = false;
+                setSignal("red", false);
+
+                if (sgrCheck) {
+                    sgrCheck.checked = false;
+                    sgrCheck.disabled = false;
+                }
+                if (sgrOverlay) sgrOverlay.style.removeProperty("display");
+                if (sgrCaptcha) {
+                    sgrCaptcha.style.removeProperty("display");
+                    sgrCaptcha.classList.remove("captcha-active");
+                }
+                if (sgrBtn) {
+                    sgrBtn.disabled = false;
+                    sgrBtn.style.display = "flex";
+                    sgrBtn.style.visibility = "visible";
+                    sgrBtn.style.opacity = "1";
+                    sgrBtn.style.pointerEvents = "auto";
+                }
+            }
+
+            window.addEventListener("pageshow", (e) => {
+                if (e.persisted) resetContactState();
             });
 
-            blinkThenRed(isEmpty ? "red" : "yellow");
+            if (sgrForm) {
+                sgrForm.addEventListener("invalid", function(e) {
+                    if (isRedirectingByWarning) {
+                        e.preventDefault();
+                        return;
+                    }
+                    const field = e.target;
+                    const isFieldEmpty = (field.type === "checkbox" || field.type === "radio")
+                        ? !field.checked
+                        : !String(field.value || "").trim();
 
-            if (!isEmpty) return false;
+                    const redirected = registerRequiredWarning(isFieldEmpty || hasEmptyRequiredField(sgrForm));
+                    if (redirected) e.preventDefault();
+                }, true);
 
-            requiredWarningCount += 1;
-            if (requiredWarningCount > MAX_REQUIRED_WARNINGS) {
-                triggerCautionRedirect();
-                return true;
+                sgrForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    if (isSubmitting || isRedirectingByWarning) return;
+
+                    if (!sgrForm.checkValidity()) {
+                        const isEmpty = hasEmptyRequiredField(sgrForm);
+                        const redirected = registerRequiredWarning(isEmpty);
+                        if (!redirected) sgrForm.reportValidity();
+                        return;
+                    }
+
+                    requiredWarningCount = 0;
+
+                    if (!isTrollDone) {
+                        if (sgrOverlay) sgrOverlay.style.display = "block";
+                        if (sgrBtn) sgrBtn.style.display = "none";
+                        if (sgrCaptcha) {
+                            sgrCaptcha.style.display = "flex";
+                            sgrCaptcha.classList.add("captcha-active");
+                        }
+                        return;
+                    }
+
+                    isSubmitting = true;
+                    clearTimeout(signalTimer);
+                    setSignal("red", true);
+                    signalTimer = setTimeout(() => {
+                        setSignal("green", false);
+                        performSGRSubmit(this);
+                    }, BLINK_MS);
+                });
             }
-            return false;
-        }
-
-        function resetContactState() {
-            clearTimeout(signalTimer);
-            clearTimeout(cautionRedirectTimer);
-            signalTimer = null;
-            cautionRedirectTimer = null;
-            warningFrameLock = false;
-            isTrollDone = false;
-            isSubmitting = false;
-            requiredWarningCount = 0;
-            isRedirectingByWarning = false;
-            setSignal("red", false);
 
             if (sgrCheck) {
-                sgrCheck.checked = false;
-                sgrCheck.disabled = false;
-            }
-            if (sgrOverlay) sgrOverlay.style.removeProperty("display");
-            if (sgrCaptcha) {
-                sgrCaptcha.style.removeProperty("display");
-                sgrCaptcha.classList.remove("captcha-active");
-            }
-            if (sgrBtn) {
-                sgrBtn.disabled = false;
-                sgrBtn.style.display = "flex";
-                sgrBtn.style.visibility = "visible";
-                sgrBtn.style.opacity = "1";
-                sgrBtn.style.pointerEvents = "auto";
-            }
-        }
+                sgrCheck.onchange = function() {
+                    const txt = document.querySelector(".captcha-text");
+                    const a1 = document.getElementById("warningSound");
+                    const a2 = document.getElementById("gaySound");
 
-        window.addEventListener("pageshow", (e) => {
-            if (e.persisted) resetContactState();
-        });
-
-        if (sgrForm) {
-            // Bắt mọi lần trình duyệt nhắc lỗi required / validity
-            sgrForm.addEventListener("invalid", function(e) {
-                if (isRedirectingByWarning) {
-                    e.preventDefault();
-                    return;
-                }
-                const field = e.target;
-                const isFieldEmpty = (field.type === "checkbox" || field.type === "radio")
-                    ? !field.checked
-                    : !String(field.value || "").trim();
-
-                const redirected = registerRequiredWarning(isFieldEmpty || hasEmptyRequiredField(sgrForm));
-                if (redirected) e.preventDefault();
-            }, true);
-
-            sgrForm.addEventListener("submit", function(e) {
-                e.preventDefault();
-                if (isSubmitting || isRedirectingByWarning) return;
-
-                if (!sgrForm.checkValidity()) {
-                    const isEmpty = hasEmptyRequiredField(sgrForm);
-                    const redirected = registerRequiredWarning(isEmpty);
-                    if (!redirected) sgrForm.reportValidity();
-                    return;
-                }
-
-                requiredWarningCount = 0;
-
-                if (!isTrollDone) {
-                    if (sgrOverlay) sgrOverlay.style.display = "block";
-                    if (sgrBtn) sgrBtn.style.display = "none";
-                    if (sgrCaptcha) {
-                        sgrCaptcha.style.display = "flex";
-                        sgrCaptcha.classList.add("captcha-active");
-                    }
-                    return;
-                }
-
-                isSubmitting = true;
-                clearTimeout(signalTimer);
-                setSignal("red", true);
-                signalTimer = setTimeout(() => {
-                    setSignal("green", false);
-                    performSGRSubmit(this);
-                }, BLINK_MS);
-            });
-        }
-
-        if (sgrCheck) {
-            sgrCheck.onchange = function() {
-                const txt = document.querySelector(".captcha-text");
-                const a1 = document.getElementById("warningSound");
-                const a2 = document.getElementById("gaySound");
-
-                this.disabled = true;
-                if (txt) txt.innerText = "Đang Xác nhận...";
-                if (a1) a1.play().catch(() => {});
-
-                setTimeout(() => {
-                    if (a1) { a1.pause(); a1.currentTime = 0; }
-                    if (a2) a2.play().catch(() => {});
-
-                    if (txt) {
-                        txt.innerText = "Đã xác nhận: bạn bị G*Y!";
-                        txt.style.color = "#ff4444";
-                        txt.style.fontWeight = "bold";
-                    }
+                    this.disabled = true;
+                    if (txt) txt.innerText = "Đang Xác nhận...";
+                    if (a1) a1.play().catch(() => {});
 
                     setTimeout(() => {
-                        alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
-                        isTrollDone = true;
-                        setSignal("red", false);
+                        if (a1) { a1.pause(); a1.currentTime = 0; }
+                        if (a2) a2.play().catch(() => {});
 
-                        if (sgrOverlay) {
-                            sgrOverlay.style.display = "none";
-                            sgrOverlay.style.setProperty("display", "none", "important");
+                        if (txt) {
+                            txt.innerText = "Đã xác nhận: bạn bị G*Y!";
+                            txt.style.color = "#ff4444";
+                            txt.style.fontWeight = "bold";
                         }
-                        if (sgrCaptcha) {
-                            sgrCaptcha.style.display = "none";
-                            sgrCaptcha.style.setProperty("display", "none", "important");
-                            sgrCaptcha.classList.remove("captcha-active");
-                        }
-                        if (sgrBtn) {
-                            sgrBtn.disabled = false;
-                            sgrBtn.style.display = "flex";
-                            sgrBtn.style.visibility = "visible";
-                            sgrBtn.style.opacity = "1";
-                            sgrBtn.style.pointerEvents = "auto";
-                        }
-                    }, 1500);
-                }, 3000);
-            };
-        }
 
-        function performSGRSubmit(formElement) {
-            const formData = new FormData(formElement);
-            const dataObj = {};
-            formData.forEach((value, key) => dataObj[key] = value);
+                        setTimeout(() => {
+                            alert("Đã xong: Bạn không có lỗi, đó là tính năng! Nhấn OK để tiếp tục. [sau 1/4 sẽ bình thường]");
+                            isTrollDone = true;
+                            setSignal("red", false);
 
-            if (sgrBtn) sgrBtn.style.opacity = "0.5";
+                            if (sgrOverlay) {
+                                sgrOverlay.style.display = "none";
+                                sgrOverlay.style.setProperty("display", "none", "important");
+                            }
+                            if (sgrCaptcha) {
+                                sgrCaptcha.style.display = "none";
+                                sgrCaptcha.style.setProperty("display", "none", "important");
+                                sgrCaptcha.classList.remove("captcha-active");
+                            }
+                            if (sgrBtn) {
+                                sgrBtn.disabled = false;
+                                sgrBtn.style.display = "flex";
+                                sgrBtn.style.visibility = "visible";
+                                sgrBtn.style.opacity = "1";
+                                sgrBtn.style.pointerEvents = "auto";
+                            }
+                        }, 1500);
+                    }, 3000);
+                };
+            }
 
-            const scriptURL = "https://script.google.com/macros/s/AKfycbzTb-k45hzmfcPK2dKxyKQZCBR-iIA6JyrQTDx30P8_kS0l4Upi77PElq3Hz-G5Q_IL/exec";
+            function performSGRSubmit(formElement) {
+                const formData = new FormData(formElement);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
 
-            fetch(scriptURL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ data: dataObj })
-            })
-            .then(() => {
-                requiredWarningCount = 0;
-                window.location.href = "pass-bst.html";
-            })
-            .catch(err => {
-                console.error("Lỗi SGR:", err);
-                isSubmitting = false;
-                setSignal("red", false);
-                if (sgrBtn) sgrBtn.style.opacity = "1";
-                alert("Lỗi kết nối Server!");
-            });
-        }
-    });
-</script>
-```[cite: 4]
+                if (sgrBtn) sgrBtn.style.opacity = "0.5";
 
-Nếu bạn muốn sau đúng **3 lần** nhắc (không cần bấm lần thứ 4) thì chỉ cần đổi `requiredWarningCount > MAX_REQUIRED_WARNINGS` thành `requiredWarningCount >= MAX_REQUIRED_WARNINGS`.
+                const scriptURL = "https://script.google.com/macros/s/AKfycbzTb-k45hzmfcPK2dKxyKQZCBR-iIA6JyrQTDx30P8_kS0l4Upi77PElq3Hz-G5Q_IL/exec";
+
+                fetch(scriptURL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ data: dataObj })
+                })
+                .then(() => {
+                    requiredWarningCount = 0;
+                    window.location.href = "pass-bst.html";
+                })
+                .catch(err => {
+                    console.error("Lỗi SGR:", err);
+                    isSubmitting = false;
+                    setSignal("red", false);
+                    if (sgrBtn) sgrBtn.style.opacity = "1";
+                    alert("Lỗi kết nối Server!");
+                });
+            }
+        });
+    </script>
 
     <script src="https://cdn.counter.dev/script.js" data-id="f457645d-3cd5-4919-8a2f-f3d87d6234f1" data-utcoffset="7"></script>
     <script src="https://plugin-code.salesmartly.com/js/project_514093_530078_1761838458.js"></script>
